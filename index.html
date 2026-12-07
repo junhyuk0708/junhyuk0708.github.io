@@ -17,8 +17,8 @@
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>메뉴</button>
       <nav id="site-nav" aria-label="주 메뉴">
         <a href="#about">소개</a>
-        <a href="#skills">기술</a>
         <a href="#projects">프로젝트</a>
+        <a href="#skills">기술</a>
         <a href="#experience">이력</a>
         <a href="https://github.com/junhyuk0708" lang="en">GitHub <span aria-hidden="true">↗</span></a>
         <a class="deck-link nav-deck" href="#slides/intro" aria-haspopup="dialog">슬라이드로 보기 <span aria-hidden="true">→</span></a>
@@ -26,45 +26,15 @@
     </div>
   </header>
   <main>
-    <section class="cover" aria-labelledby="cover-title">
+    <section id="about" class="cover" aria-label="이준혁 소개" data-slide="intro" data-chapter="소개" data-menu="이준혁">
       <div class="wrap cover-inner">
         <p class="cover-role">AI 에이전트 개발 · 데이터 분석</p>
         <h1 id="cover-title">이준혁<span lang="en">Junhyuk Lee</span></h1>
-        <p class="cover-copy">경기 로그로 역전승을 연구했고,<br>지금은 학생의 풀이 이유를 읽는 학습 코치를 만듭니다.</p>
+        <p class="cover-copy">게임 로그로 역전승을 연구했고,<br>지금은 학생이 답을 고른 이유를 묻는 학습 코치를 만듭니다.</p>
         <div class="cover-actions">
           <a class="cover-primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
           <a class="cover-secondary deck-link" href="#slides/coach-decisions" aria-haspopup="dialog">풀이별 피드백 영상 보기 <span aria-hidden="true">▷</span></a>
         </div>
-      </div>
-    </section>
-    <section id="about" class="about-band">
-      <div class="about-layout wrap hero" data-slide="intro" data-chapter="소개" data-menu="이준혁">
-        <div class="hero-copy">
-          <h2>소개</h2>
-          <p class="about-name">이준혁 <span>AI 에이전트 개발 · 데이터 분석</span></p>
-          <p class="intro">가천데이터과학연구센터에서 이미지 분석 연구에 참여했습니다. 석사 과정에서는 목표물 현상금이 열린 20,686경기를 분석해 역전승 예측 논문을 썼습니다. SSAFY에서는 직접 공부에 쓰는 CBT 학습 코치와 이미지 질의응답 모델을 개발했습니다.</p>
-          <dl class="profile-facts">
-            <div><dt>학력</dt><dd>가천대학교 응용통계학 석사<br>응용통계학·컴퓨터공학 학사</dd></div>
-            <div><dt>현재</dt><dd>삼성청년SW·AI아카데미 16기 AI 트랙</dd></div>
-          </dl>
-        </div>
-      <figure class="offprint">
-        <a class="offprint-paper" href="#study-comeback" aria-label="역전승 예측 연구 기록 읽기">
-          <img src="assets/journal-title.webp" width="1100" height="359" alt="이준혁·김남형의 역전승 예측 논문 표제">
-          <img src="assets/match-explanation.webp" width="1400" height="194" alt="역전 확률을 0.67로 예측한 한 경기의 SHAP 분해">
-        </a>
-        <figcaption><span>이준혁·김남형, <i lang="en">Electronics</i> (2025). 표제와 그림 9 발췌. <a href="https://creativecommons.org/licenses/by/4.0/" lang="en">CC BY 4.0</a></span><a href="https://doi.org/10.3390/electronics14071445">논문 <span aria-hidden="true">↗</span></a></figcaption>
-      </figure>
-      </div>
-    </section>
-    <section id="skills" class="skills-band" aria-labelledby="skills-title">
-      <div class="wrap">
-        <h2 id="skills-title">사용 기술</h2>
-        <dl class="skill-list">
-          <div><dt>에이전트 개발</dt><dd>Python · LangGraph · Streamlit</dd></div>
-          <div><dt>모델 학습</dt><dd>QLoRA · YOLOv8 · XGBoost</dd></div>
-          <div><dt>데이터 분석</dt><dd>SQL · 로지스틱 회귀 · 군집 분석</dd></div>
-        </dl>
       </div>
     </section>
 
@@ -353,8 +323,15 @@
                 <tr><th scope="row">MLP (128, 64)</th><td>0.9394</td><td><strong>0.9502</strong></td></tr><tr><th scope="row">Hard Voting</th><td><strong>0.9470</strong></td><td>0.9470</td></tr></tbody></table>
                 <p>F1은 MLP가 가장 높았습니다. 테스트에서 실제로 역전한 264경기에 각 모델의 재현율을 적용하면 MLP는 248건, 다수결은 250건을 찾아낸 셈입니다.</p>
                 <h4>0.67로 예측하고도 틀린 경기</h4><p>SHAP으로 한 경기의 예측을 풀어보니 장로 드래곤과 억제기는 역전 쪽으로, 미니언 처치와 어시스트 차이는 패배 쪽으로 점수를 움직였습니다. 모델이 역전을 예상한 이 팀은 결국 패했습니다.</p></div>
-                <figure class="exhibit"><img src="assets/feature-importance.webp" width="1500" height="989" alt="XGBoost 변수 중요도. 챔피언 처치의 정보 이득이 가장 크고 숙련도 관련 변수는 분할에 자주 사용됐다." loading="lazy"><figcaption>XGBoost가 각 변수를 사용한 빈도와 정보 이득. Lee &amp; Kim, <i>Electronics</i> (2025), 그림 7. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="assets/feature-importance.webp" target="_blank" rel="noopener">그래프 크게 보기 ↗</a></figcaption></figure></div>
-              <p class="sources"><a href="https://doi.org/10.3390/electronics14071445">논문과 원본 도표 ↗</a></p>
+                <figure class="exhibit"><img src="assets/feature-importance.webp" width="1500" height="989" alt="XGBoost 변수 중요도. 챔피언 처치의 정보 이득이 가장 크고 숙련도 관련 변수는 분할에 자주 사용됐다." loading="lazy"><figcaption>XGBoost가 각 변수를 사용한 빈도와 정보 이득. Lee &amp; Kim, <i>Electronics</i> (2025), 그림 7. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://doi.org/10.3390/electronics14071445">논문과 원본 도표 ↗</a> · <a href="assets/feature-importance.webp" target="_blank" rel="noopener">그래프 크게 보기 ↗</a></figcaption></figure></div>
+              <details class="figure-data">
+                <summary>이 경기의 예측 근거를 논문 그림으로 보기</summary>
+                <figure class="exhibit paper-excerpt">
+                  <img src="assets/journal-title.webp" width="1100" height="359" loading="lazy" alt="이준혁·김남형의 역전승 예측 논문 표제">
+                  <img src="assets/match-explanation.webp" width="1400" height="194" loading="lazy" alt="역전 확률을 0.67로 예측한 경기에서 각 지표의 영향을 나타낸 SHAP 그래프">
+                  <figcaption>이준혁·김남형, <i lang="en">Electronics</i> (2025). 논문 표제와 그림 9 발췌. <a href="https://creativecommons.org/licenses/by/4.0/" lang="en">CC BY 4.0</a> · <a href="assets/match-explanation.webp" target="_blank" rel="noopener">그래프 크게 보기 ↗</a></figcaption>
+                </figure>
+              </details>
             </section>
           </div>
         </details>
@@ -462,45 +439,18 @@
         </details>
         <div class="card-actions"><a class="project-play deck-link" href="#slides/banking" aria-label="과정과 결과 보기 · 모바일 뱅킹 행동 분석" aria-haspopup="dialog">과정과 결과 보기 <span aria-hidden="true">→</span></a></div>
       </article>
-
-      <article class="project" id="study-market">
-        <details class="record">
-          <summary>
-            <span class="index-meta">지역 상권 분석<small>설문 조사</small></span>
-            <span class="index-text"><strong>청년이 동네 상권을 자주 찾는 조건</strong><span>청년 설문 86건으로 태평동에서 자주 찾는 가게의 조건을 살펴봤습니다.</span></span>
-            <span class="card-facts">
-              <span class="card-fact"><span class="fact-label">기간</span> <span class="fact-value"><time datetime="2022-12">2022.12</time></span></span>
-              <span class="card-fact"><span class="fact-label">담당 역할</span> <span class="fact-value">설문 설계·응답 수집, 방문 빈도와 매장 조건 분석</span></span>
-              <span class="card-fact"><span class="fact-label">사용 기술</span> <span class="fact-value">로지스틱 회귀 · 오즈비 · 워드클라우드</span></span>
-              <span class="card-fact"><span class="fact-label">성과</span> <span class="fact-value">식음료 점포 유치안 제안 · 대학혁신사업 프로젝트 <b>우수상</b></span></span>
-            </span>
-            <span class="expander" aria-hidden="true"></span>
-          </summary>
-          <div class="record-body">
-            <section class="study" data-slide="market" data-chapter="지역 상권 분석" data-menu="방문 빈도와 매장 조건">
-              <p class="chapter">지역 청년 상권 이용 조사</p><h3>청년이 원하는 메뉴와 자주 들르는 가게의 조건을 함께 봤습니다</h3>
-              <div class="columns">
-                <div>
-                  <h4>설문에서 나눠 물은 두 가지</h4>
-                  <p>지역 청년 200명을 대상으로 평소 방문 빈도와 이유를 묻고, 원하는 메뉴도 자유롭게 적게 했습니다. 유효 응답 86건에 로지스틱 회귀를 적용해 접근성·매장 크기·메뉴 다양성·음식 양이 잦은 방문과 어떻게 연결되는지 비교했습니다.</p>
-                  <h4>점포 유치 제안</h4>
-                  <p>잦은 방문에 대한 오즈비는 음식점 접근성 5.37, 매장 크기 3.42였습니다. 희망 메뉴로 나온 햄버거·패스트푸드와 함께 해석해, 청년이 오가는 길에 빨리 들러 식사할 수 있는 점포를 제안했습니다.</p>
-                  <p class="source">2022년 대학혁신사업 프로젝트 우수상</p>
-                </div>
-                <div>
-                  <h4>청년들이 꼽은 상권 방문 이유</h4>
-                  <figure class="exhibit">
-                    <img src="assets/market-visit-reasons.webp" width="1550" height="596" loading="lazy" alt="상권 방문 이유를 1·2·3순위 응답 수로 쌓은 막대그래프. 1순위로는 식당 접근성이 가장 많고 세 순위의 합은 음식 맛과 가격에서 높다">
-                    <figcaption>설문 발표에 사용한 원본 그래프입니다. 1순위만 보면 접근성이 가장 많고, 2·3순위까지 합치면 맛과 가격을 고른 응답이 많습니다. <a href="assets/market-visit-reasons.webp" target="_blank" rel="noopener">그래프 크게 보기 ↗</a></figcaption>
-                  </figure>
-                </div>
-              </div>
-            </section>
-          </div>
-        </details>
-        <div class="card-actions"><a class="project-play deck-link" href="#slides/market" aria-label="과정과 결과 보기 · 지역 상권 분석" aria-haspopup="dialog">과정과 결과 보기 <span aria-hidden="true">→</span></a></div>
-      </article>
       </div>
+      </div>
+    </section>
+
+    <section id="skills" class="skills-band" aria-labelledby="skills-title">
+      <div class="wrap">
+        <h2 id="skills-title">사용 기술</h2>
+        <dl class="skill-list">
+          <div><dt>에이전트 개발</dt><dd>Python · LangGraph · Streamlit</dd></div>
+          <div><dt>모델 학습</dt><dd>QLoRA · YOLOv8 · XGBoost</dd></div>
+          <div><dt>데이터 분석</dt><dd>SQL · 로지스틱 회귀 · 군집 분석</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -509,7 +459,7 @@
       <ol class="history">
         <li><span class="period">2026.07 – 현재</span><div><h3>삼성청년SW·AI아카데미 16기</h3><p>AI 트랙에서 이미지 질의응답 모델을 학습하고 Django REST API를 개발했습니다.</p></div></li>
         <li><span class="period">2023.03 – 2025.02</span><div><h3>가천대학교 대학원 응용통계학 석사</h3><p>가천데이터과학연구센터 보조연구원으로 이미지 분석 연구에 참여했습니다. <a href="#study-comeback">석사 연구 · MOBA 역전승 예측</a></p></div></li>
-        <li><span class="period">2017.03 – 2023.02</span><div><h3>가천대학교 응용통계학·컴퓨터공학 학사</h3><p>통계학습연구실 학부연구생으로 활동했고 수석으로 졸업했습니다. <a href="#study-market">학부 프로젝트 · 지역 청년 상권 조사</a></p></div></li>
+        <li><span class="period">2017.03 – 2023.02</span><div><h3>가천대학교 응용통계학·컴퓨터공학 학사</h3><p>통계학습연구실 학부연구생으로 활동했고 수석으로 졸업했습니다.</p></div></li>
         <li><span class="period">2022.07 – 2022.12</span><div><h3>비투엔 AIX그룹 인턴</h3><p>AI 학습용 데이터셋 20건의 품질을 점검하고 SQL로 원본과 대조해 결과 보고서를 작성했습니다.</p></div></li>
       </ol>
     </section>

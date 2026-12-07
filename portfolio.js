@@ -164,6 +164,10 @@ function installPresentation() {
   }
 
   function syncLocation() {
+    if (location.hash === '#study-market' || location.hash === '#slides/market') {
+      readAt('projects');
+      return;
+    }
     const index = slideIndex(location.hash);
     if (index >= 0) {
       render(index);
