@@ -1,3 +1,30 @@
+const menuButton = document.querySelector('.menu-toggle');
+const siteNav = document.getElementById('site-nav');
+function closeMenu() { menuButton.setAttribute('aria-expanded', 'false'); }
+menuButton.hidden = false;
+menuButton.addEventListener('click', () => {
+  menuButton.setAttribute('aria-expanded', String(menuButton.getAttribute('aria-expanded') !== 'true'));
+});
+document.addEventListener('click', event => {
+  if (event.target.closest('#site-nav a') || !event.target.closest('.site-header')) closeMenu();
+});
+document.querySelector('.site-header').addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menuButton.focus();
+  }
+});
+window.matchMedia('(max-width: 620px)').addEventListener('change', closeMenu);
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[data-start]');
+  if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  const player = link.closest('[data-movie]').querySelector('video');
+  event.preventDefault();
+  player.currentTime = Number(link.dataset.start);
+  player.play().catch(() => player.focus());
+});
+
 function setPractice(practice, choice = 'reset') {
   const pending = choice === 'reset';
   practice.querySelector('[data-count]').textContent = choice === 'accept' ? '21문항' : '20문항';
@@ -14,11 +41,14 @@ function setPractice(practice, choice = 'reset') {
 }
 
 document.querySelectorAll('[data-practice]').forEach(practice => setPractice(practice));
-function pauseVideos(container) {
+function pauseVideos(container, playing = null) {
   container.querySelectorAll('video').forEach(video => {
-    if (!video.paused) video.pause();
+    if (video !== playing && !video.paused) video.pause();
   });
 }
+document.querySelector('main').addEventListener('play', event => {
+  if (event.target.matches('video')) pauseVideos(event.currentTarget, event.target);
+}, true);
 document.querySelectorAll('main .record').forEach(record => {
   record.addEventListener('toggle', () => {
     if (!record.open) pauseVideos(record);
@@ -80,7 +110,7 @@ function installPresentation() {
   }
 
   function recordId(slide) {
-    return slide.closest('article')?.id ?? (slide.id || 'top');
+    return slide.closest('article[id], section[id]')?.id ?? 'top';
   }
 
   function render(index) {
@@ -142,7 +172,7 @@ function installPresentation() {
     const wasOpen = deck.open;
     hideDeck();
     if (wasOpen && opener?.isConnected) {
-      opener.focus({ preventScroll: true });
+      (opener.getClientRects().length ? opener : menuButton).focus({ preventScroll: true });
     } else if (location.hash.startsWith('#study-')) {
       showRecord(location.hash.slice(1));
     }

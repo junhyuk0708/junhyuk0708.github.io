@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafaf8">
+  <meta name="theme-color" content="#fcfbf9">
   <meta name="description" content="이준혁의 AI 에이전트 개발과 데이터 분석 포트폴리오. CBT 학습 코치부터 게임 역전승 예측 연구까지, 프로젝트별 기록과 발표를 볼 수 있습니다.">
   <title>이준혁 — AI 에이전트 개발 · 데이터 분석</title>
   <link rel="stylesheet" href="portfolio.css">
@@ -14,7 +14,10 @@
   <header class="site-header">
     <div class="wrap site-bar">
       <a class="wordmark" href="#top" lang="en" aria-label="이준혁 포트폴리오 처음으로">Junhyuk Lee</a>
-      <nav aria-label="주 메뉴">
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>메뉴</button>
+      <nav id="site-nav" aria-label="주 메뉴">
+        <a href="#about">소개</a>
+        <a href="#skills">기술</a>
         <a href="#projects">프로젝트</a>
         <a href="#experience">이력</a>
         <a href="https://github.com/junhyuk0708" lang="en">GitHub <span aria-hidden="true">↗</span></a>
@@ -22,13 +25,29 @@
       </nav>
     </div>
   </header>
-  <main class="wrap">
-    <section class="hero" aria-label="소개" data-slide="intro" data-chapter="소개" data-menu="이준혁">
-      <div class="hero-copy">
-        <h1>이준혁</h1>
-        <p class="role">AI 에이전트 개발과 데이터 분석</p>
-        <p class="intro">가천대학교에서 경기 로그로 역전승을 연구했습니다. 지금은 SSAFY에서 공부하며, 제가 푼 문제를 다시 꺼내고 풀이 이유에 맞춰 복습을 권하는 학습 코치를 만들고 있습니다.</p>
+  <main>
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="wrap cover-inner">
+        <p class="cover-role">AI 에이전트 개발 · 데이터 분석</p>
+        <h1 id="cover-title">이준혁<span lang="en">Junhyuk Lee</span></h1>
+        <p class="cover-copy">경기 로그로 역전승을 연구했고,<br>지금은 학생의 풀이 이유를 읽는 학습 코치를 만듭니다.</p>
+        <div class="cover-actions">
+          <a class="cover-primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+          <a class="cover-secondary deck-link" href="#slides/coach-decisions" aria-haspopup="dialog">CBT 시연 보기 <span aria-hidden="true">▷</span></a>
+        </div>
       </div>
+    </section>
+    <section id="about" class="about-band">
+      <div class="about-layout wrap hero" data-slide="intro" data-chapter="소개" data-menu="이준혁">
+        <div class="hero-copy">
+          <h2>소개</h2>
+          <p class="about-name">이준혁 <span>AI 에이전트 개발 · 데이터 분석</span></p>
+          <p class="intro">가천데이터과학연구센터에서 이미지 분석 연구에 참여했습니다. 석사 과정에서는 목표물 현상금이 열린 20,686경기를 분석해 역전승 예측 논문을 썼습니다. SSAFY에서는 직접 공부에 쓰는 CBT 학습 코치와 이미지 질의응답 모델을 개발했습니다.</p>
+          <dl class="profile-facts">
+            <div><dt>학력</dt><dd>가천대학교 응용통계학 석사<br>응용통계학·컴퓨터공학 학사</dd></div>
+            <div><dt>현재</dt><dd>삼성청년SW·AI아카데미 16기 AI 트랙</dd></div>
+          </dl>
+        </div>
       <figure class="offprint">
         <a class="offprint-paper" href="#study-comeback" aria-label="역전승 예측 연구 기록 읽기">
           <img src="assets/journal-title.webp" width="1100" height="359" alt="이준혁·김남형의 역전승 예측 논문 표제">
@@ -36,18 +55,32 @@
         </a>
         <figcaption><span>이준혁·김남형, <i lang="en">Electronics</i> (2025). 표제와 그림 9 발췌. <a href="https://creativecommons.org/licenses/by/4.0/" lang="en">CC BY 4.0</a></span><a href="https://doi.org/10.3390/electronics14071445">논문 <span aria-hidden="true">↗</span></a></figcaption>
       </figure>
+      </div>
+    </section>
+    <section id="skills" class="skills-band" aria-labelledby="skills-title">
+      <div class="wrap">
+        <h2 id="skills-title">사용 기술</h2>
+        <dl class="skill-list">
+          <div><dt>에이전트 개발</dt><dd>Python · LangGraph · Streamlit</dd></div>
+          <div><dt>모델 학습</dt><dd>QLoRA · YOLOv8 · XGBoost</dd></div>
+          <div><dt>데이터 분석</dt><dd>SQL · 로지스틱 회귀 · 군집 분석</dd></div>
+        </dl>
+      </div>
     </section>
 
-    <section id="projects" aria-labelledby="projects-title">
+    <section id="projects" class="projects-band" aria-labelledby="projects-title">
+      <div class="wrap">
       <div class="section-heading">
         <h2 id="projects-title">프로젝트</h2>
         <a class="deck-link text-link" href="#slides/intro" aria-haspopup="dialog">전체 발표 <span aria-hidden="true">→</span></a>
       </div>
+      <div class="project-grid">
       <article class="project" id="study-coach">
         <details class="record">
           <summary>
             <span class="index-meta">AI 에이전트<small>SSAFY</small></span>
             <span class="index-text"><strong>풀이 이유를 묻는 CBT 학습 코치</strong><span>학생이 개념을 이해하면 범위 밖 문제를 권하고, 수락할 때만 20문항을 21문항으로 늘립니다. 적절한 다음 행동을 고른 횟수는 같은 100사례에서 90건에서 95건으로 늘었고, 새 100사례에서는 87건이었습니다.</span></span>
+            <span class="project-thumb" aria-hidden="true"><img src="assets/coach-feedback.webp" alt="" loading="lazy"></span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
@@ -71,7 +104,39 @@
                 </div>
               </div>
             </section>
-            <section class="study" data-slide="coach-scope" data-chapter="CBT 학습 코치" data-menu="추천과 수락 · 시연 영상">
+            <section class="study" data-slide="coach-decisions" data-chapter="CBT 학습 코치" data-menu="같은 정답, 세 갈래 시연">
+              <p class="chapter">CBT 학습 코치 / 실제 앱 시연</p>
+              <h3>같은 1번을 고른 세 학생, 다음 학습은 달랐습니다</h3>
+              <div class="columns">
+                <div>
+                  <h4>CNN 8번에 정답을 고른 세 학생</h4>
+                  <p>“CNN 모델의 특징과 가장 먼 것은?”에 모두 1번을 골랐습니다. 이미지의 모든 화소를 한 줄로 펼쳐 입력한다는 보기입니다. 20문항 구성과 풀이 이력을 같게 두고 가상 학생의 설명만 바꿨습니다.</p>
+                  <dl class="branch-list">
+                    <div><dt>“1번을 외워서 골랐어요.”</dt><dd>첫 필터가 이미지의 어느 범위를 보는지 한 번 더 물었습니다.</dd></div>
+                    <div><dt>“원본 이미지의 범위는 오히려 좁아져요.”</dt><dd>‘CNN 수용영역’ 카드를 열고 첫 층과 깊은 층을 비교하게 했습니다.</dd></div>
+                    <div><dt>“작은 필터가 이웃 화소를 함께 봅니다.”</dt><dd>깊은 층에서 보는 범위가 넓어진다는 설명을 듣고, 같은 원리를 한 뉴런에 적용하는 651번을 권했습니다.</dd></div>
+                  </dl>
+                </div>
+                <div>
+                  <h4>실제 입력과 코치의 첫 응답</h4>
+                  <figure class="exhibit" data-movie>
+                    <video width="1280" height="720" controls playsinline preload="none" poster="assets/cbt-branches-poster.webp" aria-label="같은 CNN 문항과 정답에 풀이 설명을 바꾼 세 세션의 녹화">
+                      <source src="assets/cbt-branches.mp4" type="video/mp4">
+                      <track kind="captions" srclang="ko" label="한국어" src="assets/cbt-branches.ko.vtt">
+                    </video>
+                    <figcaption>
+                      <div class="chapter-links" role="group" aria-label="학생 설명별 영상 장면">
+                        <a data-start="8.6" href="assets/cbt-branches.mp4#t=8.6" target="_blank" rel="noopener">추가 질문 <small>0:08</small></a>
+                        <a data-start="22.56" href="assets/cbt-branches.mp4#t=22.56" target="_blank" rel="noopener">개념 복습 <small>0:22</small></a>
+                        <a data-start="39.04" href="assets/cbt-branches.mp4#t=39.04" target="_blank" rel="noopener">새 문제 <small>0:39</small></a>
+                      </div>
+                      GPT-6.2 Sol이 각 설명에 처음 반환한 피드백입니다. 1분 15초 · 한국어 해설·자막. <a href="assets/cbt-branches.mp4" target="_blank" rel="noopener">영상 새 탭에서 보기 ↗</a>
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+            </section>
+            <section class="study" data-slide="coach-scope" data-chapter="CBT 학습 코치" data-menu="651번 추천 이유와 수락">
               <p class="chapter">CBT 학습 코치</p>
               <h3>추천을 수락할 때만 20문항이 21문항이 됩니다</h3>
               <div class="columns">
@@ -92,18 +157,18 @@
                   </div>
                 </div>
                 <div>
-                  <h4>실제 앱 녹화 · CNN 8번에서 651번으로</h4>
-                  <figure class="exhibit">
-                    <video width="1440" height="810" controls playsinline preload="none" poster="assets/cbt-scope-poster.webp" aria-label="CBT에서 범위 밖 추천을 수락해 20문항이 21문항이 되는 시연">
-                      <source src="assets/cbt-scope.mp4" type="video/mp4">
-                      <track kind="captions" srclang="ko" label="한국어 해설" src="assets/cbt-scope.ko.vtt">
+                  <h4>왜 CNN 8번 다음에 651번을 권했을까?</h4>
+                  <figure class="exhibit" data-movie>
+                    <video width="1280" height="720" controls playsinline preload="none" poster="assets/cbt-why-poster.webp" aria-label="학생의 수용영역 설명, 651번을 추천한 이유와 수락 후 20문항에서 21문항이 되는 실제 녹화">
+                      <source src="assets/cbt-why.mp4" type="video/mp4">
+                      <track kind="captions" srclang="ko" label="한국어" src="assets/cbt-why.ko.vtt">
                     </video>
                     <figcaption>
                       <dl class="scope-stills" aria-label="영상 속 풀이 범위 확대">
                         <div><dt>추천 직후</dt><dd><img src="assets/scope-offer.webp" width="116" height="29" alt="전체 범위 · 20문항" loading="lazy"></dd></div>
                         <div><dt>수락 직후</dt><dd><img src="assets/scope-accept.webp" width="116" height="29" alt="전체 범위 · 21문항" loading="lazy"></dd></div>
                       </dl>
-                      녹화에서 왼쪽 풀이 범위를 확대한 장면입니다. ‘추천 문제 풀기’를 누르면 651번이 열립니다. 약 17초, 한국어 해설·자막. <a href="assets/cbt-scope.mp4" target="_blank" rel="noopener">영상 새 탭에서 보기 ↗</a>
+                      학생은 깊은 층의 한 출력이 보는 입력 범위가 넓어진다고 설명했습니다. 코치는 그 기준을 한 뉴런에도 적용해 볼 수 있는 651번을 권했습니다. <a href="assets/cbt-why.mp4" target="_blank" rel="noopener">전체 36초 ↗</a> · <a href="assets/cbt-scope.mp4" target="_blank" rel="noopener">수락 장면만 17초 ↗</a>
                     </figcaption>
                   </figure>
                 </div>
@@ -161,7 +226,7 @@
             </section>
           </div>
         </details>
-        <a class="project-play deck-link" href="#slides/coach" aria-label="CBT 학습 코치 발표 보기" aria-haspopup="dialog">발표 <span aria-hidden="true">↗</span></a>
+        <div class="card-actions"><a class="project-play deck-link" href="#slides/coach" aria-label="CBT 학습 코치 발표 보기" aria-haspopup="dialog">발표 보기 ↗</a><a class="deck-link clip-link" href="#slides/coach-decisions" aria-haspopup="dialog">세 갈래 시연 ▷</a><a href="https://github.com/junhyuk0708/AIStudyRiskPreventionAgent">코드 ↗</a></div>
       </article>
 
       <article class="project" id="study-survey">
@@ -169,6 +234,7 @@
           <summary>
             <span class="index-meta">AI 에이전트<small>롯데 AX Challenge</small></span>
             <span class="index-text"><strong>부서에 흩어진 설문 자료 다시 쓰기</strong><span>지난 조사에서 누구에게 무엇을 물었는지 원본 셀까지 찾고, 보유 부서의 승인 후 새 조사에 재사용하는 흐름을 설계했습니다. 롯데 AX Challenge 2026 본선에 진출했습니다.</span></span>
+            <span class="project-thumb" aria-hidden="true"><img src="assets/survey-approval.webp" alt="" loading="lazy"></span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
@@ -193,7 +259,7 @@
             </section>
           </div>
         </details>
-        <a class="project-play deck-link" href="#slides/survey" aria-label="한국후지필름 AX 과제 발표 보기" aria-haspopup="dialog">발표 <span aria-hidden="true">↗</span></a>
+        <div class="card-actions"><a class="project-play deck-link" href="#slides/survey" aria-label="한국후지필름 AX 과제 발표 보기" aria-haspopup="dialog">발표 보기 <span aria-hidden="true">↗</span></a></div>
       </article>
 
       <article class="project" id="study-vqa">
@@ -201,6 +267,7 @@
           <summary>
             <span class="index-meta">멀티모달 모델<small>SSAFY</small></span>
             <span class="index-text"><strong>재활용품 사진에서 개수를 잘못 세는 이유</strong><span>검증 오답 58개를 직접 읽고 수량 질문을 골라 고해상도·다중 시점 추론을 비교했습니다. 최종 비공개 평가에서 954명 중 14위를 기록했습니다.</span></span>
+            <span class="project-thumb" aria-hidden="true"><img src="assets/vqa-validation.webp" alt="" loading="lazy"></span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
@@ -224,7 +291,7 @@
             </section>
           </div>
         </details>
-        <a class="project-play deck-link" href="#slides/vqa" aria-label="이미지 질의응답 발표 보기" aria-haspopup="dialog">발표 <span aria-hidden="true">↗</span></a>
+        <div class="card-actions"><a class="project-play deck-link" href="#slides/vqa" aria-label="이미지 질의응답 발표 보기" aria-haspopup="dialog">발표 보기 <span aria-hidden="true">↗</span></a></div>
       </article>
 
       <article class="project" id="study-comeback">
@@ -232,6 +299,7 @@
           <summary>
             <span class="index-meta">게임 데이터 연구<small>가천대학교 대학원</small></span>
             <span class="index-text"><strong>불리한 팀은 언제 역전하는가</strong><span>목표물 현상금이 켜진 20,686경기에서 팀 숙련도 지표를 만들고, 역전에 실패한 한 경기까지 모델의 판단을 추적했습니다. <i lang="en">Electronics</i> 제1저자 논문으로 게재했습니다.</span></span>
+            <span class="project-thumb" aria-hidden="true"><img src="assets/match-correlations.webp" alt="" loading="lazy"></span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
@@ -266,7 +334,7 @@
             </section>
           </div>
         </details>
-        <a class="project-play deck-link" href="#slides/comeback" aria-label="MOBA 역전승 연구 발표 보기" aria-haspopup="dialog">발표 <span aria-hidden="true">↗</span></a>
+        <div class="card-actions"><a class="project-play deck-link" href="#slides/comeback" aria-label="MOBA 역전승 연구 발표 보기" aria-haspopup="dialog">발표 보기 <span aria-hidden="true">↗</span></a><a href="https://doi.org/10.3390/electronics14071445">논문 ↗</a></div>
       </article>
 
       <article class="project" id="study-tomato">
@@ -274,6 +342,7 @@
           <summary>
             <span class="index-meta">영상 분류 연구<small>한국빅데이터학회</small></span>
             <span class="index-text"><strong>적은 라벨로 토마토 잎 병해 분류하기</strong><span>한 장에 여러 잎이 찍힌 사진에서 학습 표본을 더 찾았습니다. 전체 잎의 정확도가 가장 높았던 반복 횟수와 희귀 병해를 가장 잘 찾은 횟수가 달랐습니다.</span></span>
+            <span class="project-thumb" aria-hidden="true"><img src="assets/leaf-workflow.webp" alt="" loading="lazy"></span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
@@ -322,7 +391,7 @@
             </section>
           </div>
         </details>
-        <a class="project-play deck-link" href="#slides/tomato" aria-label="토마토 잎 병해 분류 발표 보기" aria-haspopup="dialog">발표 <span aria-hidden="true">↗</span></a>
+        <div class="card-actions"><a class="project-play deck-link" href="#slides/tomato" aria-label="토마토 잎 병해 분류 발표 보기" aria-haspopup="dialog">발표 보기 <span aria-hidden="true">↗</span></a><a href="https://github.com/junhyuk0708/KoTomatoLeafDiseaseClassifier">실험표·코드 ↗</a></div>
       </article>
 
       <article class="project" id="study-banking">
@@ -330,6 +399,7 @@
           <summary>
             <span class="index-meta">고객 행동 분석<small>모바일 뱅킹</small></span>
             <span class="index-text"><strong>모바일 뱅킹의 비활성 고객 찾기</strong><span>약 80만 명의 행동 로그로 접속 공백과 거래 습관을 비교했습니다. 신규 고객에게는 첫 이용을 돕는 챌린지를, 주말 활동이 많은 고객에게는 동반 참여 이벤트를 제안했습니다.</span></span>
+            <span class="project-thumb" aria-hidden="true"><img src="assets/banking-clusters.webp" alt="" loading="lazy"></span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
@@ -356,7 +426,7 @@
             </section>
           </div>
         </details>
-        <a class="project-play deck-link" href="#slides/banking" aria-label="모바일 뱅킹 행동 분석 발표 보기" aria-haspopup="dialog">발표 <span aria-hidden="true">↗</span></a>
+        <div class="card-actions"><a class="project-play deck-link" href="#slides/banking" aria-label="모바일 뱅킹 행동 분석 발표 보기" aria-haspopup="dialog">발표 보기 <span aria-hidden="true">↗</span></a></div>
       </article>
 
       <article class="project" id="study-market">
@@ -364,6 +434,7 @@
           <summary>
             <span class="index-meta">지역 상권 분석<small>설문 조사</small></span>
             <span class="index-text"><strong>청년이 동네 상권을 자주 찾는 조건</strong><span>유효 설문 86건에서 매장 접근성과 방문 빈도의 관계를 추정하고, 희망 메뉴 응답과 함께 식음료 점포 유치안에 반영했습니다.</span></span>
+            <span class="project-thumb" aria-hidden="true"><img src="assets/market-visit-reasons.webp" alt="" loading="lazy"></span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
@@ -388,11 +459,13 @@
             </section>
           </div>
         </details>
-        <a class="project-play deck-link" href="#slides/market" aria-label="지역 상권 분석 발표 보기" aria-haspopup="dialog">발표 <span aria-hidden="true">↗</span></a>
+        <div class="card-actions"><a class="project-play deck-link" href="#slides/market" aria-label="지역 상권 분석 발표 보기" aria-haspopup="dialog">발표 보기 <span aria-hidden="true">↗</span></a></div>
       </article>
+      </div>
+      </div>
     </section>
 
-    <section class="experience" id="experience" data-slide="experience" data-chapter="이력" data-menu="학력과 활동">
+    <section class="experience wrap" id="experience" data-slide="experience" data-chapter="이력" data-menu="학력과 활동">
       <div class="section-heading"><h2>이력</h2></div>
       <ol class="history">
         <li><span class="period">2026.07 – 현재</span><div><h3>삼성청년SW·AI아카데미 16기</h3><p>AI 트랙에서 이미지 질의응답 모델을 학습하고 Django REST API를 개발했습니다.</p></div></li>
@@ -402,7 +475,7 @@
       </ol>
     </section>
   </main>
-  <footer class="site-footer"><div class="wrap"><span>이준혁</span><a href="#top">맨 위로 ↑</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><span>이준혁</span><a href="https://unsplash.com/photos/pSmD3L7z8hs">표지 사진 · Kari Shea / Unsplash</a><a href="#top">맨 위로 ↑</a></div></footer>
 
   <dialog id="deck" class="deck" aria-label="이준혁 포트폴리오 발표">
     <header class="reader-bar"><span class="reader-name">이준혁 <span>포트폴리오</span></span><div class="reader-tools"><label for="slide-menu">목차</label><select id="slide-menu"></select><button id="close-deck" type="button">발표 종료</button></div></header>
