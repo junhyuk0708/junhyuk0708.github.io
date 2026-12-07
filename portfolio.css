@@ -79,10 +79,11 @@ img { display: block; max-width: 100%; height: auto; }
 .columns h4:not(:first-child) { margin-top: 1.12em; }
 .columns p { line-height: 1.75; }
 .columns p + p, .columns table + p { margin-top: .7em; }
+.columns blockquote { margin: .4em 0; border-left: 2px solid #a5b7d4; padding: .35em 0 .35em 1em; line-height: 1.75; }
 .source, .exhibit figcaption, table caption { color: var(--muted); font-size: .82em; }
 .columns .source, .exhibit figcaption { margin-top: 10px; }
 .sources { display: flex; gap: 8px 22px; flex-wrap: wrap; margin-top: 1.2em; font-size: .85em; }
-.sources a, .exhibit a, .offprint figcaption a { text-decoration: underline; text-underline-offset: .26em; text-decoration-color: #8d9795; }
+.sources a, .exhibit a, .offprint figcaption a, .history p a { text-decoration: underline; text-underline-offset: .26em; text-decoration-color: #8d9795; }
 .evidence-list > div, .measures > div { border-top: 1px solid var(--rule); padding: .52em 0; }
 .evidence-list dt { font-weight: 640; }
 .evidence-list dd { color: var(--muted); }
@@ -150,7 +151,7 @@ html:has(.deck[open]) { overflow: hidden; }
   .reader-sheet { align-content: start; }
 }
 @media (min-width: 761px) and (max-height: 780px) {
-  .reader-sheet { padding-block: 16px; }
+  .reader-sheet { padding-block: 13px; }
   .reader-sheet .study { font-size: clamp(16px, 1.28vw, 19px); }
   .reader-sheet .study h3 { font-size: clamp(29px, 2.8vw, 41px); }
 }

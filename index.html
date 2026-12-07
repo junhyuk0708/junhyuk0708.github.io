@@ -57,9 +57,9 @@
               <div class="columns">
                 <div>
                   <h4>개발 배경</h4>
-                  <p>SSAFY에서 복습하려고 684문항 CBT를 만들었습니다. 정오답 기록만 보면 보기의 말을 외운 경우와 원리를 이해한 경우가 똑같이 정답으로 남았습니다.</p>
+                  <p>SSAFY에서 복습하려고 684문항 CBT를 만들었습니다. RNN 문제를 맞혀도 ‘기울기 소실’이라는 용어를 외운 학생과 그 이유까지 설명하는 학생은 같은 1점을 받았습니다. 두 학생에게 서로 다른 복습을 권하고 싶었습니다.</p>
                   <h4>코치가 읽는 정보</h4>
-                  <p>개념 카드가 연결된 201문항에서는 GPT-6.2 Sol이 학생의 설명과 같은 주제의 풀이 이력을 읽습니다. 코치가 인용한 말과 추천 문항은 서비스에서 다시 확인합니다.</p>
+                  <p>개념 카드를 연결한 201문항에서는 같은 주제의 최근 5번 중 서로 다른 두 문제를 틀리면 앱이 풀이 이유를 묻습니다. 답변을 보내면 GPT-6.2 Sol이 학생의 말과 풀이 이력으로 다음 행동을 고릅니다. 앱은 학생 발언의 인용과 추천 문항의 주제를 확인합니다.</p>
                   <p class="source">직접 이 도구로 복습하던 기간의 제 성적은 단원평가 99점, 월말평가 100점이었습니다.</p>
                 </div>
                 <div>
@@ -110,13 +110,38 @@
                     <tr><th scope="row">개발용 100사례</th><td>90/100</td><td><strong>95/100</strong></td></tr>
                     <tr><th scope="row">이해했고 후보가 범위 밖에만 있던 사례</th><td>2/7</td><td><strong>7/7</strong></td></tr>
                   </tbody></table>
-                  <p>전체에서 6건이 개선되고 1건이 악화됐습니다. 개선된 6건 중 5건이 범위 밖 문제 추천에서 나왔습니다.</p>
+                  <p>질문·학생 설명·후보 순서를 같게 두고 각 버전의 첫 응답을 채점했습니다. 6건이 개선되고 1건이 악화됐습니다. 개선된 6건 중 5건은 범위 밖 문제 추천이었습니다.</p>
                 </div>
                 <div>
                   <h4>코드를 고정하고 다시 검증한 결과</h4>
-                  <p>이전에 채점하지 않은 CBT 15문항과 새 가상 학생 답변 100개를 20문항 세션에서 평가했습니다. 87건이 사전 기준과 일치했습니다. 나머지 13건은 모두 질문을 한 번 더 해야 할 때 복습 카드를 먼저 제시했습니다.</p>
+                  <p>기존 평가에 쓰지 않은 CBT 15문항에 새 가상 학생 답변 100개를 붙였습니다. 기대 행동을 먼저 정하고 각 20문항 세션에서 받은 첫 응답을 채점하니 87건이 일치했습니다.</p>
                   <h4>복습 자료의 근거 검색</h4>
-                  <p>18번에서는 벡터 검색과 BM25의 순위를 합친 RRF가 기존 재정렬 상위 5개에서 빠진 ‘에이전트 환경’의 정의를 3위로 찾았습니다. 근거를 확인한 78문항 전체의 상위 5개 적중은 기존 재정렬 46건, RRF 43건이어서 기존 방식을 유지했습니다.</p>
+                  <p>18번에서는 벡터 검색과 BM25의 순위를 합친 RRF가 기존 재정렬에서 놓친 ‘에이전트 환경’의 정의를 3위로 찾았습니다. 교재 근거를 미리 확인한 78문항의 상위 5개 적중은 기존 재정렬 46건, RRF 43건이어서 기존 방식을 유지했습니다.</p>
+                </div>
+              </div>
+            </section>
+            <section class="study" data-slide="coach-errors" data-chapter="CBT 학습 코치" data-menu="암기 답변에서 남은 오류">
+              <p class="chapter">CBT 학습 코치 / 오류 분석</p>
+              <h3>남은 13건은 모두 답만 기억한 학생에게서 나왔습니다</h3>
+              <div class="columns">
+                <div>
+                  <h4>설명 유형별 다음 행동 일치 건수</h4>
+                  <table>
+                    <caption>앞의 두 열은 같은 사례, 마지막 열은 새 사례</caption>
+                    <thead><tr><th scope="col">학생 설명</th><th scope="col">수정 전</th><th scope="col">수정 후</th><th scope="col">새 사례</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">답만 기억</th><td>29/34</td><td>30/34</td><td><strong>21/34</strong></td></tr>
+                      <tr><th scope="row">개념 혼동</th><td>33/33</td><td>32/33</td><td>33/33</td></tr>
+                      <tr><th scope="row">개념 이해</th><td>28/33</td><td>33/33</td><td>33/33</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div>
+                  <h4>525번에서 학생이 이미 말해 준 것</h4>
+                  <blockquote>“문제에서 고정된 비율을 물으면 학습률이라고 표시했어요. 그 숫자를 바꾸면 어떻게 되는지는 아직 못 풀겠어요.”</blockquote>
+                  <p class="source">새 평가에 사용한 가상 학생의 답변</p>
+                  <h4>필요했던 다음 행동</h4>
+                  <p>학생은 용어를 기억했고, 값을 바꾸면 무슨 일이 생기는지에서 막혔습니다. 기준은 이 부분을 자기 말로 설명할 기회를 한 번 더 주는 것이었습니다. 코치는 곧바로 복습 카드를 열었습니다. 나머지 12건도 같은 순서에서 어긋났습니다.</p>
                 </div>
               </div>
             </section>
@@ -129,19 +154,26 @@
         <details class="record">
           <summary>
             <span class="index-meta">AI 에이전트<small>롯데 AX Challenge</small></span>
-            <span class="index-text"><strong>부서에 흩어진 설문 자료 다시 쓰기</strong><span>기존 설문의 원본 셀과 버전을 기록하고, 보유 부서의 승인을 받아 다음 조사에 활용하도록 설계했습니다.</span></span>
+            <span class="index-text"><strong>부서에 흩어진 설문 자료 다시 쓰기</strong><span>지난 조사에서 누구에게 무엇을 물었는지 원본 셀까지 찾고, 보유 부서의 승인 후 새 조사에 재사용하는 흐름을 설계했습니다. 롯데 AX Challenge 2026 본선에 진출했습니다.</span></span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
             <section class="study" data-slide="survey" data-chapter="한국후지필름 AX 과제" data-menu="자료 탐색과 재사용">
-              <p class="chapter">한국후지필름 AX 과제</p><h3>다음 조사에 쓸 자료를 보유 부서와 연결합니다</h3>
+              <p class="chapter">한국후지필름 AX 과제</p><h3>지난 설문의 구매 경험 비율을 다시 써도 될까?</h3>
               <div class="columns">
-                <div><h4>업무에서 출발한 질문</h4><p>새 설문을 준비할 때 지난 조사에서 이미 물어본 문항과 응답 대상을 어떻게 찾을 수 있을까? 업무 질문과 KPI를 받으면 에이전트가 필요한 자료와 보유 부서를 제안하도록 설계했습니다.</p>
-                  <h4>결과</h4><p>롯데 AX Challenge 2026 한국후지필름 과제로 본선에 진출했습니다.</p></div>
-                <div><h4>조사 자료가 다시 쓰이기까지</h4>
-                  <dl class="evidence-list"><div><dt>자료 요청</dt><dd>업무 질문에 맞는 자료의 담당 부서에 사용 승인을 요청합니다.</dd></div>
-                    <div><dt>원본 대조</dt><dd>승인된 엑셀의 문항과 응답 대상을 원본 셀 위치·버전과 함께 저장합니다.</dd></div>
-                    <div><dt>다음 조사</dt><dd>기존 자료를 찾아 보유 부서의 재승인을 거쳐 사용합니다.</dd></div></dl>
+                <div>
+                  <h4>제가 설계한 자료 요청 흐름</h4>
+                  <p>같은 ‘구매 경험’도 누구에게 언제 물었는지에 따라 의미가 달라집니다. 담당자가 업무 질문과 KPI를 입력하면 에이전트가 필요한 자료와 보유 부서를 제안합니다. 승인을 받은 뒤 문항·응답 대상·조사 시점을 엑셀의 원본 셀과 버전에 연결합니다.</p>
+                  <h4>다음 조사에서의 사용</h4>
+                  <p>담당자는 이전 문항과 조사 대상을 대조한 뒤 재사용 승인을 요청할 수 있습니다. 이 설문 분석 에이전트로 롯데 AX Challenge 2026 본선에 진출했습니다.</p>
+                </div>
+                <div>
+                  <h4>구매 경험 비율의 분모를 정한 방법</h4>
+                  <dl class="evidence-list">
+                    <div><dt>‘구매 경험 없음’이라고 답함</dt><dd>실제로 답한 사람이므로 유효 응답에 포함합니다.</dd></div>
+                    <div><dt>응답 칸이 비어 있음</dt><dd>무응답으로 집계해 분모에서 제외합니다. 전체 제출자 수를 그대로 쓰면 비율이 달라집니다.</dd></div>
+                    <div><dt>유효 응답이 한 건도 없음</dt><dd>해당 지표의 계산을 보류합니다. 보고서에는 근거가 있는 지표만 수치로 표시합니다.</dd></div>
+                  </dl>
                 </div>
               </div>
             </section>
@@ -154,14 +186,29 @@
         <details class="record">
           <summary>
             <span class="index-meta">멀티모달 모델<small>SSAFY</small></span>
-            <span class="index-text"><strong>이미지에서 개수를 잘못 세는 이유</strong><span>수량을 묻는 질문을 따로 모아, 원본 이미지를 확대해 보는 추론 방식을 비교했습니다.</span></span>
+            <span class="index-text"><strong>재활용품 사진에서 개수를 잘못 세는 이유</strong><span>검증 오답 58개를 직접 읽고 수량 질문을 골라 고해상도·다중 시점 추론을 비교했습니다. 최종 비공개 평가에서 954명 중 14위를 기록했습니다.</span></span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
             <section class="study" data-slide="vqa" data-chapter="이미지 질의응답" data-menu="수량 질문의 오답 분석">
-              <p class="chapter">SSAFY 이미지 질의응답 대회</p><h3>수량 질문의 오답에서 추론 실험을 시작했습니다</h3>
-              <div class="columns"><div><h4>오답을 나눈 기준</h4><p>Qwen 기반 모델을 미세조정한 뒤 질문을 수량, 재질, 물체 종류별로 나눴습니다. 수량을 묻는 질문에서 검증 정답률이 낮았습니다.</p><h4>비교한 방법</h4><p>사진 속 물체의 개수를 더 자세히 확인할 수 있도록 수량 질문을 중심으로 원본 이미지를 확대하는 추론 방식을 비교했습니다.</p></div>
-                <div><h4>검증과 대회 결과</h4><dl class="measures"><div><dt>수량 질문 검증 정답률</dt><dd>85.19%</dd></div><div><dt>최종 비공개 평가 점수</dt><dd>0.93969</dd></div><div><dt>최종 순위</dt><dd>954명 중 14위</dd></div></dl></div></div>
+              <p class="chapter">SSAFY 이미지 질의응답 대회</p><h3>오답 58개를 다시 읽고, 수량 질문의 입력을 바꿨습니다</h3>
+              <div class="columns">
+                <div>
+                  <h4>같은 사진을 두 번 보지 않도록</h4>
+                  <p>재활용품 사진을 보고 한국어 질문의 답을 고르는 과제였습니다. 한 사진에 딸린 질문을 함께 묶어 5,073건을 학습 4,061건과 내부 검증 1,012건으로 나눴습니다. 두 집합에 같은 사진이 들어가지 않았는지 확인했습니다.</p>
+                  <h4>제가 비교한 학습·추론 방법</h4>
+                  <p>Qwen 비전언어모델을 QLoRA로 미세조정하고 학습 때 선택지 순서를 바꿨습니다. 검증 오답 58개를 직접 살펴 모델의 착오와 데이터 문제를 구분했습니다. 수량 질문 정답률이 85.19%여서 원본을 더 높은 해상도로 보는 방법과 여러 시점으로 나누어 보는 방법을 비교했습니다.</p>
+                </div>
+                <div>
+                  <h4>어디에서 측정한 결과인가</h4>
+                  <dl class="measures">
+                    <div><dt>내부 검증 · 수량 질문 정답률</dt><dd>85.19%</dd></div>
+                    <div><dt>대회 공개 평가 순위</dt><dd>2위</dd></div>
+                    <div><dt>최종 비공개 평가 점수</dt><dd>0.93969</dd></div>
+                    <div><dt>최종 비공개 평가 순위</dt><dd>954명 중 14위</dd></div>
+                  </dl>
+                </div>
+              </div>
             </section>
           </div>
         </details>
@@ -172,23 +219,33 @@
         <details class="record">
           <summary>
             <span class="index-meta">게임 데이터 연구<small>가천대학교 대학원</small></span>
-            <span class="index-text"><strong>불리한 팀은 언제 역전하는가</strong><span>리그 오브 레전드의 목표물 현상금이 켜진 20,686경기에서 팀 숙련도와 경기 행동을 분석했습니다.</span></span>
+            <span class="index-text"><strong>불리한 팀은 언제 역전하는가</strong><span>목표물 현상금이 켜진 20,686경기에서 팀 숙련도 지표를 만들고, 역전에 실패한 한 경기까지 모델의 판단을 추적했습니다. <i lang="en">Electronics</i> 제1저자 논문으로 게재했습니다.</span></span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
             <section class="study" data-slide="comeback" data-chapter="MOBA 역전승 예측" data-menu="연구 질문과 경기 표본">
               <p class="chapter">석사 연구 / Electronics 제1저자 논문</p><h3>목표물 현상금이 켜진 경기로 역전승을 정의했습니다</h3>
-              <div class="columns"><div><h4>연구 질문</h4><p>게임이 불리한 팀에 추가 보상을 열어준 뒤, 어느 팀이 흐름을 뒤집을 수 있을까? 리그 오브 레전드 한국 서버의 경기 기록에서 이 시점을 찾았습니다.</p><h4>지표 설계</h4><p>자원·교전·오브젝트·시야 지표와 함께 팀원의 가중 챔피언 숙련도와 주력 챔피언 유사도를 구성했습니다. 모델이 어떤 지표를 근거로 판단했는지는 개별 경기의 SHAP 값으로 확인했습니다.</p></div>
-                <div><h4>수집에서 분석 표본까지</h4><dl class="measures"><div><dt>처음 수집한 경기 ID</dt><dd>855,858</dd></div><div><dt>중복 제거 후 솔로 랭크 경기</dt><dd>24,985</dd></div><div><dt>현상금이 활성화된 분석 경기</dt><dd>20,686</dd></div></dl>
-                <p class="source">한국 서버 패치 14.18. 2024년 9월 11일부터 24일까지 수집했습니다.</p></div></div>
-              <p class="sources"><a href="https://doi.org/10.3390/electronics14071445">게재 논문 ↗</a><a href="https://www.kaggle.com/datasets/dlwnsgur0708/league-of-legends-comeback-dataset">공개 데이터셋 ↗</a></p>
+              <div class="columns">
+                <div>
+                  <h4>경기 로그에서 역전승을 어떻게 찾았나</h4>
+                  <p>리그 오브 레전드에서 불리한 팀에 목표물 현상금이 열리고 그 팀이 끝내 이기면 역전승으로 기록했습니다. Riot API로 경기·참가자 데이터를 수집하고, 현상금 발동부터 경기 종료까지 두 팀의 자원·교전·시야 차이를 집계했습니다.</p>
+                  <h4>팀 숙련도를 나타내는 두 지표</h4>
+                  <p>최근 플레이와 성적 등급을 반영해 팀원들의 챔피언 숙련도 평균과 편차를 구했습니다. 또 팀원마다 숙련도 상위 10개 챔피언을 뽑아, 팀 안에서 주력 챔피언 구성이 얼마나 비슷한지 수치화했습니다.</p>
+                </div>
+                <div>
+                  <h4>수집에서 분석 표본까지</h4>
+                  <dl class="measures"><div><dt>처음 수집한 경기 ID</dt><dd>855,858</dd></div><div><dt>중복 제거 후 솔로 랭크 경기</dt><dd>24,985</dd></div><div><dt>현상금이 활성화된 분석 경기</dt><dd>20,686</dd></div></dl>
+                  <p class="source">한국 서버 패치 14.18, 2024년 9월 11–24일. 역전승 비율을 유지해 학습 16,548경기와 테스트 4,138경기로 나누고, 학습 쪽에서 3겹 교차검증을 했습니다.</p>
+                </div>
+              </div>
+              <p class="sources"><a href="https://doi.org/10.3390/electronics14071445">게재 논문 ↗</a><a href="https://github.com/junhyuk0708/lol-data-collector">경기 수집 코드 ↗</a><a href="https://www.kaggle.com/datasets/dlwnsgur0708/league-of-legends-comeback-dataset">공개 데이터셋 ↗</a></p>
             </section>
             <section class="study" data-slide="comeback-models" data-chapter="MOBA 역전승 예측" data-menu="모델 비교와 해석">
               <p class="chapter">MOBA 역전승 예측</p><h3>역전승을 찾는 기준에 따라 모델 선택이 달라졌습니다</h3>
               <div class="columns"><div><h4>최적화한 모델 비교</h4><table><caption>논문 표 8의 테스트 결과</caption><thead><tr><th scope="col">모델</th><th scope="col">재현율</th><th scope="col">F1</th></tr></thead><tbody>
                 <tr><th scope="row">MLP (128, 64)</th><td>0.9394</td><td><strong>0.9502</strong></td></tr><tr><th scope="row">Hard Voting</th><td><strong>0.9470</strong></td><td>0.9470</td></tr></tbody></table>
-                <p>MLP의 F1이 가장 높았고, 다수결 앙상블은 실제 역전승을 더 많이 찾아냈습니다.</p>
-                <h4>개별 경기에서 확인한 한계</h4><p>한 경기에서는 장로 드래곤과 억제기 확보 기록 때문에 역전 확률을 약 0.67로 예측했지만 실제로는 패배했습니다. 미니언 처치와 어시스트 차이는 반대 방향으로 작용했습니다.</p></div>
+                <p>F1은 MLP가 가장 높았습니다. 테스트에서 실제로 역전한 264경기에 각 모델의 재현율을 적용하면 MLP는 248건, 다수결은 250건을 찾아낸 셈입니다.</p>
+                <h4>0.67로 예측하고도 틀린 경기</h4><p>SHAP으로 한 경기의 예측을 풀어보니 장로 드래곤과 억제기는 역전 쪽으로, 미니언 처치와 어시스트 차이는 패배 쪽으로 점수를 움직였습니다. 모델이 역전을 예상한 이 팀은 결국 패했습니다.</p></div>
                 <figure class="exhibit"><img src="assets/feature-importance.webp" width="1500" height="989" alt="XGBoost 변수 중요도. 챔피언 처치의 정보 이득이 가장 크고 숙련도 관련 변수는 분할에 자주 사용됐다." loading="lazy"><figcaption>XGBoost가 각 변수를 사용한 빈도와 정보 이득. Lee &amp; Kim, <i>Electronics</i> (2025), 그림 7. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure></div>
               <p class="sources"><a href="https://doi.org/10.3390/electronics14071445">논문과 원본 도표 ↗</a></p>
             </section>
@@ -201,16 +258,47 @@
         <details class="record">
           <summary>
             <span class="index-meta">영상 분류 연구<small>한국빅데이터학회</small></span>
-            <span class="index-text"><strong>적은 라벨로 토마토 잎 병해 분류하기</strong><span>사진 속에서 추가로 찾은 잎을 다음 학습에 사용하고, 재학습을 몇 번 반복할지 비교했습니다.</span></span>
+            <span class="index-text"><strong>적은 라벨로 토마토 잎 병해 분류하기</strong><span>한 장에 여러 잎이 찍힌 사진에서 학습 표본을 더 찾았습니다. 전체 잎의 정확도가 가장 높았던 반복 횟수와 희귀 병해를 가장 잘 찾은 횟수가 달랐습니다.</span></span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
             <section class="study" data-slide="tomato" data-chapter="토마토 잎 병해 분류" data-menu="재귀 학습과 정확도">
               <p class="chapter">한국빅데이터학회지 제1저자 논문</p><h3>기존 사진에서 더 찾은 잎으로 다시 학습했습니다</h3>
-              <div class="columns"><div><h4>라벨이 부족한 병해 클래스</h4><p>YOLOv8로 기존 사진에서 라벨이 붙지 않은 잎을 더 찾고, 잘라낸 잎으로 EfficientNet-B0를 학습했습니다. 원본 사진과 잎 추출 테스트셋을 구분해 평가했습니다.</p>
-              <h4>잎 추출 테스트셋 정확도</h4><table><thead><tr><th scope="col">학습 조건</th><th scope="col">정확도</th></tr></thead><tbody><tr><th scope="row">기본 모델</th><td>93.63%</td></tr><tr><th scope="row">재귀 학습 3회와 잎 추출</th><td><strong>98.92%</strong></td></tr><tr><th scope="row">재귀 학습 4회와 잎 추출</th><td>98.45%</td></tr></tbody></table></div>
+              <div class="columns"><div>
+                <h4>사진 한 장에서 학습할 잎을 더 찾기</h4>
+                <p>병해마다 라벨 수가 달랐고, 원본 사진에는 표시되지 않은 잎도 있었습니다. YOLOv8로 추가 잎을 찾고 겹친 탐지 상자를 정리해 다음 학습에 넣었습니다. 잘라낸 잎의 병해는 EfficientNet-B0로 분류했습니다.</p>
+                <h4>잎을 자르는 것 자체의 효과</h4>
+                <table><caption>재귀 학습 적용 전, 테스트 이미지별 정확도</caption>
+                  <thead><tr><th scope="col">학습 입력</th><th scope="col">원본 사진</th><th scope="col">잘라낸 잎</th></tr></thead>
+                  <tbody><tr><th scope="row">기본 학습</th><td>97.66%</td><td>93.63%</td></tr><tr><th scope="row">잎을 잘라 학습</th><td>97.59%</td><td><strong>98.60%</strong></td></tr></tbody>
+                </table>
+              </div>
                 <figure class="exhibit"><img src="assets/leaf-workflow.webp" alt="데이터 수집과 전처리, YOLOv8 잎 탐지, 추출한 잎의 EfficientNet-B0 분류 과정" width="1073" height="554" loading="lazy"><figcaption>토마토 잎 병해 분류의 연구 프레임워크. 이준혁·김남형, 한국빅데이터학회지 (2024), 그림 4.</figcaption></figure></div>
               <p class="sources"><a href="https://doi.org/10.36498/kbigdt.2024.9.1.61">논문 ↗</a><a href="https://github.com/junhyuk0708/KoTomatoLeafDiseaseClassifier">코드와 실험표 ↗</a></p>
+            </section>
+            <section class="study" data-slide="tomato-classes" data-chapter="토마토 잎 병해 분류" data-menu="전체 잎과 잎마름역병 비교">
+              <p class="chapter">토마토 잎 병해 분류 / 실험 결과</p>
+              <h3>가장 드문 병해는 두 번째 학습에서 더 잘 찾았습니다</h3>
+              <div class="columns">
+                <div>
+                  <h4>반복 횟수별로 달라진 정확도</h4>
+                  <table><caption>같은 잎 추출 테스트셋, 전체와 잎마름역병</caption>
+                    <thead><tr><th scope="col">학습 조건</th><th scope="col">전체 잎</th><th scope="col">잎마름역병</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">기본 학습</th><td>93.63%</td><td>29.03%</td></tr>
+                      <tr><th scope="row">잎 추출만 적용</th><td>98.60%</td><td>87.10%</td></tr>
+                      <tr><th scope="row">잎 추출 + 재귀 2회</th><td>98.88%</td><td><strong>100.00%</strong></td></tr>
+                      <tr><th scope="row">잎 추출 + 재귀 3회</th><td><strong>98.92%</strong></td><td>93.55%</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div>
+                  <h4>어떤 오류를 줄일지에 따라 달랐던 선택</h4>
+                  <p>세 번째 학습에서 전체 잎의 정확도는 두 번째보다 0.04%p 올랐지만, 데이터가 가장 적었던 잎마름역병의 정확도는 6.45%p 내렸습니다. 네 번째 학습에서는 전체 정확도도 98.45%로 내려갔습니다.</p>
+                  <p>그래서 반복 횟수를 평가할 때 전체 정확도와 병해별 결과를 함께 기록했습니다. 희귀 병해를 놓치는 비용이 큰 상황이라면 두 번째 모델을 검토할 근거가 됩니다.</p>
+                </div>
+              </div>
+              <p class="sources"><a href="https://github.com/junhyuk0708/KoTomatoLeafDiseaseClassifier#실험-결과">실험 결과표 7·8 ↗</a></p>
             </section>
           </div>
         </details>
@@ -221,14 +309,30 @@
         <details class="record">
           <summary>
             <span class="index-meta">고객 행동 분석<small>모바일 뱅킹</small></span>
-            <span class="index-text"><strong>모바일 뱅킹의 비활성 고객 찾기</strong><span>접속 간격과 서비스 이용 기록을 바탕으로 비활성 기준을 정하고 고객군별 행동을 비교했습니다.</span></span>
+            <span class="index-text"><strong>모바일 뱅킹의 비활성 고객 찾기</strong><span>약 80만 명의 행동 로그로 접속 공백과 거래 습관을 비교했습니다. 신규 고객에게는 첫 이용을 돕는 챌린지를, 주말 활동이 많은 고객에게는 동반 참여 이벤트를 제안했습니다.</span></span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
             <section class="study" data-slide="banking" data-chapter="모바일 뱅킹 고객 분석" data-menu="비활성 기준과 고객군">
-              <p class="chapter">모바일 뱅킹 고객 행동 분석</p><h3>접속 기록이 끊기는 시점을 기준으로 고객을 나눴습니다</h3>
-              <div class="columns"><div><h4>분석 기준</h4><p>7일 이상 활동 로그가 없는 상태를 비활성으로 정의했습니다. 최근 접속 경과일, 평균 접속 주기, 거래와 프로모션 참여 비율 등을 사용자 단위로 집계했습니다.</p><h4>분석 방법</h4><p>활동 지표와 인구통계 특성을 바탕으로 K-means를 적용해 세 고객군을 나누고, 비활성 위험도에 따른 이용 패턴을 비교했습니다.</p></div>
-              <div><h4>고객군에서 관찰한 차이</h4><dl class="evidence-list"><div><dt>고위험군</dt><dd>20·30대와 신규 가입자의 비중이 높고, 프로모션 참여와 실제 서비스 이용이 적었습니다.</dd></div><div><dt>저위험군</dt><dd>중장년 이용자 비중이 높고 주말 접속과 서비스 활동이 활발했습니다.</dd></div><div><dt>제안</dt><dd>신규 고객에게는 초기 서비스 이용을 돕는 일상 챌린지를, 활동이 꾸준한 고객에게는 동반 참여 이벤트를 제안했습니다.</dd></div></dl></div></div>
+              <p class="chapter">모바일 뱅킹 고객 행동 분석</p><h3>접속이 뜸해진 고객에게 어떤 이용 경험을 권할까?</h3>
+              <div class="columns">
+                <div>
+                  <h4>약 80만 명의 로그를 고객별로 집계</h4>
+                  <p>7일 이상 활동 기록이 없는 구간을 비활성으로 정의했습니다. 최근 접속 경과일과 평소 접속 주기, 거래·서비스 이용·프로모션 참여 비율을 계산하고 자산·카드 사용 정보와 함께 고객별로 묶었습니다.</p>
+                  <h4>군집에서 관찰한 행동과 제안</h4>
+                  <dl class="evidence-list">
+                    <div><dt>가입 초기, 서비스 이용이 적은 고객</dt><dd>고위험군에는 20·30대와 신규 가입자가 많았습니다. 첫 접속 이후에도 다시 들어올 계기를 만들도록 일상 챌린지를 제안했습니다.</dd></div>
+                    <div><dt>주말에도 꾸준히 접속하는 고객</dt><dd>저위험군에는 주말 활동이 활발한 40~60대가 많았습니다. 이 이용 습관에 맞춰 지인과 함께 참여하는 주말 이벤트를 제안했습니다.</dd></div>
+                  </dl>
+                </div>
+                <div>
+                  <h4>세 고객군을 비교한 근거</h4>
+                  <figure class="exhibit">
+                    <img src="assets/banking-clusters.webp" width="1120" height="700" loading="lazy" alt="군집 수 1개에서 3개 사이에 군집 내 제곱거리 합이 크게 떨어지고 이후 완만해지는 꺾은선 그래프">
+                    <figcaption>K-means 군집 수를 1개부터 9개까지 바꾼 실험. 3개 이후에는 고객과 군집 중심 사이의 제곱거리 합이 완만하게 줄어 세 군집의 행동을 비교했습니다.</figcaption>
+                  </figure>
+                </div>
+              </div>
             </section>
           </div>
         </details>
@@ -239,14 +343,28 @@
         <details class="record">
           <summary>
             <span class="index-meta">지역 상권 분석<small>설문 조사</small></span>
-            <span class="index-text"><strong>청년이 동네 상권을 자주 찾는 조건</strong><span>지역 청년의 유효 설문 86건에서 방문 빈도와 매장 접근성의 관계를 살펴봤습니다.</span></span>
+            <span class="index-text"><strong>청년이 동네 상권을 자주 찾는 조건</strong><span>유효 설문 86건에서 매장 접근성과 방문 빈도의 관계를 추정하고, 희망 메뉴 응답과 함께 식음료 점포 유치안에 반영했습니다.</span></span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
             <section class="study" data-slide="market" data-chapter="지역 상권 분석" data-menu="방문 빈도와 매장 조건">
-              <p class="chapter">지역 청년 상권 이용 조사</p><h3>방문 빈도는 매장 접근성과 관련이 있었습니다</h3>
-              <div class="columns"><div><h4>조사와 분석</h4><p>지역 청년 200명을 대상으로 방문 빈도와 이유, 희망 업종을 물었습니다. 유효 응답 86건으로 로지스틱 회귀를 적합해 자주 방문하는 집단의 특성을 살펴봤습니다.</p><h4>활용 제안</h4><p>설문에서 드러난 접근성과 이용 시간 수요를 바탕으로 빠르게 이용할 수 있는 식음료 점포 유치를 제안했습니다.</p></div>
-              <div><h4>자주 방문할 오즈의 비교</h4><table><caption>설문 응답으로 추정한 오즈비</caption><thead><tr><th scope="col">매장 조건</th><th scope="col">오즈비</th></tr></thead><tbody><tr><th scope="row">음식점 접근성</th><td>약 5.4</td></tr><tr><th scope="row">식당 크기</th><td>약 3.4</td></tr></tbody></table><p>접근성과 매장 규모가 클수록 자주 방문하는 집단에 속할 오즈가 높았습니다.</p></div></div>
+              <p class="chapter">지역 청년 상권 이용 조사</p><h3>청년이 원하는 메뉴와 자주 들르는 가게의 조건을 함께 봤습니다</h3>
+              <div class="columns">
+                <div>
+                  <h4>설문에서 나눠 물은 두 가지</h4>
+                  <p>지역 청년 200명을 대상으로 평소 방문 빈도와 이유를 묻고, 원하는 메뉴도 자유롭게 적게 했습니다. 유효 응답 86건에 로지스틱 회귀를 적용해 접근성·매장 크기·메뉴 다양성·음식 양이 잦은 방문과 어떻게 연결되는지 비교했습니다.</p>
+                  <h4>점포 유치 제안</h4>
+                  <p>회귀분석에서는 접근성이 두드러졌고, 희망 메뉴에는 햄버거와 패스트푸드가 등장했습니다. 두 결과를 근거로 청년이 오가는 길에 빨리 들러 식사할 수 있는 점포를 제안했습니다.</p>
+                </div>
+                <div>
+                  <h4>자주 방문하는 집단에 속할 오즈비</h4>
+                  <table><caption>유효 응답 86건의 회귀분석</caption>
+                    <thead><tr><th scope="col">매장 조건</th><th scope="col">추정 오즈비</th></tr></thead>
+                    <tbody><tr><th scope="row">음식점 접근성</th><td><strong>5.37</strong></td></tr><tr><th scope="row">매장 크기</th><td>3.42</td></tr></tbody>
+                  </table>
+                  <p>여기서 오즈는 자주 방문할 확률을 그렇지 않을 확률로 나눈 값입니다. 이 상권 분석과 점포 유치 제안으로 2022년 대학혁신사업 프로젝트 우수상을 받았습니다.</p>
+                </div>
+              </div>
             </section>
           </div>
         </details>
@@ -258,7 +376,8 @@
       <div class="section-heading"><h2>이력</h2></div>
       <ol class="history">
         <li><span class="period">2026.07 – 현재</span><div><h3>삼성청년SW·AI아카데미 16기</h3><p>AI 트랙에서 이미지 질의응답 모델을 학습하고 Django REST API를 개발했습니다.</p></div></li>
-        <li><span class="period">2023.03 – 2025.02</span><div><h3>가천대학교 대학원 응용통계학 석사</h3><p>가천데이터과학연구센터 보조연구원으로 이미지 분석 연구에 참여했습니다. 학위 연구는 MOBA 게임의 역전승 예측입니다.</p></div></li>
+        <li><span class="period">2023.03 – 2025.02</span><div><h3>가천대학교 대학원 응용통계학 석사</h3><p>가천데이터과학연구센터 보조연구원으로 이미지 분석 연구에 참여했습니다. <a href="#study-comeback">석사 연구 · MOBA 역전승 예측</a></p></div></li>
+        <li><span class="period">2017.03 – 2023.02</span><div><h3>가천대학교 응용통계학·컴퓨터공학 학사</h3><p>통계학습연구실 학부연구생으로 활동했고 수석으로 졸업했습니다. <a href="#study-market">학부 프로젝트 · 지역 청년 상권 조사</a></p></div></li>
         <li><span class="period">2022.07 – 2022.12</span><div><h3>비투엔 AIX그룹 인턴</h3><p>AI 학습용 데이터셋 20건의 품질을 점검하고 SQL로 원본과 대조해 결과 보고서를 작성했습니다.</p></div></li>
       </ol>
     </section>
