@@ -152,6 +152,10 @@ tbody th { font-weight: 500; }
 .period { color: var(--muted); font-size: .88em; font-variant-numeric: tabular-nums; }
 .history h3 { font-size: 1.13em; letter-spacing: -.035em; }
 .history p { margin-top: 3px; font-size: .92em; color: var(--muted); }
+.contact { margin-top: clamp(55px, 7vw, 96px); }
+.contact-lead { color: var(--muted); }
+.contact-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 10px; }
+.contact-links a { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; color: var(--blue); font-weight: 650; border-bottom: 1px solid #c7d5cd; }
 .site-footer { margin-top: clamp(50px, 6vw, 82px); border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
 .site-footer .wrap { min-height: 64px; justify-content: space-between; }
 
