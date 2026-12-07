@@ -48,6 +48,8 @@ main section[id], .project { scroll-margin-top: 84px; }
 .cover h1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 21px; margin-block: 10px 19px; font-size: clamp(59px, 6.4vw, 90px); line-height: 1.12; font-weight: 760; letter-spacing: -.07em; }
 .cover h1 span { font: italic 400 clamp(27px, 3vw, 42px)/1 Georgia, serif; letter-spacing: -.045em; }
 .cover-copy { color: #f5f3ed; font-size: clamp(16px, 1.4vw, 21px); line-height: 1.7; letter-spacing: -.025em; text-wrap: balance; }
+.cover-proof { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.cover-proof li { padding: 5px 12px; border: 1px solid rgb(244 214 185 / 55%); border-radius: 999px; color: #f6d4b8; font-size: 14px; font-weight: 600; }
 .cover-actions, .card-actions, .chapter-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .cover-actions { margin-top: 28px; }
 .cover-actions a { align-items: center; gap: 13px; padding: 10px 18px; min-height: 46px; border-radius: 5px; font-weight: 650; font-size: 15px; }
@@ -248,6 +250,7 @@ html:has(.deck[open]) { overflow: hidden; }
   .cover::before, .cover-actions { display: none; }
   .cover-inner { padding: 0 0 22px; }
   .cover-role, .cover-copy { color: var(--ink); }
+  .cover-proof li { color: var(--ink); border-color: var(--rule); }
   .cover h1 { margin-block: 6px; font-size: 30pt; }
   .cover h1 span { font-size: 18pt; }
   .skills-band { color: var(--ink); background: white; }
