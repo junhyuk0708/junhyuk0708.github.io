@@ -14,6 +14,16 @@ function setPractice(practice, choice = 'reset') {
 }
 
 document.querySelectorAll('[data-practice]').forEach(practice => setPractice(practice));
+function pauseVideos(container) {
+  container.querySelectorAll('video').forEach(video => {
+    if (!video.paused) video.pause();
+  });
+}
+document.querySelectorAll('main .record').forEach(record => {
+  record.addEventListener('toggle', () => {
+    if (!record.open) pauseVideos(record);
+  });
+});
 document.addEventListener('click', event => {
   const button = event.target.closest('[data-choice]');
   if (!button || button.hidden) return;
@@ -76,11 +86,13 @@ function installPresentation() {
   function render(index) {
     if (index === current && deck.open) return;
     const opening = !deck.open;
+    pauseVideos(opening ? document.querySelector('main') : sheet);
     const source = slides[index];
     const page = source.cloneNode(true);
     page.removeAttribute('id');
     page.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
     page.querySelectorAll('[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+    page.querySelectorAll('video').forEach(video => { video.preload = 'metadata'; });
     page.querySelectorAll('[data-practice]').forEach(practice => setPractice(practice));
     sheet.replaceChildren(page);
     current = index;
@@ -103,6 +115,7 @@ function installPresentation() {
 
   function hideDeck() {
     if (!deck.open) return;
+    pauseVideos(sheet);
     deck.close();
     sheet.replaceChildren();
     current = -1;
@@ -167,7 +180,7 @@ function installPresentation() {
     finish();
   });
   deck.addEventListener('keydown', event => {
-    if (event.target.closest('select, input, textarea') || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target.closest('select, input, textarea, video') || event.ctrlKey || event.metaKey || event.altKey) return;
     const targets = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: slides.length - 1 };
     if (!(event.key in targets)) return;
     event.preventDefault();
@@ -175,7 +188,7 @@ function installPresentation() {
   });
   let touchStart = null;
   stage.addEventListener('touchstart', event => {
-    const touch = event.touches.length === 1 && !event.target.closest('a, button, select') ? event.touches[0] : null;
+    const touch = event.touches.length === 1 && !event.target.closest('a, button, select, video') ? event.touches[0] : null;
     touchStart = touch ? [touch.clientX, touch.clientY] : null;
   }, { passive: true });
   stage.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
