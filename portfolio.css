@@ -150,6 +150,13 @@ p + .spec { margin-top: 1em; }
 .case-pair .exhibit { margin: .3em 0 .5em; }
 .case-pair .exhibit img { display: block; width: 100%; max-width: 800px; height: auto; }
 .study > .case-note { margin: 1em 0 0; font-size: .86em; }
+.hbars.long li { grid-template-columns: 10.6em minmax(0, 1fr) 4.6em; }
+.hbars.tight li { margin-bottom: 4px; }
+.table-scroll { margin: .6em 0 .9em; overflow-x: auto; }
+.table-scroll > table.compact { min-width: 640px; margin: 0; }
+.table-scroll > table.compact th:first-child, .table-scroll > table.compact td:first-child { white-space: nowrap; }
+.study > .table-scroll + .columns { margin-top: .4em; }
+.study > .columns + .hb-note { margin-top: .8em; }
 .split-bar { display: flex; height: 14px; margin: .5em 0 .35em; overflow: hidden; border-radius: 4px; }
 .split-legend { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 1em; color: var(--muted); font-size: .82em; }
 .dropped { margin-top: 12px; padding: 10px 14px; border: 1px dashed #fca5a5; border-radius: 10px; background: #fef2f2; font-size: .92em; line-height: 1.7; }
