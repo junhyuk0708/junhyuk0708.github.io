@@ -52,47 +52,79 @@
         <details class="record">
           <summary>
             <span class="index-meta">AI 에이전트<small>SSAFY</small></span>
-            <span class="index-text"><strong>풀이 이유를 묻는 CBT 학습 코치</strong><span>정답이 같아도 풀이 설명에 따라 추가 질문, 개념 복습, 새 문제 추천이 갈립니다. 범위 밖 문제를 수락하면 20문항이 21문항이 됩니다.</span></span>
+            <span class="index-text"><strong>풀이 이유를 묻는 CBT 학습 코치</strong><span>정답을 맞혀도 왜 그 답인지 묻고, 학생의 설명에 따라 추가 질문, 개념 복습, 새 문제 중 하나를 고르는 학습 코치입니다.</span></span>
             <span class="card-facts">
               <span class="card-fact"><span class="fact-label">기간</span> <span class="fact-value"><time datetime="2026-08">2026.08</time>–<time datetime="2026-09">09</time> 개발 · <time datetime="2026-12">2026.12</time> 개선·검증</span></span>
-              <span class="card-fact"><span class="fact-label">담당 역할</span> <span class="fact-value">풀이 설명별 코칭 흐름 설계·구현, 20문항 세션 평가</span></span>
-              <span class="card-fact"><span class="fact-label">사용 기술</span> <span class="fact-value tech-tags"><span class="tech">Python</span><span class="tech">LangGraph</span><span class="tech">Streamlit</span><span class="tech">SQLite</span></span></span>
+              <span class="card-fact"><span class="fact-label">담당 역할</span> <span class="fact-value">풀이 설명별 코칭 흐름 설계·구현, 가상 학생 100사례 평가 설계</span></span>
+              <span class="card-fact"><span class="fact-label">사용 기술</span> <span class="fact-value tech-tags"><span class="tech">Python</span><span class="tech">LangGraph</span><span class="tech">OpenAI API</span><span class="tech">Streamlit</span><span class="tech">SQLite</span></span></span>
               <span class="card-fact"><span class="fact-label">성과</span> <span class="fact-value">학습을 도운 반 동료 23명 전원 평가 통과 · 월간 베스트 동료 선정<br>다음 행동이 기대와 일치한 건수<span class="evaluation-counts"><span>같은 100사례 <b>90건 → 95건</b></span> <span>새 100사례 <b>87건</b></span></span></span></span>
             </span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
-            <section class="study" data-slide="coach" data-chapter="CBT 학습 코치" data-menu="풀이 이유와 피드백">
-              <p class="chapter">CBT 학습 코치</p>
-              <h3>정답을 맞힌 뒤에도 이유를 묻습니다</h3>
+            <section class="study" data-slide="coach" data-chapter="CBT 학습 코치" data-menu="문제 정의">
+              <p class="chapter">CBT 학습 코치 · SSAFY 개인 프로젝트 · 1/7 문제 정의</p><h3>같은 정답이라도 이유를 설명하지 못하면 다음 학습이 달라야 합니다</h3>
               <div class="columns">
                 <div>
-                  <h4>같은 정답에 서로 다른 복습이 필요했습니다</h4>
-                  <p>직접 만든 CBT 684문항 중 201문항에 개념 카드를 연결했습니다. 같은 주제의 최근 5번 중 서로 다른 두 문제를 틀리면 풀이 이유를 묻고, GPT-6.2 Sol이 학생의 말과 풀이 이력을 읽어 다음 행동을 고릅니다.</p>
-                  <h4>294번 RNN 문항에 넣은 세 가지 가상 학생 답변</h4>
-                  <p>용어만 외웠다는 답에는 원리를 다시 물었습니다. 과거 시점의 신호가 커진다는 답에는 기울기 소실 개념 카드를 열었습니다. 작은 값이 반복해서 곱해진다고 설명한 학생에게는 미풀이 문제를 권했습니다.</p>
-                  <p class="source">직접 이 도구로 복습하던 기간의 제 성적은 단원평가 99점, 월말평가 100점이었습니다. 같은 도구로 공부한 반 동료 23명도 모두 평가를 통과했습니다.</p>
+                  <h4>문제</h4>
+                  <p>CBT는 맞았는지 틀렸는지만 알려 줍니다. 같은 정답을 골라도 문구를 외운 학생, 개념을 반대로 이해한 학생, 원리를 아는 학생에게 필요한 다음 학습은 서로 다릅니다.</p>
+                  <h4>만든 것</h4>
+                  <p>문제를 푼 뒤 왜 그 답을 골랐는지 한두 문장으로 쓰게 하고, 그 설명을 읽어 추가 질문, 개념 카드, 새 문제, CBT 복귀 중 하나를 고르는 코치입니다.</p>
+                  <table class="compact">
+                    <thead><tr><th>구분</th><th class="num">수</th><th>비고</th></tr></thead>
+                    <tbody>
+                      <tr><td>CBT 문제은행</td><td class="num">684문항</td><td>직접 만든 문제. 선택·단답·서술형</td></tr>
+                      <tr><td>코치가 지원하는 문항</td><td class="num">201문항</td><td>57개 토픽의 개념 카드와 연결</td></tr>
+                      <tr><td>개념 카드</td><td class="num">60개</td><td>복습 자료이자 피드백의 근거</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <figure class="exhibit">
+                  <img class="app-capture" src="assets/coach-feedback.webp" width="974" height="456" loading="lazy" alt="비지도학습 문제를 맞힌 학생이 문구만 외웠다고 쓰자 코치가 고객을 묶는 기준을 다시 묻는 앱 화면">
+                  <figcaption>실제 앱 화면입니다. 정답을 맞힌 학생이 “이 문구만 외웠어요”라고 쓰자, 코치가 그 말을 인용하고 아직 설명하지 않은 판단 기준을 다시 묻습니다. <a href="assets/coach-feedback.webp" target="_blank" rel="noopener">화면 크게 보기 ↗</a></figcaption>
+                </figure>
+              </div>
+            </section>
+            <section class="study" data-slide="coach-design" data-chapter="CBT 학습 코치" data-menu="설계와 기술">
+              <p class="chapter">CBT 학습 코치 · 2/7 설계와 기술</p><h3>채점과 오답 감지는 코드가 하고, LLM은 학생의 설명을 읽는 데만 썼습니다</h3>
+              <div class="columns">
+                <div>
+                  <h4>이해 확인 한 번이 지나는 LangGraph 경로</h4>
+                  <div class="flow">
+                    <div class="flow-node"><code>read_history</code><span>같은 토픽의 풀이 이력과 이전 피드백을 읽습니다</span></div>
+                    <p class="flow-arrow">↓</p>
+                    <div class="flow-node flow-llm"><code>assess_reply</code><span>GPT-6.2 Sol이 설명을 읽고 행동 하나를 고릅니다. 코드가 인용과 ID를 검증합니다</span></div>
+                    <p class="flow-arrow">↓ 조건 분기</p>
+                    <div class="flow-branches">
+                      <div><code>ask_followup</code><span>추가 질문</span></div>
+                      <div><code>review_material</code><span>개념 카드 복습</span></div>
+                      <div><code>practice_question</code><span>새 문제 권유</span></div>
+                      <div><code>return_to_cbt</code><span>CBT로 복귀</span></div>
+                    </div>
+                  </div>
+                  <p class="hb-note">문제 풀이, 채점, 해설은 이 경로 밖에서 API 호출 없이 동작합니다.</p>
                 </div>
                 <div>
-                  <h4>학생의 말에서 이어진 확인 질문</h4>
-                  <figure class="exhibit">
-                    <img class="app-capture" src="assets/coach-feedback.webp" width="974" height="456" loading="lazy" alt="비지도학습 문제를 맞힌 학생이 문구만 외웠다고 쓰자 코치가 고객을 묶는 기준을 다시 묻는 앱 화면">
-                    <figcaption>CBT 2번 시연에서 캡처한 피드백입니다. 앱이 학생의 표현을 인용하고, 아직 설명하지 않은 판단 기준을 다시 묻습니다. <a href="assets/coach-feedback.webp" target="_blank" rel="noopener">화면 크게 보기 ↗</a></figcaption>
-                  </figure>
+                  <dl class="spec">
+                    <div><dt>개입 규칙</dt><dd>같은 토픽의 최근 풀이 5개에서 서로 다른 문제를 2번 이상 틀리면 코드가 확인 질문을 엽니다. 모델은 학생이 설명을 제출할 때만 부릅니다.</dd></div>
+                    <div><dt>구조화 출력</dt><dd>Pydantic 스키마로 관찰 4종과 행동 4종만 허용했습니다.</dd></div>
+                    <div><dt>응답 검증</dt><dd>학생 인용이 실제 답변에 있는지, 근거가 연결된 개념 카드에 있는지, 추천 문항이 같은 토픽의 미풀이 문항인지 확인합니다. 어긋나면 피드백을 보여주지 않습니다.</dd></div>
+                    <div><dt>호출과 저장</dt><dd>설명 한 번에 모델을 한 번 호출합니다(제한 45초, 재시도 없음). 새 100사례의 응답 중앙값은 4.2초였습니다. 풀이와 추천 수락은 SQLite 트랜잭션으로 기록합니다.</dd></div>
+                  </dl>
+                  <p class="source">분기 코드: <a href="https://github.com/junhyuk0708/AIStudyRiskPreventionAgent/blob/main/app/services/understanding_agent.py">understanding_agent.py ↗</a></p>
                 </div>
               </div>
             </section>
             <section class="study" data-slide="coach-decisions" data-chapter="CBT 학습 코치" data-menu="같은 정답, 다른 피드백">
-              <p class="chapter">CBT 학습 코치 / 실제 앱 시연</p>
-              <h3>같은 1번을 고른 세 학생, 다음 학습은 달랐습니다</h3>
+              <p class="chapter">CBT 학습 코치 · 3/7 실제 동작</p><h3>같은 1번을 고른 세 학생에게 코치는 서로 다른 다음 학습을 골랐습니다</h3>
               <div class="columns">
                 <div>
                   <h4>CNN 8번에 정답을 고른 세 학생</h4>
-                  <p>“CNN 모델의 특징과 가장 먼 것은?”에 모두 1번을 골랐습니다. 이미지의 모든 화소를 한 줄로 펼쳐 입력한다는 보기입니다. 20문항 구성과 풀이 이력을 같게 두고 가상 학생의 설명만 바꿨습니다.</p>
+                  <p>“CNN 모델의 특징과 가장 먼 것은?”에 모두 1번을 골랐습니다. 20문항 구성과 풀이 이력을 같게 두고 가상 학생의 설명만 바꿨습니다.</p>
                   <dl class="branch-list">
-                    <div><dt>“1번을 외워서 골랐어요.”</dt><dd>첫 필터가 이미지의 어느 범위를 보는지 한 번 더 물었습니다.</dd></div>
-                    <div><dt>“원본 이미지의 범위는 오히려 좁아져요.”</dt><dd>‘CNN 수용영역’ 카드를 열고 첫 층과 깊은 층을 비교하게 했습니다.</dd></div>
-                    <div><dt>“작은 필터가 이웃 화소를 함께 봅니다.”</dt><dd>깊은 층에서 보는 범위가 넓어진다는 설명을 듣고, 같은 원리를 한 뉴런에 적용하는 651번을 권했습니다.</dd></div>
+                    <div><dt>“1번을 외워서 골랐어요.”</dt><dd><b>추가 질문.</b> 첫 필터가 이미지의 어느 범위를 보는지 한 번 더 물었습니다.</dd></div>
+                    <div><dt>“원본 이미지의 범위는 오히려 좁아져요.”</dt><dd><b>개념 복습.</b> ‘CNN 수용영역’ 카드를 열고 첫 층과 깊은 층을 비교하게 했습니다.</dd></div>
+                    <div><dt>“작은 필터가 이웃 화소를 함께 봅니다.”</dt><dd><b>새 문제.</b> 깊은 층에서 보는 범위가 넓어진다는 설명을 듣고, 같은 원리를 한 뉴런에 적용하는 651번을 권했습니다.</dd></div>
                   </dl>
                 </div>
                 <div>
@@ -114,28 +146,55 @@
                 </div>
               </div>
             </section>
-            <section class="study" data-slide="coach-scope" data-chapter="CBT 학습 코치" data-menu="651번 추천 이유와 수락">
-              <p class="chapter">CBT 학습 코치</p>
-              <h3>추천을 수락할 때만 20문항이 21문항이 됩니다</h3>
+            <section class="study" data-slide="coach-finding" data-chapter="CBT 학습 코치" data-menu="첫 평가에서 찾은 문제">
+              <p class="chapter">CBT 학습 코치 · 4/7 문제 발견</p><h3>첫 평가에서 코치는 개념을 이해한 학생 15명을 새 문제 없이 돌려보냈습니다</h3>
               <div class="columns">
                 <div>
-                  <h4>549번에서 놓친 연습 기회</h4>
-                  <p>학생이 잔차를 제곱하는 이유를 설명해도, 초기 코치는 연습 문제 531번이 시험 범위 밖이면 복귀시켰습니다. 이제 범위 밖 문제도 권하고, 학생이 수락한 시점에만 추가합니다.</p>
-                  <h4>평가 사례로 직접 해보기</h4>
-                  <div class="practice" data-practice>
-                    <p class="practice-count" aria-live="polite">현재 세션 <strong data-count>20문항</strong></p>
-                    <p class="practice-title">추천 531번</p>
-                    <p>다음 중 RSS에 대한 옳은 설명은?</p>
-                    <p class="practice-state" data-status aria-live="polite">학생의 선택을 기다립니다.</p>
-                    <div class="practice-actions" hidden>
-                      <button type="button" data-choice="accept">수락하고 풀기</button>
-                      <button type="button" data-choice="skip">건너뛰기</button>
-                      <button type="button" data-choice="reset" hidden>다시 보기</button>
-                    </div>
-                  </div>
+                  <h4>가상 학생 100명으로 한 첫 평가</h4>
+                  <p>CBT 100문항에 답만 기억한 설명 34개, 개념을 혼동한 설명 33개, 이해한 설명 33개를 붙였습니다. 모델을 부르기 전에 사례마다 허용할 다음 행동을 정해 뒀습니다.</p>
+                  <table class="compact">
+                    <thead><tr><th>학생 설명</th><th class="num">상태 판정 일치</th><th class="num">다음 행동 일치</th></tr></thead>
+                    <tbody>
+                      <tr><td>답만 기억</td><td class="num">34 / 34</td><td class="num">29 / 34</td></tr>
+                      <tr><td>개념 혼동</td><td class="num">33 / 33</td><td class="num">33 / 33</td></tr>
+                      <tr><td>개념 이해</td><td class="num">33 / 33</td><td class="num down"><b>18 / 33</b></td></tr>
+                      <tr><td><b>전체</b></td><td class="num"><b>100 / 100</b></td><td class="num"><b>80 / 100</b></td></tr>
+                    </tbody>
+                  </table>
+                  <p>학생이 어떤 상태인지는 100건 모두 맞게 읽었습니다. 어긋난 것은 그다음 행동이었습니다.</p>
                 </div>
                 <div>
-                  <h4>왜 CNN 8번 다음에 651번을 권했을까?</h4>
+                  <h4>이해한 학생에게 권할 문제가 남아 있던 26건</h4>
+                  <div class="split-bar" role="img" aria-label="26건 중 새 문제 추천 11건, 추천 없이 CBT 복귀 15건"><span style="width:42.3%;background:#2563eb"></span><span style="width:57.7%;background:#dc2626"></span></div>
+                  <p class="split-legend"><span>새 문제 추천 11</span><span>추천 없이 복귀 15</span></p>
+                  <blockquote>“부호가 다른 오차가 서로 없애 버리지 않게 각각 제곱하고 다 더해야 해요.”</blockquote>
+                  <p>549번의 가상 학생은 잔차를 제곱하는 이유를 이렇게 설명했고, 같은 토픽의 531번이 남아 있었습니다. 코치는 동의 없이 문제를 추가할 수 없다며 CBT로 돌려보냈습니다.</p>
+                  <p><b>원인.</b> 복귀한 15건 모두 모델이 남긴 이유에 ‘현재 선택 범위’가 있었습니다. 모델이 문제를 권하는 일과 세션에 문제를 넣는 일을 같은 것으로 보고 있었습니다.</p>
+                </div>
+              </div>
+            </section>
+            <section class="study" data-slide="coach-scope" data-chapter="CBT 학습 코치" data-menu="추천과 추가를 분리">
+              <p class="chapter">CBT 학습 코치 · 5/7 해결</p><h3>문제를 권하는 일과 넣는 일을 나눠, 수락할 때만 20문항이 21문항이 됩니다</h3>
+              <div class="columns">
+                <div>
+                  <h4>바꾼 것</h4>
+                  <ol class="steps">
+                    <li><b>지침.</b> 범위 밖 문제도 먼저 권할 수 있고, 권하는 시점에는 세션이 그대로라고 프롬프트에 명시했습니다.</li>
+                    <li><b>후보 구성.</b> 후보 8개 중 범위 밖 문제 자리를 하나 이상 남깁니다.</li>
+                    <li><b>안전장치.</b> 이해했다고 판정하고도 후보를 두고 복귀를 고르면 서비스가 문제를 제안합니다. 평가에서 개입한 사례는 0건입니다.</li>
+                  </ol>
+                  <h4>수정 후 확인한 동작</h4>
+                  <table class="compact">
+                    <thead><tr><th>상황</th><th>결과</th></tr></thead>
+                    <tbody>
+                      <tr><td>범위 밖 추천 14건</td><td>추천 직후 20문항, 수락하면 21문항. 두 번 수락해도 기록은 1개</td></tr>
+                      <tr><td>범위 안 추천 12건</td><td>수락 후에도 20문항</td></tr>
+                      <tr><td>추천을 건너뛰기</td><td>20문항 유지, 수락 기록 0개</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div>
+                  <h4>실제 앱에서 추천을 수락하는 장면</h4>
                   <figure class="exhibit" data-movie>
                     <video width="1280" height="720" controls playsinline preload="none" poster="assets/cbt-why-poster.webp" aria-label="학생의 수용영역 설명, 651번을 추천한 이유와 수락 후 20문항에서 21문항이 되는 실제 녹화">
                       <source src="assets/cbt-why.mp4" type="video/mp4">
@@ -146,59 +205,69 @@
                         <div><dt>추천 직후</dt><dd><img src="assets/scope-offer.webp" width="116" height="29" alt="전체 범위 · 20문항" loading="lazy"></dd></div>
                         <div><dt>수락 직후</dt><dd><img src="assets/scope-accept.webp" width="116" height="29" alt="전체 범위 · 21문항" loading="lazy"></dd></div>
                       </dl>
-                      학생은 깊은 층의 한 출력이 보는 입력 범위가 넓어진다고 설명했습니다. 코치는 그 기준을 한 뉴런에도 적용해 볼 수 있는 651번을 권했습니다. <a href="assets/cbt-why.mp4" target="_blank" rel="noopener">전체 36초 ↗</a> · <a href="assets/cbt-scope.mp4" target="_blank" rel="noopener">수락 장면만 17초 ↗</a>
+                      CNN 8번에서 수용영역을 설명한 학생에게 코치가 범위 밖 651번을 권하고, 수락하자 20문항이 21문항이 되는 녹화입니다. <a href="assets/cbt-why.mp4" target="_blank" rel="noopener">전체 36초 ↗</a> · <a href="assets/cbt-scope.mp4" target="_blank" rel="noopener">수락 장면만 17초 ↗</a>
                     </figcaption>
                   </figure>
                 </div>
               </div>
             </section>
             <section class="study" data-slide="coach-evaluation" data-chapter="CBT 학습 코치" data-menu="전후 비교와 새 100사례">
-              <p class="chapter">CBT 학습 코치</p>
-              <h3>새로 만든 100사례에서 87번 적절히 대응했습니다</h3>
+              <p class="chapter">CBT 학습 코치 · 6/7 검증</p><h3>같은 100사례에서 90건이 95건으로, 처음 보는 100사례에서는 87건이었습니다</h3>
               <div class="columns">
                 <div>
-                  <h4>같은 100사례에서 90건이 95건이 된 이유</h4>
-                  <p>질문·학생 설명·후보 순서를 고정해 첫 응답을 비교했습니다. 6건이 개선되고 1건이 악화됐습니다. 개념을 이해했고 범위 밖 후보만 있던 7건에서 적절한 추천이 2건에서 7건으로 늘었습니다.</p>
-                  <h4>복습 자료의 근거 검색</h4>
-                  <p>18번에서는 벡터 검색과 BM25의 순위를 합친 RRF가 기존 재정렬에서 놓친 ‘에이전트 환경’의 정의를 3위로 찾았습니다. 교재 근거를 미리 확인한 78문항의 상위 5개 적중은 기존 재정렬 46건, RRF 43건이어서 기존 방식을 유지했습니다.</p>
+                  <h4>다음 행동이 사전 기준과 일치한 건수</h4>
+                  <ul class="hbars">
+                    <li><span>수정 전</span><span class="hb-track"><span style="width:90%"></span></span><b>90 / 100</b></li>
+                    <li><span>수정 후</span><span class="hb-track"><span class="hb-strong" style="width:95%"></span></span><b>95 / 100</b></li>
+                    <li><span>새 100사례</span><span class="hb-track"><span class="hb-strong" style="width:87%"></span></span><b>87 / 100</b></li>
+                  </ul>
+                  <p class="hb-note">위 두 줄은 첫 평가의 100사례를 실제 사용과 같은 20문항 세션에 넣어 다시 잰 값입니다. 첫 평가는 1문항 세션이라 후보가 모두 범위 밖이었습니다.</p>
+                  <table class="compact">
+                    <thead><tr><th>학생 설명</th><th class="num">수정 전</th><th class="num">수정 후</th><th class="num">새 사례</th></tr></thead>
+                    <tbody>
+                      <tr><td>답만 기억</td><td class="num">29 / 34</td><td class="num">30 / 34</td><td class="num down">21 / 34</td></tr>
+                      <tr><td>개념 혼동</td><td class="num">33 / 33</td><td class="num">32 / 33</td><td class="num">33 / 33</td></tr>
+                      <tr><td>개념 이해</td><td class="num">28 / 33</td><td class="num"><b>33 / 33</b></td><td class="num">33 / 33</td></tr>
+                    </tbody>
+                  </table>
+                  <p>이해했고 범위 밖 후보만 남은 7건에서 추천이 2건에서 7건으로 늘었습니다.</p>
                 </div>
                 <div>
-                  <h4>다음 행동이 사전 기준과 일치한 횟수</h4>
-                  <figure class="exhibit">
-                    <img src="assets/coach-evaluation.webp" width="1244" height="565" loading="lazy" alt="각각 100사례 중 다음 행동 일치 건수. 같은 개발용 사례에서 수정 전 90건, 수정 후 95건. 별도로 구성한 새 사례에서 87건">
-                    <figcaption>점선 아래는 코드 고정 후 처음 채점한 CBT 15문항과 새 가상 학생 답변 100개입니다. 20문항 세션의 첫 응답 87건이 미리 정한 행동과 일치했습니다.</figcaption>
-                  </figure>
+                  <h4>비교 조건</h4>
+                  <ul class="steps">
+                    <li>수정 전·후 앱이 만든 모델 입력 100쌍을 바이트 단위로 대조해, 바뀐 것이 행동 지침뿐인지 확인했습니다.</li>
+                    <li>50사례는 수정 전을 먼저, 50사례는 수정 후를 먼저 실행했습니다.</li>
+                    <li>사례마다 첫 응답만 채점했고 재요청으로 점수를 바꾸지 않았습니다.</li>
+                    <li>새 100사례는 문항, 학생 설명, 채점 기준, 코드의 해시를 실행 전에 고정했습니다.</li>
+                  </ul>
+                  <div class="dropped"><b>시도하고 채택하지 않은 것: RRF 검색</b>교재 근거 검색에 벡터 검색과 BM25 순위를 합치는 RRF를 실험했습니다. 교재 근거를 미리 등록한 78문항의 상위 5개 적중은 기존 재정렬 46건, RRF 43건이어서 기존 방식을 유지했습니다.</div>
                 </div>
               </div>
             </section>
-            <section class="study" data-slide="coach-errors" data-chapter="CBT 학습 코치" data-menu="암기 답변에서 남은 오류">
-              <p class="chapter">CBT 학습 코치 / 오류 분석</p>
-              <h3>남은 13건은 모두 답만 기억한 학생에게서 나왔습니다</h3>
+            <section class="study" data-slide="coach-errors" data-chapter="CBT 학습 코치" data-menu="남은 오류와 배운 점">
+              <p class="chapter">CBT 학습 코치 · 7/7 남은 문제와 결과</p><h3>남은 13건은 모두 답만 기억한 학생에게서 나왔습니다</h3>
               <div class="columns">
                 <div>
-                  <h4>525번에서 학생이 이미 말해 준 것</h4>
+                  <h4>새 100사례의 불일치 13건</h4>
+                  <div class="split-bar" role="img" aria-label="불일치 13건 중 단서는 기억하지만 이유는 모른다고 쓴 답변 11건, 정답이나 공식만 쓴 답변 2건"><span style="width:84.6%;background:#dc2626"></span><span style="width:15.4%;background:#fca5a5"></span></div>
+                  <p class="split-legend"><span>단서는 기억하지만 이유는 모른다는 답변 11</span><span>정답·공식만 쓴 답변 2</span></p>
                   <blockquote>“문제에서 고정된 비율을 물으면 학습률이라고 표시했어요. 그 숫자를 바꾸면 어떻게 되는지는 아직 못 풀겠어요.”</blockquote>
-                  <p class="source">새 평가에 사용한 가상 학생의 답변</p>
-                  <h4>필요했던 다음 행동</h4>
-                  <p>학생은 용어를 기억했고, 값을 바꾸면 무슨 일이 생기는지에서 막혔습니다. 기준은 이 부분을 자기 말로 설명할 기회를 한 번 더 주는 것이었습니다. 코치는 곧바로 복습 카드를 열었습니다. 나머지 12건도 같은 순서에서 어긋났습니다.</p>
+                  <p>525번의 가상 학생입니다. 기준은 카드를 보여주기 전에 한 번 더 묻는 것이었는데, 코치는 13건 모두 곧바로 복습 카드를 열었습니다. 학생의 상태는 34건 모두 맞게 읽었고 개입 순서가 달랐습니다.</p>
+                  <p class="hb-note">‘단서만 기억’ 유형은 개발용 사례에서 12건 중 8건이 일치했지만 새 사례에서는 12건 중 1건이었습니다.</p>
                 </div>
                 <div>
-                  <h4>새 100사례의 학생 설명별 결과</h4>
-                  <figure class="exhibit">
-                    <img src="assets/coach-errors.webp" width="1060" height="635" loading="lazy" alt="답만 기억한 34건 중 21건 일치, 13건 불일치. 개념 혼동과 개념 이해는 각각 33건 모두 일치">
-                    <figcaption>붉은 구간은 추가 질문을 기대했지만 코치가 먼저 복습 카드를 보여준 사례입니다.</figcaption>
-                  </figure>
-                  <details class="figure-data"><summary>수정 전·후와 새 사례 수치 보기</summary>
-                    <table>
-                      <caption>앞의 두 열은 같은 사례, 마지막 열은 새 사례</caption>
-                      <thead><tr><th scope="col">학생 설명</th><th scope="col">수정 전</th><th scope="col">수정 후</th><th scope="col">새 사례</th></tr></thead>
-                      <tbody>
-                        <tr><th scope="row">답만 기억</th><td>29/34</td><td>30/34</td><td><strong>21/34</strong></td></tr>
-                        <tr><th scope="row">개념 혼동</th><td>33/33</td><td>32/33</td><td>33/33</td></tr>
-                        <tr><th scope="row">개념 이해</th><td>28/33</td><td>33/33</td><td>33/33</td></tr>
-                      </tbody>
-                    </table>
-                  </details>
+                  <dl class="metrics">
+                    <div><dt>같은 100사례</dt><dd>90 → 95<small>수정 전→후</small></dd></div>
+                    <div><dt>새 100사례</dt><dd>87<small>코드 고정 뒤 첫 채점</small></dd></div>
+                    <div><dt>실제 사용</dt><dd>23명<small>반 동료 전원 평가 통과</small></dd></div>
+                  </dl>
+                  <h4>배운 점</h4>
+                  <ul class="steps">
+                    <li>상태를 맞게 읽어도 행동이 틀릴 수 있습니다. 판정과 행동을 따로 채점해서 원인이 ‘범위’ 해석에 있다는 것을 찾았습니다.</li>
+                    <li>고친 뒤 같은 사례로 잰 95건은 새 사례에서 87건이었습니다. 개선 수치는 처음 보는 사례로 한 번 더 확인해야 합니다.</li>
+                    <li>암기 답변에 먼저 물을지 카드를 먼저 보여줄지는 교육 순서의 문제라, 지침을 고치기 전에 기준부터 다시 정할 과제로 남겼습니다.</li>
+                  </ul>
+                  <p class="source">가상 학생 평가는 제가 정한 기준과의 일치율이며 실제 학습 효과를 잰 값은 아닙니다. 이 도구로 복습하던 기간의 제 성적은 단원평가 99점, 월말평가 100점이었습니다.</p>
                 </div>
               </div>
             </section>
@@ -498,51 +567,200 @@
         <details class="record">
           <summary>
             <span class="index-meta">게임 데이터 연구<small>가천대학교 대학원</small></span>
-            <span class="index-text"><strong>불리한 팀은 언제 역전하는가</strong><span>현상금이 걸린 리그 오브 레전드 20,686경기로 불리한 팀의 역전승을 예측했습니다.</span></span>
+            <span class="index-text"><strong>불리한 팀은 언제 역전하는가</strong><span>게임이 한 팀을 불리하다고 판정한 순간부터의 로그 20,686경기로 역전승을 정의하고 예측했습니다.</span></span>
             <span class="card-facts">
               <span class="card-fact"><span class="fact-label">기간</span> <span class="fact-value"><time datetime="2024-09">2024.09</time>–<time datetime="2025-04">2025.04</time></span></span>
               <span class="card-fact"><span class="fact-label">담당 역할</span> <span class="fact-value">제1저자 · 경기 로그 수집, 팀 숙련도 지표 설계·모델 검증</span></span>
-              <span class="card-fact"><span class="fact-label">사용 기술</span> <span class="fact-value tech-tags"><span class="tech">Riot API</span><span class="tech">MLP</span><span class="tech">XGBoost</span><span class="tech">SHAP</span></span></span>
+              <span class="card-fact"><span class="fact-label">사용 기술</span> <span class="fact-value tech-tags"><span class="tech">Riot API</span><span class="tech">MySQL</span><span class="tech">XGBoost</span><span class="tech">MLP</span><span class="tech">Optuna</span><span class="tech">SHAP</span></span></span>
               <span class="card-fact"><span class="fact-label">성과</span> <span class="fact-value">MLP 테스트 <b>F1 0.9502</b> · <i lang="en">Electronics</i> 논문 게재</span></span>
             </span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
-            <section class="study" data-slide="comeback" data-chapter="MOBA 역전승 예측" data-menu="연구 질문과 경기 표본">
-              <p class="chapter">석사 연구 / Electronics 제1저자 논문</p><h3>목표물 현상금이 켜진 경기로 역전승을 정의했습니다</h3>
+            <section class="study" data-slide="comeback" data-chapter="MOBA 역전승 예측" data-menu="연구 질문과 역전승 정의">
+              <p class="chapter">석사 연구 · Electronics 제1저자 논문 · 1/8 연구 질문</p><h3>현상금이 켜진 뒤 10분 안에 끝나는 경기가 많았습니다. 역전한 팀은 무엇이 달랐을까요</h3>
               <div class="columns">
                 <div>
-                  <h4>경기 로그에서 역전승을 어떻게 찾았나</h4>
-                  <p>Riot API로 모은 경기 ID 855,858개에서 중복을 제거하고 솔로 랭크 24,985경기를 추렸습니다. 현상금이 열린 20,686경기에서 발동 이후 종료까지 두 팀의 지표 차이를 집계하고, 보상을 받을 수 있던 팀이 이기면 역전승으로 기록했습니다.</p>
-                  <h4>팀 숙련도를 나타내는 두 지표</h4>
-                  <p>최근 플레이와 성적 등급을 반영해 팀원들의 챔피언 숙련도 평균과 편차를 구했습니다. 또 팀원마다 숙련도 상위 10개 챔피언을 뽑아, 팀 안에서 주력 챔피언 구성이 얼마나 비슷한지 수치화했습니다.</p>
+                  <h4>문제</h4>
+                  <p>승패 예측 연구는 경기 전체의 승패를 다루고, 불리한 팀이 뒤집는 경기는 따로 보지 않았습니다. 역전승을 연구하려면 먼저 어느 팀이 언제부터 불리했는지 정해야 했습니다.</p>
+                  <h4>역전승의 정의</h4>
+                  <p>리그 오브 레전드는 한 팀이 크게 뒤처지면 ‘목표물 현상금’을 켜서, 그 팀이 포탑이나 드래곤을 잡을 때 골드를 더 줍니다. 게임이 직접 내린 이 판정을 기준으로 <b>현상금이 켜진 팀이 이기면 역전승</b>으로 정의했습니다.</p>
+                  <h4>연구 목표</h4>
+                  <ol class="steps">
+                    <li>현상금이 켜진 뒤의 로그만으로 역전승을 예측합니다.</li>
+                    <li>역전에 기여한 요인을 경기 단위로 설명합니다.</li>
+                  </ol>
+                </div>
+                <figure class="exhibit">
+                  <img src="assets/comeback-bounty-time.webp" width="1207" height="775" loading="lazy" alt="현상금이 켜진 시각과 그 뒤 남은 경기 시간의 분포. 15분 무렵 켜지고 10분 안에 끝난 경기가 가장 많다">
+                  <figcaption>가로축은 현상금이 켜진 시각, 세로축은 그 뒤 남은 경기 시간입니다. 15분 무렵 켜진 뒤 10분 안에 끝난 경기가 가장 많습니다. Lee &amp; Kim, <i lang="en">Electronics</i> (2025), 그림 2 · <a href="https://creativecommons.org/licenses/by/4.0/" lang="en">CC BY 4.0</a></figcaption>
+                </figure>
+              </div>
+            </section>
+            <section class="study" data-slide="comeback-data" data-chapter="MOBA 역전승 예측" data-menu="경기 로그 수집">
+              <p class="chapter">석사 연구 · 2/8 데이터 수집</p><h3>경기 ID 85만 개를 자동으로 모으고, 현상금이 켜진 20,686경기를 분석했습니다</h3>
+              <div class="columns">
+                <div>
+                  <figure class="exhibit">
+                    <img src="assets/comeback-pipeline.webp" width="1600" height="522" loading="lazy" alt="수집 구조. Crontab이 Docker 컨테이너를 실행하고, Riot API에서 JSON을 받아 MySQL에 적재한다">
+                    <figcaption>Crontab이 Docker 컨테이너를 주기적으로 실행해 Riot API에서 경기를 받고, JSON에서 변수를 뽑아 MySQL에 적재했습니다. 논문 그림 4 · <a href="https://creativecommons.org/licenses/by/4.0/" lang="en">CC BY 4.0</a></figcaption>
+                  </figure>
+                  <dl class="spec">
+                    <div><dt>표본</dt><dd>챌린저·그랜드마스터는 선수별 최근 10경기, 아이언부터 마스터까지는 티어마다 12,000명을 무작위로 뽑아 1경기씩 수집했습니다.</dd></div>
+                    <div><dt>통제</dt><dd>한국 서버, 패치 14.18 한 버전, 2024년 9월 11–24일. 솔로 랭크만 남겼습니다.</dd></div>
+                  </dl>
                 </div>
                 <div>
-                  <h4>경기 지표 사이의 상관관계</h4>
-                  <figure class="exhibit">
-                    <img src="assets/match-correlations.webp" width="1550" height="1094" loading="lazy" alt="자원·교전·오브젝트·시야 지표의 상관행렬. 총골드와 경험치 등 여러 자원 지표가 함께 증가하는 영역이 붉게 나타난다">
-                    <figcaption>석사 연구 발표에 사용한 상관행렬입니다. 총골드와 경험치처럼 겹치는 정보를 먼저 살폈습니다. <a href="assets/match-correlations.webp" target="_blank" rel="noopener">행렬 크게 보기 ↗</a></figcaption>
-                  </figure>
+                  <table class="compact">
+                    <thead><tr><th>단계</th><th class="num">경기 수</th></tr></thead>
+                    <tbody>
+                      <tr><td>수집한 경기 ID</td><td class="num">855,858</td></tr>
+                      <tr><td>티어별 표본 추출, 중복 제거, 솔로 랭크</td><td class="num">24,985</td></tr>
+                      <tr><td><b>현상금이 켜진 경기</b></td><td class="num"><b>20,686</b></td></tr>
+                      <tr><td>학습 / 테스트</td><td class="num">16,548 / 4,138</td></tr>
+                      <tr><td>그중 역전승</td><td class="num">1,057 / 264</td></tr>
+                    </tbody>
+                  </table>
+                  <p>역전승은 전체의 6.4%입니다. 이 비율이 유지되도록 층화 추출로 8:2로 나누고, 학습 데이터 안에서 3겹 교차검증을 했습니다.</p>
+                  <p>경기 상세, 타임라인, 챔피언 숙련도 세 API의 결과를 경기 ID로 묶어 하나의 분석용 테이블을 만들었습니다.</p>
+                  <p class="sources"><a href="https://github.com/junhyuk0708/lol-data-collector">경기 수집 코드 ↗</a><a href="https://www.kaggle.com/datasets/dlwnsgur0708/league-of-legends-comeback-dataset">공개 데이터셋 ↗</a></p>
                 </div>
               </div>
-              <p class="source">한국 서버 패치 14.18, 2024년 9월 11–24일. 역전승 비율을 유지해 학습 16,548경기와 테스트 4,138경기로 나누고, 학습 쪽에서 3겹 교차검증을 했습니다.</p>
-              <p class="sources"><a href="https://doi.org/10.3390/electronics14071445">게재 논문 ↗</a><a href="https://github.com/junhyuk0708/lol-data-collector">경기 수집 코드 ↗</a><a href="https://github.com/junhyuk0708/lol-bounty-comeback-thesis">재현 코드 ↗</a><a href="https://www.kaggle.com/datasets/dlwnsgur0708/league-of-legends-comeback-dataset">공개 데이터셋 ↗</a></p>
             </section>
-            <section class="study" data-slide="comeback-models" data-chapter="MOBA 역전승 예측" data-menu="모델 비교와 해석">
-              <p class="chapter">MOBA 역전승 예측</p><h3>역전승을 찾는 기준에 따라 모델 선택이 달라졌습니다</h3>
-              <div class="columns"><div><h4>최적화한 모델 비교</h4><table><caption>논문 표 8의 테스트 결과</caption><thead><tr><th scope="col">모델</th><th scope="col">재현율</th><th scope="col">F1</th></tr></thead><tbody>
-                <tr><th scope="row">MLP (128, 64)</th><td>0.9394</td><td><strong>0.9502</strong></td></tr><tr><th scope="row">Hard Voting</th><td><strong>0.9470</strong></td><td>0.9470</td></tr></tbody></table>
-                <p>F1은 MLP가 가장 높았습니다. 테스트에서 실제로 역전한 264경기에 각 모델의 재현율을 적용하면 MLP는 248건, 다수결은 250건을 찾아낸 셈입니다.</p>
-                <h4>0.67로 예측하고도 틀린 경기</h4><p>SHAP으로 한 경기의 예측을 풀어보니 장로 드래곤과 억제기는 역전 쪽으로, 미니언 처치와 어시스트 차이는 패배 쪽으로 점수를 움직였습니다. 모델이 역전을 예상한 이 팀은 결국 패했습니다.</p></div>
-                <figure class="exhibit"><img src="assets/feature-importance.webp" width="1500" height="989" alt="XGBoost 변수 중요도. 챔피언 처치의 정보 이득이 가장 크고 숙련도 관련 변수는 분할에 자주 사용됐다." loading="lazy"><figcaption>XGBoost가 각 변수를 사용한 빈도와 정보 이득. Lee &amp; Kim, <i>Electronics</i> (2025), 그림 7. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://doi.org/10.3390/electronics14071445">논문과 원본 도표 ↗</a> · <a href="assets/feature-importance.webp" target="_blank" rel="noopener">그래프 크게 보기 ↗</a></figcaption></figure></div>
-              <details class="figure-data">
-                <summary>이 경기의 예측 근거를 논문 그림으로 보기</summary>
-                <figure class="exhibit paper-excerpt">
-                  <img src="assets/journal-title.webp" width="1100" height="359" loading="lazy" alt="이준혁·김남형의 역전승 예측 논문 표제">
-                  <img src="assets/match-explanation.webp" width="1400" height="194" loading="lazy" alt="역전 확률을 0.67로 예측한 경기에서 각 지표의 영향을 나타낸 SHAP 그래프">
-                  <figcaption>이준혁·김남형, <i lang="en">Electronics</i> (2025). 논문 표제와 그림 9 발췌. <a href="https://creativecommons.org/licenses/by/4.0/" lang="en">CC BY 4.0</a> · <a href="assets/match-explanation.webp" target="_blank" rel="noopener">그래프 크게 보기 ↗</a></figcaption>
+            <section class="study" data-slide="comeback-features" data-chapter="MOBA 역전승 예측" data-menu="새로 만든 팀 지표">
+              <p class="chapter">석사 연구 · 3/8 지표 설계</p><h3>기존 로그에 없던 팀 지표 네 개를 새로 만들었습니다</h3>
+              <div class="columns">
+                <div>
+                  <dl class="spec">
+                    <div><dt>WCM · 가중 챔피언 숙련도</dt><dd>숙련도 점수에 최근에 플레이했는지와 최근 성적 등급을 곱했습니다. 팀 평균(WCM Mean)과 팀원 간 편차(WCM CV)를 씁니다.</dd></div>
+                    <div><dt>Similarity · 주력 챔피언 유사도</dt><dd>팀원마다 숙련도 상위 10개 챔피언의 벡터를 만들고 코사인 유사도를 평균했습니다. 높을수록 주력 챔피언이 겹칩니다.</dd></div>
+                    <div><dt>CM Top10 · 주력 챔피언 선택률</dt><dd>이번 경기에서 자신의 숙련도 상위 10개 안의 챔피언을 고른 팀원의 비율입니다.</dd></div>
+                    <div><dt>Jungle Pressure · 정글 압박</dt><dd>1분 간격 위치 로그에서 정글러가 상대 정글에 들어가 있던 횟수입니다.</dd></div>
+                  </dl>
+                </div>
+                <div>
+                  <h4>WCM 계산</h4>
+                  <p class="compare-flow">WCM = 숙련도 점수 × 시간 가중 × 등급 가중</p>
+                  <table class="compact">
+                    <thead><tr><th>마지막 플레이</th><th class="num">7일 내</th><th class="num">14일 내</th><th class="num">30일 내</th><th class="num">90일 내</th><th class="num">그 이후</th></tr></thead>
+                    <tbody><tr><td>시간 가중</td><td class="num">1.0</td><td class="num">0.8</td><td class="num">0.6</td><td class="num">0.5</td><td class="num">0.4</td></tr></tbody>
+                  </table>
+                  <p>등급 가중은 최근 성적 등급으로 S+ 0.95부터 D− 0.50까지 줍니다. 로그 변환과 min-max 정규화로 이상치의 영향을 줄였습니다.</p>
+                  <h4>입력 형태</h4>
+                  <p>모든 변수는 현상금이 켜진 시점부터 종료까지의 누적값을, 현상금이 켜진 팀에서 상대 팀을 뺀 차이로 넣었습니다. 자원, 교전, 오브젝트, 시야 네 범주입니다.</p>
+                </div>
+              </div>
+            </section>
+            <section class="study" data-slide="comeback-selection" data-chapter="MOBA 역전승 예측" data-menu="골드와 경험치를 뺀 이유">
+              <p class="chapter">석사 연구 · 4/8 변수 선택</p><h3>가장 잘 맞히는 골드와 경험치를 뺐습니다. 역전의 원인이 아니라 결과였기 때문입니다</h3>
+              <div class="columns">
+                <figure class="exhibit">
+                  <img src="assets/match-correlations.webp" width="1550" height="1094" loading="lazy" alt="자원·교전·오브젝트·시야 지표의 상관행렬. 총골드와 경험치 등 여러 자원 지표가 함께 증가하는 영역이 붉게 나타난다">
+                  <figcaption>경기 지표의 상관행렬입니다. 총 골드, 경험치, 포탑처럼 함께 움직이는 자원 지표가 붉게 뭉쳐 있습니다. <a href="assets/match-correlations.webp" target="_blank" rel="noopener">행렬 크게 보기 ↗</a></figcaption>
                 </figure>
-              </details>
+                <div>
+                  <h4>다중공선성(VIF) 상위 변수</h4>
+                  <ul class="hbars">
+                    <li><span>총 골드</span><span class="hb-track"><span class="hb-strong" style="width:99.5%"></span></span><b>15.92</b></li>
+                    <li><span>경험치</span><span class="hb-track"><span class="hb-strong" style="width:85.2%"></span></span><b>13.63</b></li>
+                    <li><span>챔피언 처치</span><span class="hb-track"><span style="width:44.0%"></span></span><b>7.04</b></li>
+                    <li><span>포탑 파괴</span><span class="hb-track"><span style="width:38.6%"></span></span><b>6.18</b></li>
+                  </ul>
+                  <p class="hb-note">VIF가 10을 넘으면 심한 다중공선성으로 봅니다.</p>
+                  <p>선행 연구에서 골드, 경험치, 포탑 파괴는 승패 예측의 핵심 변수였습니다. 하지만 이 값은 경기가 기운 뒤에 쌓이는 누적 결과라서, 무엇이 역전을 만들었는지에는 답하지 못합니다.</p>
+                  <p>셋을 제외하자 챔피언 처치의 VIF가 7.04에서 5.29로 내려가 변수로 남겼고, 설명 변수는 24개가 됐습니다.</p>
+                </div>
+              </div>
+            </section>
+            <section class="study" data-slide="comeback-models" data-chapter="MOBA 역전승 예측" data-menu="모델 비교">
+              <p class="chapter">석사 연구 · 5/8 모델 비교</p><h3>역전승은 6.4%뿐이라, 정확도 대신 F1과 재현율로 모델을 골랐습니다</h3>
+              <div class="columns">
+                <div>
+                  <ol class="steps">
+                    <li>로지스틱 회귀, SVM, 랜덤 포레스트, XGBoost, CatBoost, LightGBM, MLP를 30회씩 반복해 비교했습니다.</li>
+                    <li>재현율과 F1이 높은 SVM, XGBoost, MLP를 Optuna(TPE)로 두 단계에 걸쳐 튜닝했습니다.</li>
+                    <li>세 모델을 다수결(Hard)과 확률 평균(Soft)으로 묶었습니다.</li>
+                  </ol>
+                  <table class="compact">
+                    <thead><tr><th>튜닝 후 모델</th><th class="num">정밀도</th><th class="num">재현율</th><th class="num">F1</th></tr></thead>
+                    <tbody>
+                      <tr><td>SVM</td><td class="num">0.8885</td><td class="num">0.9356</td><td class="num">0.9114</td></tr>
+                      <tr><td>XGBoost</td><td class="num">0.9225</td><td class="num"><b>0.9470</b></td><td class="num">0.9346</td></tr>
+                      <tr><td><b>MLP (128, 64)</b></td><td class="num"><b>0.9612</b></td><td class="num">0.9394</td><td class="num"><b>0.9502</b></td></tr>
+                      <tr><td>Soft Voting</td><td class="num">0.9466</td><td class="num">0.9394</td><td class="num">0.9430</td></tr>
+                      <tr><td>Hard Voting</td><td class="num">0.9470</td><td class="num"><b>0.9470</b></td><td class="num">0.9470</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="hb-note">테스트 4,138경기, 논문 표 8. 실제 역전승 264경기 중 MLP는 248건, 다수결은 250건을 찾았습니다.</p>
+                </div>
+                <figure class="exhibit">
+                  <img src="assets/comeback-roc.webp" width="1562" height="1172" loading="lazy" alt="SVM, XGBoost, MLP, Soft Voting의 ROC 곡선. XGBoost 0.9977, MLP와 Soft Voting 0.9968, SVM 0.9957">
+                  <figcaption>ROC 곡선의 왼쪽 위 구간입니다. AUC는 XGBoost 0.9977, MLP와 Soft Voting 0.9968, SVM 0.9957입니다. 논문 그림 6 · <a href="https://creativecommons.org/licenses/by/4.0/" lang="en">CC BY 4.0</a></figcaption>
+                </figure>
+              </div>
+            </section>
+            <section class="study" data-slide="comeback-explain" data-chapter="MOBA 역전승 예측" data-menu="변수 중요도">
+              <p class="chapter">석사 연구 · 6/8 해석</p><h3>처치와 억제기는 예측을 크게 가르고, 새로 만든 숙련도 지표는 자주 쓰였습니다</h3>
+              <div class="columns">
+                <figure class="exhibit">
+                  <img src="assets/feature-importance.webp" width="1500" height="989" alt="XGBoost 변수 중요도. 챔피언 처치의 정보 이득이 가장 크고 숙련도 관련 변수는 분할에 자주 사용됐다." loading="lazy">
+                  <figcaption>XGBoost가 각 변수를 사용한 빈도(Weight)와 정보 이득(Gain). 논문 그림 7 · <a href="https://creativecommons.org/licenses/by/4.0/" lang="en">CC BY 4.0</a> · <a href="assets/feature-importance.webp" target="_blank" rel="noopener">그래프 크게 보기 ↗</a></figcaption>
+                </figure>
+                <div>
+                  <h4>두 기준을 함께 본 이유</h4>
+                  <p>정보 이득은 한 번 쓰일 때 예측을 얼마나 가르는지, 사용 빈도는 얼마나 자주 쓰이는지를 나타냅니다. 하나만 보면 다른 쪽 역할을 하는 변수를 놓칩니다.</p>
+                  <ul class="steps">
+                    <li><b>챔피언 처치.</b> 정보 이득 1위입니다. 드물게 쓰이지만 쓰일 때 크게 가릅니다.</li>
+                    <li><b>억제기 파괴.</b> 정보 이득 2위로, 후반 운영의 결과를 반영합니다.</li>
+                    <li><b>어시스트.</b> 두 기준 모두 높아, 모델이 팀 교전 지표에 꾸준히 기댔습니다.</li>
+                    <li><b>WCM과 Similarity.</b> 이득은 낮지만 분할에 자주 쓰였습니다.</li>
+                    <li><b>시야(와드).</b> 두 기준 모두 평균 이하였습니다.</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+            <section class="study" data-slide="comeback-cases" data-chapter="MOBA 역전승 예측" data-menu="경기 단위 사례 분석">
+              <p class="chapter">석사 연구 · 7/8 사례 분석</p><h3>억제기를 잃고도 이긴 경기, 장로 드래곤을 잡고도 진 경기</h3>
+              <div class="case-pair">
+                <div>
+                  <h4>역전 성공 · 예측 확률 0.81</h4>
+                  <figure class="exhibit"><img src="assets/comeback-shap-success.webp" width="1600" height="193" loading="lazy" alt="역전 성공 사례의 SHAP 그래프. 미니언 136, 챔피언 처치 4, WCM CV -0.18이 역전 쪽으로, 억제기 -1과 바론 -2가 반대로 작용"></figure>
+                  <p>미니언 +136, 챔피언 처치 +4, 팀원 간 숙련도 편차가 작다는 점(WCM CV −0.18)이 역전 쪽으로 밀었습니다. 억제기와 바론을 내준 상태였지만 라인 관리와 자원에서 앞서 이겼습니다.</p>
+                </div>
+                <div>
+                  <h4>역전 실패 · 예측 확률 0.67</h4>
+                  <figure class="exhibit"><img src="assets/comeback-shap-fail.webp" width="1600" height="219" loading="lazy" alt="역전 실패 사례의 SHAP 그래프. 장로 드래곤 2와 억제기 1이 역전 쪽으로, 미니언 -62와 어시스트 -6이 반대로 작용"></figure>
+                  <p>장로 드래곤 2회와 억제기 파괴가 역전 쪽으로 밀었지만 미니언 −62, 어시스트 −6이 반대로 작용했습니다. 모델은 역전을 예상했고 팀은 졌습니다. 큰 오브젝트만으로는 이기지 못했고 라인 관리와 교전 협력이 결과를 갈랐습니다.</p>
+                </div>
+              </div>
+              <p class="lead-line case-note">SHAP으로 한 경기의 예측을 변수별로 풀었습니다. 붉은 쪽이 역전 확률을 올린 변수, 푸른 쪽이 내린 변수입니다. 논문 그림 8·9 · <a href="https://creativecommons.org/licenses/by/4.0/" lang="en">CC BY 4.0</a> · <a href="assets/comeback-shap-success.webp" target="_blank" rel="noopener">성공 ↗</a> · <a href="assets/comeback-shap-fail.webp" target="_blank" rel="noopener">실패 ↗</a></p>
+            </section>
+            <section class="study" data-slide="comeback-result" data-chapter="MOBA 역전승 예측" data-menu="결과와 한계">
+              <p class="chapter">석사 연구 · 8/8 결과와 한계</p><h3>Electronics에 제1저자로 게재하고, 데이터와 코드를 공개했습니다</h3>
+              <div class="columns">
+                <div>
+                  <dl class="metrics">
+                    <div><dt>F1</dt><dd>0.9502<small>MLP (128, 64)</small></dd></div>
+                    <div><dt>재현율</dt><dd>0.9470<small>Hard Voting · XGBoost</small></dd></div>
+                    <div><dt>AUC</dt><dd>0.9977<small>XGBoost</small></dd></div>
+                  </dl>
+                  <figure class="exhibit">
+                    <img src="assets/journal-title.webp" width="1100" height="359" loading="lazy" alt="이준혁·김남형의 역전승 예측 논문 표제">
+                    <figcaption>Lee, J.; Kim, N. <i lang="en">Electronics</i> 2025, 14(7), 1445. 2025년 4월 3일 게재.</figcaption>
+                  </figure>
+                  <p class="sources"><a href="https://doi.org/10.3390/electronics14071445">게재 논문 ↗</a><a href="https://github.com/junhyuk0708/lol-bounty-comeback-thesis">재현 코드 ↗</a><a href="https://www.kaggle.com/datasets/dlwnsgur0708/league-of-legends-comeback-dataset">공개 데이터셋 ↗</a></p>
+                </div>
+                <div>
+                  <h4>제 역할</h4>
+                  <p>수집 코드 작성, 데이터 정제, 분석, 시각화, 초고 작성을 맡았습니다. 연구 설계와 방법론은 지도교수와 함께 정했습니다.</p>
+                  <h4>한계와 다음 과제</h4>
+                  <ul class="steps">
+                    <li>한국 서버, 패치 14.18 한 버전의 결과입니다. 패치마다 게임 환경이 바뀌므로 다시 학습하는 체계가 필요합니다.</li>
+                    <li>현상금이 켜진 뒤를 한 구간으로 봤습니다. 초반, 중반, 후반으로 나누면 역전이 가능한 시간대를 볼 수 있습니다.</li>
+                    <li>선수의 심리 요인과 직전 경기의 흐름은 변수에 넣지 못했습니다.</li>
+                  </ul>
+                </div>
+              </div>
             </section>
           </div>
         </details>

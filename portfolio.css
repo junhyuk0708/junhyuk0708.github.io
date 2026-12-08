@@ -138,6 +138,18 @@ table.compact td.down { color: #b91c1c; }
 .exhibit.snippets img { display: block; width: auto; max-width: 100%; height: auto; margin-bottom: 6px; }
 p + .spec { margin-top: 1em; }
 .exhibit + h4 { margin-top: 1em; }
+.flow { display: grid; gap: 4px; margin: .5em 0 .7em; }
+.flow-node, .flow-branches > div { padding: 9px 12px; border: 1px solid var(--rule); border-radius: 10px; background: #f8fafc; line-height: 1.5; }
+.flow code { display: block; color: var(--blue); font-size: .78em; }
+.flow-node span, .flow-branches span { font-size: .92em; font-weight: 650; }
+.flow-llm { border-color: #bfdbfe; background: #eff6ff; }
+.flow .flow-arrow { margin: 0; color: var(--muted); font-size: .8em; text-align: center; }
+.flow-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.branch-list dd b { color: var(--blue); }
+.case-pair > div + div { margin-top: 1.2em; }
+.case-pair .exhibit { margin: .3em 0 .5em; }
+.case-pair .exhibit img { display: block; width: 100%; max-width: 800px; height: auto; }
+.study > .case-note { margin: 1em 0 0; font-size: .86em; }
 .split-bar { display: flex; height: 14px; margin: .5em 0 .35em; overflow: hidden; border-radius: 4px; }
 .split-legend { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 1em; color: var(--muted); font-size: .82em; }
 .dropped { margin-top: 12px; padding: 10px 14px; border: 1px dashed #fca5a5; border-radius: 10px; background: #fef2f2; font-size: .92em; line-height: 1.7; }
