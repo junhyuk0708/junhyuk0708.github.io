@@ -113,6 +113,16 @@ function installPresentation() {
     return slide.closest('article[id], section[id]')?.id ?? 'top';
   }
 
+  function settle() {
+    const page = sheet.firstElementChild;
+    const title = page?.matches('.study') ? page.querySelector(':scope > h3') : null;
+    if (!title) return;
+    title.style.paddingBottom = '';
+    const box = getComputedStyle(sheet);
+    const room = stage.clientHeight - parseFloat(box.paddingTop) - parseFloat(box.paddingBottom) - page.offsetHeight;
+    if (room > 1) title.style.paddingBottom = Math.floor(room / 2) + 'px';
+  }
+
   function render(index) {
     if (index === current && deck.open) return;
     const opening = !deck.open;
@@ -136,7 +146,12 @@ function installPresentation() {
     if (opening) deck.showModal();
     stage.scrollTop = 0;
     if (opening) stage.focus({ preventScroll: true });
+    page.querySelectorAll('img').forEach(img => img.addEventListener('load', settle, { once: true }));
+    settle();
   }
+
+  window.addEventListener('resize', settle);
+  sheet.addEventListener('click', () => requestAnimationFrame(settle));
 
   function turnTo(index) {
     if (index < 0 || index >= slides.length || index === current) return;

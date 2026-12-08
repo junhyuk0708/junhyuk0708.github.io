@@ -8,8 +8,8 @@
   <title>이준혁 — AI 에이전트 개발 · 데이터 분석</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="portfolio.css?v=20261208c">
-  <script src="portfolio.js?v=20261208c" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=20261208f">
+  <script src="portfolio.js?v=20261208f" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#projects">프로젝트로 건너뛰기</a>
@@ -82,7 +82,7 @@
               <div class="columns">
                 <div>
                   <h4>문제</h4>
-                  <p>CBT는 맞았는지 틀렸는지만 알려 줍니다. 같은 정답을 골라도 문구를 외운 학생, 개념을 반대로 이해한 학생, 원리를 아는 학생에게 필요한 다음 학습은 서로 다릅니다.</p>
+                  <p>CBT(컴퓨터로 푸는 시험)는 맞았는지 틀렸는지만 알려 줍니다. 같은 정답을 골라도 문구를 외운 학생, 개념을 반대로 이해한 학생, 원리를 아는 학생에게 필요한 다음 학습은 서로 다릅니다.</p>
                   <h4>만든 것</h4>
                   <p>문제를 푼 뒤 왜 그 답을 골랐는지 한두 문장으로 쓰게 하고, 그 설명을 읽어 추가 질문, 개념 카드, 새 문제, CBT 복귀 중 하나를 고르는 코치입니다.</p>
                   <table class="compact">
@@ -122,7 +122,7 @@
                 <div>
                   <dl class="spec">
                     <div><dt>개입 규칙</dt><dd>같은 토픽의 최근 풀이 5개에서 서로 다른 문제를 2번 이상 틀리면 코드가 확인 질문을 엽니다. 모델은 학생이 설명을 제출할 때만 부릅니다.</dd></div>
-                    <div><dt>구조화 출력</dt><dd>Pydantic 스키마로 관찰 4종과 행동 4종만 허용했습니다.</dd></div>
+                    <div><dt>구조화 출력</dt><dd>Pydantic 스키마로 학생 상태 판정 4종과 다음 행동 4종만 허용했습니다.</dd></div>
                     <div><dt>응답 검증</dt><dd>학생 인용이 실제 답변에 있는지, 근거가 연결된 개념 카드에 있는지, 추천 문항이 같은 토픽의 미풀이 문항인지 확인합니다. 어긋나면 피드백을 보여주지 않습니다.</dd></div>
                     <div><dt>호출과 저장</dt><dd>설명 한 번에 모델을 한 번 호출합니다(제한 45초, 재시도 없음). 새 100사례의 응답 중앙값은 4.2초였습니다. 풀이와 추천 수락은 SQLite 트랜잭션으로 기록합니다.</dd></div>
                   </dl>
@@ -134,12 +134,12 @@
               <p class="chapter">CBT 학습 코치 · 3/7 실제 동작</p><h3>같은 1번을 고른 세 학생에게 코치는 서로 다른 다음 학습을 골랐습니다</h3>
               <div class="columns">
                 <div>
-                  <h4>CNN 8번에 정답을 고른 세 학생</h4>
+                  <h4>같은 CNN 문항에 정답을 고른 세 학생</h4>
                   <p>“CNN 모델의 특징과 가장 먼 것은?”에 모두 1번을 골랐습니다. 20문항 구성과 풀이 이력을 같게 두고 가상 학생의 설명만 바꿨습니다.</p>
                   <dl class="branch-list">
                     <div><dt>“1번을 외워서 골랐어요.”</dt><dd><b>추가 질문.</b> 첫 필터가 이미지의 어느 범위를 보는지 한 번 더 물었습니다.</dd></div>
                     <div><dt>“원본 이미지의 범위는 오히려 좁아져요.”</dt><dd><b>개념 복습.</b> ‘CNN 수용영역’ 카드를 열고 첫 층과 깊은 층을 비교하게 했습니다.</dd></div>
-                    <div><dt>“작은 필터가 이웃 화소를 함께 봅니다.”</dt><dd><b>새 문제.</b> 깊은 층에서 보는 범위가 넓어진다는 설명을 듣고, 같은 원리를 한 뉴런에 적용하는 651번을 권했습니다.</dd></div>
+                    <div><dt>“작은 필터가 이웃 화소를 함께 봅니다.”</dt><dd><b>새 문제.</b> 깊은 층에서 보는 범위가 넓어진다는 설명을 듣고, 같은 원리를 한 뉴런에 적용하는 다른 문제를 권했습니다.</dd></div>
                   </dl>
                 </div>
                 <div>
@@ -183,8 +183,8 @@
                   <div class="split-bar" role="img" aria-label="26건 중 새 문제 추천 11건, 추천 없이 CBT 복귀 15건"><span style="width:42.3%;background:#2563eb"></span><span style="width:57.7%;background:#dc2626"></span></div>
                   <p class="split-legend"><span>새 문제 추천 11</span><span>추천 없이 복귀 15</span></p>
                   <blockquote>“부호가 다른 오차가 서로 없애 버리지 않게 각각 제곱하고 다 더해야 해요.”</blockquote>
-                  <p>549번의 가상 학생은 잔차를 제곱하는 이유를 이렇게 설명했고, 같은 토픽의 531번이 남아 있었습니다. 코치는 동의 없이 문제를 추가할 수 없다며 CBT로 돌려보냈습니다.</p>
-                  <p><b>원인.</b> 복귀한 15건 모두 모델이 남긴 이유에 ‘현재 선택 범위’가 있었습니다. 모델이 문제를 권하는 일과 세션에 문제를 넣는 일을 같은 것으로 보고 있었습니다.</p>
+                  <p>이 가상 학생은 잔차를 제곱하는 이유를 이렇게 설명했고, 같은 토픽에 풀지 않은 문제가 남아 있었습니다. 코치는 동의 없이 문제를 추가할 수 없다며 CBT로 돌려보냈습니다.</p>
+                  <p><b>원인.</b> 복귀한 15건 모두 모델이 남긴 이유에 ‘현재 선택 범위’가 있었습니다. 범위는 학생이 이번 세션에 풀기로 고른 문항 묶음입니다. 모델이 문제를 권하는 일과 세션에 문제를 넣는 일을 같은 것으로 보고 있었습니다.</p>
                 </div>
               </div>
             </section>
@@ -211,7 +211,7 @@
                 <div>
                   <h4>실제 앱에서 추천을 수락하는 장면</h4>
                   <figure class="exhibit" data-movie>
-                    <video width="1280" height="720" controls playsinline preload="none" poster="assets/cbt-why-poster.webp" aria-label="학생의 수용영역 설명, 651번을 추천한 이유와 수락 후 20문항에서 21문항이 되는 실제 녹화">
+                    <video width="1280" height="720" controls playsinline preload="none" poster="assets/cbt-why-poster.webp" aria-label="학생의 수용영역 설명, 새 문제를 추천한 이유와 수락 후 20문항에서 21문항이 되는 실제 녹화">
                       <source src="assets/cbt-why.mp4" type="video/mp4">
                       <track kind="captions" srclang="ko" label="한국어" src="assets/cbt-why.ko.vtt">
                     </video>
@@ -220,7 +220,7 @@
                         <div><dt>추천 직후</dt><dd><img src="assets/scope-offer.webp" width="116" height="29" alt="전체 범위 · 20문항" loading="lazy"></dd></div>
                         <div><dt>수락 직후</dt><dd><img src="assets/scope-accept.webp" width="116" height="29" alt="전체 범위 · 21문항" loading="lazy"></dd></div>
                       </dl>
-                      CNN 8번에서 수용영역을 설명한 학생에게 코치가 범위 밖 651번을 권하고, 수락하자 20문항이 21문항이 되는 녹화입니다. <a href="assets/cbt-why.mp4" target="_blank" rel="noopener">전체 36초 ↗</a> · <a href="assets/cbt-scope.mp4" target="_blank" rel="noopener">수락 장면만 17초 ↗</a>
+                      CNN 문항에서 수용영역을 설명한 학생에게 코치가 범위 밖 문제를 권하고, 수락하자 20문항이 21문항이 되는 녹화입니다. <a href="assets/cbt-why.mp4" target="_blank" rel="noopener">전체 36초 ↗</a> · <a href="assets/cbt-scope.mp4" target="_blank" rel="noopener">수락 장면만 17초 ↗</a>
                     </figcaption>
                   </figure>
                 </div>
@@ -255,7 +255,7 @@
                     <li>사례마다 첫 응답만 채점했고 재요청으로 점수를 바꾸지 않았습니다.</li>
                     <li>새 100사례는 문항, 학생 설명, 채점 기준, 코드의 해시를 실행 전에 고정했습니다.</li>
                   </ul>
-                  <div class="dropped"><b>시도하고 채택하지 않은 것: RRF 검색</b>교재 근거 검색에 벡터 검색과 BM25 순위를 합치는 RRF를 실험했습니다. 교재 근거를 미리 등록한 78문항의 상위 5개 적중은 기존 재정렬 46건, RRF 43건이어서 기존 방식을 유지했습니다.</div>
+                  <div class="dropped"><b>시도하고 채택하지 않은 것: 다른 순위 결합(RRF)</b>교재 근거 검색에 벡터 검색과 키워드 검색(BM25)의 순위를 합치는 RRF를 실험했습니다. 교재 근거를 미리 등록한 78문항의 상위 5개 적중은 기존 방식(벡터 순위와 어휘 일치 순위 결합) 46건, RRF 43건이어서 기존 방식을 유지했습니다.</div>
                 </div>
               </div>
             </section>
@@ -267,8 +267,8 @@
                   <div class="split-bar" role="img" aria-label="불일치 13건 중 단서는 기억하지만 이유는 모른다고 쓴 답변 11건, 정답이나 공식만 쓴 답변 2건"><span style="width:84.6%;background:#dc2626"></span><span style="width:15.4%;background:#fca5a5"></span></div>
                   <p class="split-legend"><span>단서는 기억하지만 이유는 모른다는 답변 11</span><span>정답·공식만 쓴 답변 2</span></p>
                   <blockquote>“문제에서 고정된 비율을 물으면 학습률이라고 표시했어요. 그 숫자를 바꾸면 어떻게 되는지는 아직 못 풀겠어요.”</blockquote>
-                  <p>525번의 가상 학생입니다. 기준은 카드를 보여주기 전에 한 번 더 묻는 것이었는데, 코치는 13건 모두 곧바로 복습 카드를 열었습니다. 학생의 상태는 34건 모두 맞게 읽었고 개입 순서가 달랐습니다.</p>
-                  <p class="hb-note">‘단서만 기억’ 유형은 개발용 사례에서 12건 중 8건이 일치했지만 새 사례에서는 12건 중 1건이었습니다.</p>
+                  <p>남은 13건 중 한 가상 학생의 설명입니다. 기준은 카드를 보여주기 전에 한 번 더 묻는 것이었는데, 코치는 13건 모두 곧바로 복습 카드를 열었습니다. 학생의 상태는 34건 모두 맞게 읽었고 개입 순서가 달랐습니다.</p>
+                  <p class="hb-note">‘단서만 기억’ 유형은 첫 100사례에서 12건 중 8건이 일치했지만 새 사례에서는 12건 중 1건이었습니다.</p>
                 </div>
                 <div>
                   <dl class="metrics">
@@ -335,7 +335,7 @@
                     <div><p class="compare-label">예선 기획</p><p class="compare-flow">설문 설계 → 분석·검증 → 매출 컨설팅</p><p>이미 확보한 자료로 무엇을 묻고, 응답을 어떤 판매 전략으로 연결할지에 초점을 뒀습니다.</p></div>
                     <div class="compare-new"><p class="compare-label">본선에서 바꾼 점</p><p class="compare-flow">자료 준비 → 설문·분석 → 실행안 설계</p><p>담당자들은 설문을 만들기 전부터 다른 팀에 무엇이 있는지 묻고 있었습니다. 자료와 보유자를 찾고 사용 목적을 승인받는 일을 첫 역할로 뒀습니다.</p></div>
                   </div>
-                  <h4>업무를 하면서 쌓이는 AI-ready data</h4>
+                  <h4>업무를 하면서 쌓이는, AI가 바로 쓸 수 있는 자료</h4>
                   <p>승인된 자료의 원본 위치·버전·허용 범위를 조사 ID와 함께 한 DB에 남깁니다. 다음 팀은 출처를 확인하고 자기 조사에 쓸 권한을 다시 요청할 수 있습니다.</p>
                 </div>
                 <figure class="exhibit">
@@ -365,12 +365,12 @@
               </div>
             </section>
             <section class="study" data-slide="survey-behavior" data-chapter="한국후지필름 AX 과제" data-menu="KPI에 따라 달라진 질문">
-              <p class="chapter">한국후지필름 과제 · 5/6 동작 비교</p><h3>목표가 바뀌자 질문과 시험안이 함께 달라졌습니다</h3>
-              <p class="lead-line">같은 담당자가 같은 메모로 지표의 비중만 바꿨습니다. 견본을 봤는지 묻는 첫 문항 이후, 미구매 팬에게 묻는 질문과 시험 후보가 갈렸습니다.</p>
+              <p class="chapter">한국후지필름 과제 · 5/6 동작 비교</p><h3>목표가 바뀌자 질문과 현장 테스트안이 함께 달라졌습니다</h3>
+              <p class="lead-line">같은 담당자가 같은 메모로 지표의 비중만 바꿨습니다. 견본을 봤는지 묻는 첫 문항 이후, 미구매 팬에게 묻는 질문과 테스트 후보가 갈렸습니다.</p>
               <div class="columns">
                 <div class="compare">
-                  <div><p class="compare-label">판매율 우선 · 70 / 20 / 10</p><p>원했던 카드 구성과 대신 고른 상품을 묻습니다.</p><p class="compare-flow">시험 후보: 많이 남은 디자인을 앞줄에 진열</p></div>
-                  <div class="compare-new"><p class="compare-label">세 지표 균형 · 34 / 33 / 33</p><p>팬이 구매를 멈춘 지점을 물어 판매대 안내를 점검합니다.</p><p class="compare-flow">시험 후보: 입구 안내판에 판매 위치 표시</p></div>
+                  <div><p class="compare-label">판매율 우선 · 70 / 20 / 10</p><p>원했던 카드 구성과 대신 고른 상품을 묻습니다.</p><p class="compare-flow">테스트 후보: 많이 남은 디자인을 앞줄에 진열</p></div>
+                  <div class="compare-new"><p class="compare-label">세 지표 균형 · 34 / 33 / 33</p><p>팬이 구매를 멈춘 지점을 물어 판매대 안내를 점검합니다.</p><p class="compare-flow">테스트 후보: 입구 안내판에 판매 위치 표시</p></div>
                 </div>
                 <div>
                   <figure class="exhibit">
@@ -386,19 +386,19 @@
               <p class="chapter">한국후지필름 과제 · 6/6 검증과 범위</p><h3>영업팀은 이전 근거로 첫 질문과 측정 계획을 세웠습니다</h3>
               <div class="columns">
                 <div>
-                  <p>두 보유자가 재사용을 승인하자, 영업팀은 운영 메모에서 무엇을 물을지, 상품팀의 시험 기록에서 어떤 수치를 새로 모을지 확인했습니다.</p>
+                  <p>두 보유자가 재사용을 승인하자, 영업팀은 운영 메모에서 무엇을 물을지, 상품팀의 현장 테스트 기록에서 어떤 수치를 새로 모을지 확인했습니다.</p>
                   <dl class="spec">
-                    <div><dt>상품팀의 결정</dt><dd>첫 설문의 가상 응답 5건에서 후속 질문을 만들고, 후속 답변 1건을 근거로 기념 카드 소량 시험을 골랐습니다.</dd></div>
-                    <div><dt>운영팀의 근거</dt><dd>운영메모!B2 · v1에 기록된 견본 위치는 계산대 옆이었습니다.</dd></div>
+                    <div><dt>상품팀의 결정</dt><dd>첫 설문의 가상 응답 5건에서 후속 질문을 만들고, 후속 답변 1건을 근거로 기념 카드 소량 현장 테스트를 골랐습니다.</dd></div>
+                    <div><dt>운영팀의 근거</dt><dd>운영 메모 시트의 B2 칸(버전 1)에 기록된 견본 위치는 계산대 옆이었습니다.</dd></div>
                     <div><dt>새 설문</dt><dd>“구매를 결정하기 전에 계산대 옆 견본을 보셨나요?”</dd></div>
-                    <div><dt>새 측정</dt><dd>앞선 시험에 없던 판매대 방문자 수를 세어 구매율의 분모로 씁니다.</dd></div>
+                    <div><dt>새 측정</dt><dd>앞선 현장 테스트에 없던 판매대 방문자 수를 세어 구매율의 분모로 씁니다.</dd></div>
                     <div><dt>자동 테스트</dt><dd><b>25건 통과</b> · 자료 승인·재사용 15 · KPI 반영 5 · 직무 간 인계와 지표 계산 5</dd></div>
                   </dl>
                 </div>
                 <div>
                   <figure class="exhibit snippets">
                     <img class="app-capture" src="assets/survey-memo.webp" width="470" height="89" loading="lazy" alt="운영메모 B2와 구장 운영팀의 재승인">
-                    <img class="app-capture" src="assets/survey-decision.webp" width="451" height="31" loading="lazy" alt="상품 담당자의 카드 시험 결정 기록">
+                    <img class="app-capture" src="assets/survey-decision.webp" width="451" height="31" loading="lazy" alt="상품 담당자의 카드 현장 테스트 결정 기록">
                     <img class="app-capture" src="assets/survey-question.webp" width="395" height="112" loading="lazy" alt="새 조사의 첫 질문과, 계산대 옆 견본이 실제로 보였는지 묻는 이유">
                     <img class="app-capture" src="assets/survey-zero.webp" width="400" height="38" loading="lazy" alt="새 조사 응답 0건. 이전 조사의 가상 응답 1건은 별도 집계">
                     <figcaption>영업 후속 조사 화면 발췌 · 가상 입력</figcaption>
@@ -420,8 +420,8 @@
             <span class="card-facts">
               <span class="card-fact"><span class="fact-label">기간</span> <span class="fact-value"><time datetime="2026-08">2026.08</time> 대회 참가</span></span>
               <span class="card-fact"><span class="fact-label">담당 역할</span> <span class="fact-value">이미지 단위 검증셋 구성, 모델 미세조정·오답 58건 분석</span></span>
-              <span class="card-fact"><span class="fact-label">사용 기술</span> <span class="fact-value tech-tags"><span class="tech">Qwen3.5</span><span class="tech">QLoRA</span><span class="tech">GroundingDINO</span><span class="tech">다중 시점 추론</span></span></span>
-              <span class="card-fact"><span class="fact-label">성과</span> <span class="fact-value">최종 비공개 평가 <b>954명 중 14위</b> (0.93969점)</span></span>
+              <span class="card-fact"><span class="fact-label">사용 기술</span> <span class="fact-value tech-tags"><span class="tech">Qwen3.5</span><span class="tech">QLoRA</span><span class="tech">GroundingDINO</span><span class="tech">여러 입력 비교</span></span></span>
+              <span class="card-fact"><span class="fact-label">성과</span> <span class="fact-value">최종 순위 <b>954명 중 14위</b> (0.93969점)</span></span>
             </span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
@@ -437,9 +437,7 @@
                     <tbody>
                       <tr><td>Train</td><td class="num">5,073</td><td>정답 있음</td></tr>
                       <tr><td>Dev</td><td class="num">4,413</td><td>교육생 응답만 있고 정답은 없음</td></tr>
-                      <tr><td>Test</td><td class="num">5,074</td><td>제출용, Public·Private 절반씩</td></tr>
-                    </tbody>
-                  </table>
+                      <tr><td>Test</td><td class="num">5,074</td><td>제출용, Public·Private 절반씩</td></tr> </tbody> </table> <p class="hb-note">Public은 대회 중 공개되는 점수, Private은 종료 후 공개되는 최종 점수입니다.</p>
                 </div>
                 <div>
                   <h4>검증 설계</h4>
@@ -453,7 +451,7 @@
               </div>
             </section>
             <section class="study" data-slide="vqa-training" data-chapter="이미지 질의응답" data-menu="모델 학습 설정">
-              <p class="chapter">SSAFY VQA Challenge · 2/6 모델 학습</p><h3>27B 모델을 4비트로 줄여 학습하고, 정답 보기 네 개만 비교하게 했습니다</h3>
+              <p class="chapter">SSAFY VQA Challenge · 2/6 모델 학습</p><h3>Qwen3.5 27B를 4비트로 줄여 학습하고, 정답 보기 네 개만 비교하게 했습니다</h3>
               <div class="columns">
                 <div>
                   <h4>Public 점수로 본 모델 비교</h4>
@@ -462,8 +460,7 @@
                     <li><span>4B QLoRA</span><span class="hb-track"><span style="width:76.0%"></span></span><b>0.92156</b></li>
                     <li><span>27B QLoRA</span><span class="hb-track"><span class="hb-strong" style="width:89.8%"></span></span><b>0.94363</b></li>
                   </ul>
-                  <p class="hb-note">막대는 0.80부터 그렸습니다.</p>
-                  <p>파인튜닝으로 7.5%p, 27B로 키워 2.2%p가 올랐습니다. 27B를 기준 모델로 정하고 이후 실험은 모두 이 모델 위에서 했습니다.</p>
+                  <p class="hb-note">4B·27B는 Qwen3.5 모델의 파라미터 수(약 40억·270억 개)입니다. 막대는 0.80부터 그렸습니다.</p> <p>파인튜닝으로 7.5%p, 27B로 키워 2.2%p가 올랐습니다. 27B를 기준 모델로 정하고 이후 실험은 모두 이 모델 위에서 했습니다.</p>
                 </div>
                 <div>
                   <dl class="spec">
@@ -505,8 +502,8 @@
                   <table class="compact">
                     <thead><tr><th>시도</th><th>내부 검증</th><th>Public</th></tr></thead>
                     <tbody>
-                      <tr><td>4B·27B 결합 라우팅</td><td>954 → 961</td><td class="down">0.94363 → 0.94048</td></tr>
-                      <tr><td>Gemma 4 + 4B 합의</td><td>개수 311 → 313</td><td class="down">0.93575</td></tr>
+                      <tr><td>문항 유형과 확신도에 따라 4B와 27B의 답을 골라 쓰기</td><td>954 → 961</td><td class="down">0.94363 → 0.94048</td></tr>
+                      <tr><td>다른 모델(Gemma 4)과 4B가 같은 답일 때 그 답으로 교체</td><td>개수 311 → 313</td><td class="down">0.93575</td></tr>
                       <tr><td>후보 하나씩 확인해 세기</td><td>시험 3장 중 2장 수정</td><td>제출 안 함</td></tr>
                     </tbody>
                   </table>
@@ -524,17 +521,17 @@
                     <tbody>
                       <tr><td>27B 기본</td><td class="num">307</td><td class="num">0.94363</td></tr>
                       <tr><td>이미지 2배 확대</td><td class="num">310</td><td class="num">–</td></tr>
-                      <tr><td>고해상도 + 5분할 시점이 같은 답일 때만 교체</td><td class="num">311</td><td class="num">0.94481</td></tr>
-                      <tr><td><b>core-03</b> 격자 답 + 세 방식 만장일치</td><td class="num"><b>317</b></td><td class="num"><b>0.94599</b></td></tr>
+                      <tr><td>고해상도로 본 답과 사진을 다섯 조각으로 나눠 본 답이 같을 때만 교체</td><td class="num">311</td><td class="num">0.94481</td></tr>
+                      <tr><td><b>개수 보정 규칙</b> 격자로 본 답 + 세 방식 일치</td><td class="num"><b>317</b></td><td class="num"><b>0.94599</b></td></tr>
                     </tbody>
                   </table>
                   <p class="hb-note">2배 확대는 14문항을 고치고 11문항을 망가뜨려 순이득 3이었습니다. 그래서 확대만 하지 않고, 여러 입력이 같은 답을 낼 때만 바꾸게 했습니다.</p>
-                  <h4>core-03이 답을 바꾼 11문항</h4>
+                  <h4>개수 보정 규칙이 답을 바꾼 11문항</h4>
                   <div class="split-bar" role="img" aria-label="11문항 중 오답에서 정답 8개, 정답에서 오답 2개, 계속 오답 1개"><span style="width:72.7%;background:#16a34a"></span><span style="width:18.2%;background:#dc2626"></span><span style="width:9.1%;background:#cbd5e1"></span></div>
                   <p class="split-legend"><span>오답 → 정답 8</span><span>정답 → 오답 2 · 계속 오답 1</span></p>
                 </div>
                 <div>
-                  <h4>core-03 규칙</h4>
+                  <h4>개수 보정 규칙</h4>
                   <ol class="steps">
                     <li>물체가 빽빽한 개수 문항에만 적용합니다.</li>
                     <li>검출 후보가 6개 이상이면 이미지를 격자로 나눠 본 답을 씁니다.</li>
@@ -545,19 +542,19 @@
               </div>
             </section>
             <section class="study" data-slide="vqa-result" data-chapter="이미지 질의응답" data-menu="결과와 배운 점">
-              <p class="chapter">SSAFY VQA Challenge · 6/6 결과와 배운 점</p><h3>최종 954명 중 14위. Public 최고점이 아니라 core-03이 순위를 만들었습니다</h3>
+              <p class="chapter">SSAFY VQA Challenge · 6/6 결과와 배운 점</p><h3>최종 954명 중 14위. Public 최고점이 아니라 개수 보정 규칙을 넣은 제출이 순위를 만들었습니다</h3>
               <div class="columns">
                 <div>
                   <dl class="metrics">
                     <div><dt>개수 세기 정답</dt><dd>311 → 317<small>보정 전→후, 351문항 중</small></dd></div>
-                    <div><dt>공개 평가</dt><dd>2위<small>954명 중</small></dd></div>
-                    <div><dt>최종 비공개 평가</dt><dd>14위<small>954명 중 · 0.93969점</small></dd></div>
+                    <div><dt>Public · 대회 중</dt><dd>2위<small>954명 중</small></dd></div>
+                    <div><dt>Private · 최종</dt><dd>14위<small>954명 중 · 0.93969점</small></dd></div>
                   </dl>
                   <h4>최종으로 고른 제출 2개</h4>
                   <table class="compact">
                     <thead><tr><th>제출</th><th class="num">Public</th><th class="num">Private</th></tr></thead>
                     <tbody>
-                      <tr><td><b>core-03</b> 개수 규칙</td><td class="num">0.94599</td><td class="num"><b>0.93969</b></td></tr>
+                      <tr><td><b>개수 보정 규칙</b> 적용</td><td class="num">0.94599</td><td class="num"><b>0.93969</b></td></tr>
                       <tr><td>Train 전체 재학습, 규칙 없음</td><td class="num"><b>0.95151</b></td><td class="num">0.93929</td></tr>
                     </tbody>
                   </table>
@@ -567,8 +564,8 @@
                   <h4>배운 점</h4>
                   <ul class="steps">
                     <li>규칙은 맞힌 답도 틀리게 만듭니다. 그래서 전체 정확도 대신 실제로 바뀐 문항을 세어 판단했습니다.</li>
-                    <li>Public이 가장 높던 전체 재학습 모델은 Private에서 core-03보다 낮았습니다. 검증 1,012건까지 학습에 넣어 내부 검증으로는 고를 수 없던 모델입니다. 공개 점수와 처음 보는 데이터에서의 성능은 따로 봐야 합니다.</li>
-                    <li>전체 재학습 모델에 기존 개수 규칙을 얹으면 Public이 오히려 떨어졌습니다. 이전 모델에 맞춘 규칙은 새 모델에서 통하지 않았습니다.</li>
+                    <li>Public이 가장 높던 전체 재학습 모델은 Private에서 개수 보정 규칙을 넣은 제출보다 낮았습니다. 검증 1,012건까지 학습에 넣어 내부 검증으로는 고를 수 없던 모델입니다. Public 점수와 처음 보는 데이터에서의 성능은 따로 봐야 합니다.</li>
+                    <li>전체 재학습 모델에 기존 개수 보정 규칙을 얹으면 Public이 오히려 떨어졌습니다. 이전 모델에 맞춘 규칙은 새 모델에서 통하지 않았습니다.</li>
                   </ul>
                 </div>
               </div>
@@ -597,7 +594,7 @@
               <div class="columns">
                 <div>
                   <h4>문제</h4>
-                  <p>승패 예측 연구는 경기 전체의 승패를 다루고, 불리한 팀이 뒤집는 경기는 따로 보지 않았습니다. 역전승을 연구하려면 먼저 어느 팀이 언제부터 불리했는지 정해야 했습니다.</p>
+                  <p>MOBA(5대5 팀 대전 게임)의 승패 예측 연구는 경기 전체의 승패를 다루고, 불리한 팀이 뒤집는 경기는 따로 보지 않았습니다. 역전승을 연구하려면 먼저 어느 팀이 언제부터 불리했는지 정해야 했습니다.</p>
                   <h4>역전승의 정의</h4>
                   <p>리그 오브 레전드는 한 팀이 크게 뒤처지면 ‘목표물 현상금’을 켜서, 그 팀이 포탑이나 드래곤을 잡을 때 골드를 더 줍니다. 게임이 직접 내린 이 판정을 기준으로 <b>현상금이 켜진 팀이 이기면 역전승</b>으로 정의했습니다.</p>
                   <h4>연구 목표</h4>
@@ -728,15 +725,14 @@
                     <li><b>챔피언 처치.</b> 정보 이득 1위입니다. 드물게 쓰이지만 쓰일 때 크게 가릅니다.</li>
                     <li><b>억제기 파괴.</b> 정보 이득 2위로, 후반 운영의 결과를 반영합니다.</li>
                     <li><b>어시스트.</b> 두 기준 모두 높아, 모델이 팀 교전 지표에 꾸준히 기댔습니다.</li>
-                    <li><b>WCM과 Similarity.</b> 이득은 낮지만 분할에 자주 쓰였습니다.</li>
+                    <li><b>가중 숙련도(WCM)와 주력 챔피언 유사도.</b> 이득은 낮지만 분할에 자주 쓰였습니다.</li>
                     <li><b>시야(와드).</b> 두 기준 모두 평균 이하였습니다.</li>
                   </ul>
                 </div>
               </div>
             </section>
             <section class="study" data-slide="comeback-cases" data-chapter="MOBA 역전승 예측" data-menu="경기 단위 사례 분석">
-              <p class="chapter">MOBA 역전승 예측 · 7/8 사례 분석</p><h3>억제기를 잃고도 이긴 경기, 장로 드래곤을 잡고도 진 경기</h3>
-              <div class="case-pair">
+              <p class="chapter">MOBA 역전승 예측 · 7/8 사례 분석</p><h3>억제기를 잃고도 이긴 경기, 장로 드래곤을 잡고도 진 경기</h3> <p class="lead-line">억제기는 본진 입구의 핵심 구조물, 바론·장로 드래곤은 잡으면 팀이 강해지는 대형 몬스터, 미니언은 처치하면 골드를 주는 병사입니다.</p> <div class="case-pair">
                 <div>
                   <h4>역전 성공 · 예측 확률 0.81</h4>
                   <figure class="exhibit"><img src="assets/comeback-shap-success.webp" width="1600" height="193" loading="lazy" alt="역전 성공 사례의 SHAP 그래프. 미니언 136, 챔피언 처치 4, WCM CV -0.18이 역전 쪽으로, 억제기 -1과 바론 -2가 반대로 작용"></figure>
@@ -891,7 +887,7 @@
                     <li>학습한 모델로 학습·검증 사진을 다시 예측합니다. 신뢰도 0.25 이상만 남기고, 겹친 상자는 NMS(IoU 0.50)로 정리합니다.</li>
                     <li>병해별 최소 상자 크기보다 작은 상자를 버립니다.</li>
                     <li>남은 상자를 라벨에 더합니다. 새 잎은 그 사진의 병해를 따르고, 예측에 실패한 사진은 기존 라벨을 유지합니다.</li>
-                    <li>늘어난 라벨로 다시 1번부터 반복합니다(R1–R6).</li>
+                    <li>늘어난 라벨로 1번부터 다시 반복합니다(총 6회).</li>
                   </ol>
                 </div>
                 <div>
@@ -915,7 +911,7 @@
             <section class="study" data-slide="tomato-labels" data-chapter="토마토 잎 병해 분류" data-menu="회차별 라벨 수">
               <p class="chapter">토마토 잎 병해 분류 · 5/8 라벨 증가</p><h3>라벨을 새로 붙이지 않고 가장 드문 병해의 학습 라벨이 4배가 됐습니다</h3>
               <div class="table-scroll"><table class="compact">
-                <thead><tr><th>학습 라벨 수 <small>논문 표 1</small></th><th class="num">원 라벨</th><th class="num">R1</th><th class="num">R2</th><th class="num">R3</th><th class="num">R4</th><th class="num">R5</th><th class="num">R6</th><th class="num">R6 / 원 라벨</th></tr></thead>
+                <thead><tr><th>학습 라벨 수 <small>논문 표 1</small></th><th class="num">원 라벨</th><th class="num">1회</th><th class="num">2회</th><th class="num">3회</th><th class="num">4회</th><th class="num">5회</th><th class="num">6회</th><th class="num">6회 ÷ 원 라벨</th></tr></thead>
                 <tbody>
                   <tr><td>정상</td><td class="num">16,386</td><td class="num">16,809</td><td class="num">17,238</td><td class="num">17,865</td><td class="num">18,833</td><td class="num">21,082</td><td class="num">24,188</td><td class="num">1.5배</td></tr>
                   <tr><td>흰가루병</td><td class="num">10,351</td><td class="num">10,626</td><td class="num">10,869</td><td class="num">11,152</td><td class="num">11,516</td><td class="num">12,453</td><td class="num">13,636</td><td class="num">1.3배</td></tr>
@@ -944,7 +940,7 @@
                   <table class="compact">
                     <thead><tr><th>학습 조건</th><th class="num">사진 전체</th><th class="num">잘라낸 잎</th></tr></thead>
                     <tbody>
-                      <tr><td>사진 전체로 학습 (Base)</td><td class="num">97.66</td><td class="num">93.63</td></tr>
+                      <tr><td>사진 전체로 학습</td><td class="num">97.66</td><td class="num">93.63</td></tr>
                       <tr><td>잎을 잘라 학습</td><td class="num">97.59</td><td class="num">98.60</td></tr>
                       <tr><td>+ 재귀 학습 1회</td><td class="num down">97.12</td><td class="num down">97.78</td></tr>
                       <tr><td>+ 재귀 학습 2회</td><td class="num">97.94</td><td class="num">98.88</td></tr>
@@ -1169,15 +1165,15 @@
               <div class="chart-row">
                 <figure class="exhibit">
                   <img src="assets/banking-weekend.webp" width="869" height="523" loading="lazy" alt="위험군별 주말 접속 여부. 저위험군과 중위험군은 대부분 주말에 접속했고 고위험군은 접속하지 않은 고객이 더 많다">
-                  <figcaption><b>주말 접속.</b> 저위험군(0)은 거의 모두 접속했고, 고위험군(2)은 접속하지 않은 고객이 더 많습니다.</figcaption>
+                  <figcaption><b>주말 접속.</b> 저위험군은 거의 모두 접속했고, 고위험군은 접속하지 않은 고객이 더 많습니다. 그래프의 0·1·2는 저·중·고위험군입니다.</figcaption>
                 </figure>
                 <figure class="exhibit">
                   <img src="assets/banking-age.webp" width="1001" height="527" loading="lazy" alt="위험군별 연령 구성 비율. 고위험군에서 20대와 30대 비중이 크고 저위험군에서 40대 이상 비중이 크다">
-                  <figcaption><b>연령 구성.</b> 고위험군(2)으로 갈수록 20–30대 비중이 커집니다.</figcaption>
+                  <figcaption><b>연령 구성.</b> 고위험군으로 갈수록 20–30대 비중이 커집니다.</figcaption>
                 </figure>
                 <figure class="exhibit">
                   <img src="assets/banking-new-users.webp" width="859" height="525" loading="lazy" alt="신규 고객의 위험군별 인원. 고위험군이 다른 두 군보다 훨씬 많다">
-                  <figcaption><b>신규 고객.</b> 고위험군(2)에 가장 많았습니다.</figcaption>
+                  <figcaption><b>신규 고객.</b> 고위험군에 가장 많았습니다.</figcaption>
                 </figure>
               </div>
               <div class="columns">

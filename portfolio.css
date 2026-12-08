@@ -151,6 +151,8 @@ p + .spec { margin-top: 1em; }
 .case-pair .exhibit { margin: .3em 0 .5em; }
 .case-pair .exhibit img { display: block; width: 100%; max-width: 800px; height: auto; }
 .study > .case-note { margin: 1em 0 0; font-size: .86em; }
+.reader-sheet [data-slide="comeback-cases"] > .lead-line:not(.case-note) { margin-bottom: .35em; }
+.reader-sheet [data-slide="comeback-cases"] > .case-note { margin-top: .6em; }
 .hbars.long li { grid-template-columns: 10.6em minmax(0, 1fr) 4.6em; }
 .hbars.tight li { margin-bottom: 4px; }
 .table-scroll { margin: .6em 0 .9em; overflow-x: auto; }
@@ -275,6 +277,7 @@ html:has(.deck[open]) { overflow: hidden; }
 .reader-stage { min-height: 0; overflow: auto; overscroll-behavior: contain; touch-action: pan-y pinch-zoom; }
 .reader-stage:focus { outline: none; }
 .reader-sheet { display: grid; align-content: center; width: min(1220px, calc(100% - 2 * var(--reader-gutter))); min-height: 100%; margin: auto; padding: clamp(24px, 4vh, 54px) 0; }
+.reader-sheet:has(> .study), .reader-sheet:has(> .experience) { align-content: start; }
 .reader-sheet .cover-actions { display: none; }
 .reader-sheet .experience { width: 100%; }
 .reader-sheet .study, .reader-sheet .experience { font-size: clamp(16px, 1.35vw, 22px); }
