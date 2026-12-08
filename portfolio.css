@@ -120,6 +120,24 @@ table.compact th, table.compact td { text-align: left; white-space: normal; vert
 table.compact th:first-child, table.compact td:first-child { padding-left: 0; }
 table.compact .num { text-align: right; white-space: nowrap; }
 table.compact td.down { color: #b91c1c; }
+.lead-line { max-width: 62em; margin: -.3em 0 1em; color: var(--muted); line-height: 1.7; }
+.exhibit.wide { margin-top: .2em; }
+.exhibit.wide img { display: block; width: 100%; height: auto; }
+.compare { display: grid; gap: 10px; margin-bottom: 1em; }
+.compare > div { padding: 12px 14px; border: 1px solid var(--rule); border-radius: 10px; background: #f8fafc; }
+.compare > .compare-new { border-color: #bfdbfe; background: #eff6ff; }
+.compare p { line-height: 1.65; }
+.compare p + p { margin-top: .3em; }
+.compare-label { color: var(--muted); font-size: .8em; font-weight: 650; }
+.compare-new .compare-label { color: #1d4ed8; }
+.compare-flow { font-weight: 650; }
+.constraint-notes { margin-top: .5em; font-size: .9em; }
+.columns.constraint-notes p + p { margin-top: 0; }
+.reader-sheet .exhibit.wide img { max-height: 46vh; }
+.constraint-notes code { display: block; margin-bottom: 2px; color: var(--blue); font-size: .92em; }
+.exhibit.snippets img { display: block; width: auto; max-width: 100%; height: auto; margin-bottom: 6px; }
+p + .spec { margin-top: 1em; }
+.exhibit + h4 { margin-top: 1em; }
 .split-bar { display: flex; height: 14px; margin: .5em 0 .35em; overflow: hidden; border-radius: 4px; }
 .split-legend { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 1em; color: var(--muted); font-size: .82em; }
 .dropped { margin-top: 12px; padding: 10px 14px; border: 1px dashed #fca5a5; border-radius: 10px; background: #fef2f2; font-size: .92em; line-height: 1.7; }
