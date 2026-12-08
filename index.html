@@ -834,7 +834,7 @@
                   </table>
                   <dl class="spec">
                     <div><dt>데이터 선택</dt><dd>2019년에 공개된 농업 지식베이스 데이터는 어노테이션이 부족하고 분류 오류가 보고돼 제외했습니다. 2021–2022년에 공개된 AI Hub 데이터 세 종을 썼습니다.</dd></div>
-                    <div><dt>분할</dt><dd>계층적 샘플링으로 병해 비율을 유지하며 (학습+검증):테스트를 89:11로 나눴습니다.</dd></div>
+                    <div><dt>분할</dt><dd>층화 추출로 병해 비율을 유지하며 (학습+검증):테스트를 89:11로 나눴습니다.</dd></div>
                   </dl>
                 </div>
                 <div>
@@ -1122,7 +1122,7 @@
                   <h4>고객별로 만든 지표 (RFR)</h4>
                   <dl class="spec">
                     <div><dt>R · Recency, 최근 접속</dt><dd>위험 비율</dd></div>
-                    <div><dt>F · Frequency, 활동 빈도</dt><dd>프로모션 참여 비율(CGV, 고메부산, 스낵365 등 이벤트), 계좌 거래 비율, 서비스 이용 비율(뱅킹 꿀팁, 동백전, 쪼꼬미 등)</dd></div>
+                    <div><dt>F · Frequency, 활동 빈도</dt><dd>프로모션 참여 비율(앱 안의 제휴 이벤트: CGV, 고메부산, 스낵365 등), 계좌 거래 비율, 서비스 이용 비율(앱 안의 부가 서비스: 뱅킹 꿀팁, 동백전, 쪼꼬미 등)</dd></div>
                     <div><dt>R · Resources, 보유 자원</dt><dd>자산, 부채, 카드 사용액 구간</dd></div>
                   </dl>
                   <p>여기에 연령대, 성별, 거주 지역(부산 도심·외곽), 신규 여부, 주말 접속 여부를 더해 고객 한 명을 12개 변수로 요약했습니다.</p>
@@ -1140,7 +1140,7 @@
                   <p>비활성 지표로 묶은 세 군집을 이탈 저위험, 중위험, 고위험군으로 이름 붙였습니다.</p>
                 </div>
                 <div>
-                  <h4>위험군 분류에 쓰인 변수 (분할 횟수)</h4>
+                  <h4>위험군 분류에 쓰인 변수</h4>
                   <ul class="hbars long tight">
                     <li><span>계좌 거래 비율</span><span class="hb-track"><span class="hb-strong" style="width:100%"></span></span><b>4,364</b></li>
                     <li><span>위험 비율</span><span class="hb-track"><span class="hb-strong" style="width:68.9%"></span></span><b>3,005</b></li>
@@ -1155,7 +1155,7 @@
                     <li><span>성별</span><span class="hb-track"><span style="width:6.3%"></span></span><b>274</b></li>
                     <li><span>신규 여부</span><span class="hb-track"><span style="width:5.7%"></span></span><b>248</b></li>
                   </ul>
-                  <p class="hb-note">12개 변수로 위험군을 맞히는 XGBoost, 테스트 정확도 75.90%.</p>
+                  <p class="hb-note">숫자는 XGBoost가 그 변수로 고객을 나눈 횟수입니다. 12개 변수, 테스트 정확도 75.90%.</p>
                   <p>직접 만든 행동 비율 네 개가 상위를 차지했고, 인구통계와 자산 변수는 그 아래였습니다. 위험군을 가르는 것은 누구인지보다 어떻게 쓰는지였습니다.</p>
                 </div>
               </div>
