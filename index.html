@@ -41,6 +41,21 @@
       </div>
     </section>
 
+    <section class="study deck-only" data-slide="overview" data-chapter="소개" data-menu="프로젝트 목록">
+      <p class="chapter">프로젝트 6개 · 41장</p><h3>프로젝트 목록</h3>
+      <div class="table-scroll"><table class="compact overview-table">
+        <thead><tr><th>프로젝트</th><th>풀려던 문제</th><th>한 일</th><th>결과</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><b>CBT 학습 코치</b><small>AI 에이전트 · SSAFY</small></td><td>정답을 맞혀도 이유를 모르는 학생을 가려내지 못했습니다.</td><td>풀이 설명을 읽고 추가 질문, 개념 복습, 새 문제 중 하나를 고르는 LangGraph 코치</td><td>처음 보는 100사례에서 <b>87건</b> 일치 · 반 동료 23명 사용</td><td class="num"><a class="deck-link" href="#slides/coach">7장 →</a></td></tr>
+          <tr><td><b>AI 조사 에이전트</b><small>AI 에이전트 · 롯데 AX Challenge</small></td><td>다른 팀에 어떤 자료가 있는지 몰라 설문으로 서로에게 묻고 있었습니다.</td><td>자료 요청, 설문·분석, 실행안을 맡는 세 에이전트와 직무 간 승인 절차 설계</td><td>한국후지필름 과제 <b>본선 진출</b></td><td class="num"><a class="deck-link" href="#slides/survey">6장 →</a></td></tr>
+          <tr><td><b>재활용품 이미지 질의응답</b><small>멀티모달 모델 · SSAFY 대회</small></td><td>틀린 문항을 열어 보니 오류의 81%가 개수 세기였습니다.</td><td>27B 모델 QLoRA 미세조정, 오답 58건 분석, 더 잘 보이는 입력 설계</td><td><b>954명 중 14위</b></td><td class="num"><a class="deck-link" href="#slides/vqa">6장 →</a></td></tr>
+          <tr><td><b>MOBA 역전승 예측</b><small>석사 연구 · 가천대학교 대학원</small></td><td>불리한 팀이 뒤집는 경기는 따로 연구되지 않았습니다.</td><td>20,686경기 수집, 팀 숙련도 지표 설계, 모델 비교와 SHAP 해석</td><td>F1 <b>0.9502</b> · <i lang="en">Electronics</i> 제1저자</td><td class="num"><a class="deck-link" href="#slides/comeback">8장 →</a></td></tr>
+          <tr><td><b>토마토 잎 병해 분류</b><small>영상 분류 연구 · 한국빅데이터학회</small></td><td>사진마다 라벨이 잎 하나뿐이고, 가장 드문 병해는 190개였습니다.</td><td>탐지 모델이 찾은 잎을 다시 학습에 넣는 재귀 학습</td><td>정확도 <b>98.92%</b> · 학회지 제1저자</td><td class="num"><a class="deck-link" href="#slides/tomato">8장 →</a></td></tr>
+          <tr><td><b>모바일 뱅킹 고객 분석</b><small>고객 행동 분석 · DIVE 2024</small></td><td>약 80만 명의 앱 로그에 이탈 표시가 없었습니다.</td><td>비활성 지표 정의, 세 위험군 분류, 위험군별 행동 비교</td><td>두 페르소나와 마케팅 방안 제안</td><td class="num"><a class="deck-link" href="#slides/banking">6장 →</a></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
     <section id="projects" class="projects-band" aria-labelledby="projects-title">
       <div class="wrap">
       <div class="section-heading">
@@ -287,7 +302,7 @@
             <span class="index-text"><strong>부서 간 자료를 잇는 AI 조사 에이전트</strong><span>구장 운영팀의 메모로 상품팀이 팬 설문을 만들고, 그 결과를 영업팀의 다음 조사에 이어 쓰도록 설계했습니다.</span></span>
             <span class="card-facts">
               <span class="card-fact"><span class="fact-label">기간</span> <span class="fact-value"><time datetime="2026-11">2026.11</time> 예선 제출·본선 개발</span></span>
-              <span class="card-fact"><span class="fact-label">담당 역할</span> <span class="fact-value">현업 문제 정의, 세 에이전트의 역할과 직무 간 승인 절차 설계</span></span>
+              <span class="card-fact"><span class="fact-label">담당 역할</span> <span class="fact-value">개인 참가 · 현업 문제 정의, 세 에이전트의 역할과 직무 간 승인 절차 설계</span></span>
               <span class="card-fact"><span class="fact-label">사용 기술</span> <span class="fact-value tech-tags"><span class="tech">React</span><span class="tech">TypeScript</span><span class="tech">FastAPI</span><span class="tech">SQLite</span><span class="tech">OpenAI API</span></span></span>
               <span class="card-fact"><span class="fact-label">성과</span> <span class="fact-value">롯데 AX Challenge 한국후지필름 과제 <b>본선 진출</b></span></span>
             </span>
@@ -295,7 +310,7 @@
           </summary>
           <div class="record-body">
             <section class="study" data-slide="survey" data-chapter="한국후지필름 AX 과제" data-menu="문제와 개요">
-              <p class="chapter">한국후지필름 과제 · 롯데 AX Challenge 2026 · 1/6 개요</p><h3>다른 팀에 어떤 자료가 있는지 몰라, 담당자들은 설문으로 서로에게 묻고 있었습니다</h3>
+              <p class="chapter">한국후지필름 과제 · 롯데 AX Challenge 2026 개인 참가 · 1/6 개요</p><h3>다른 팀에 어떤 자료가 있는지 몰라, 담당자들은 설문으로 서로에게 묻고 있었습니다</h3>
               <div class="columns">
                 <div>
                   <p>그래서 설문을 만들기 전에 <b>필요한 자료와 그 자료를 가진 부서부터 찾는</b> 조사 에이전트를 설계했습니다. 구장 운영팀의 메모로 상품팀이 팬 설문을 만들고, 그 결과를 영업팀의 다음 조사에 이어 씁니다.</p>
@@ -313,7 +328,7 @@
               </div>
             </section>
             <section class="study" data-slide="survey-design" data-chapter="한국후지필름 AX 과제" data-menu="설문보다 자료 요청 먼저">
-              <p class="chapter">한국후지필름 과제 · 롯데 AX Challenge 2026 · 2/6 설계 결정</p><h3>왜 설문보다 자료 요청을 먼저 두었나</h3>
+              <p class="chapter">한국후지필름 과제 · 2/6 설계 결정</p><h3>설문을 만들기 전에, 다른 팀에 있는 자료부터 찾게 했습니다</h3>
               <div class="columns">
                 <div>
                   <div class="compare">
@@ -330,7 +345,7 @@
               </div>
             </section>
             <section class="study" data-slide="survey-agents" data-chapter="한국후지필름 AX 과제" data-menu="세 에이전트와 승인 지점">
-              <p class="chapter">한국후지필름 과제 · 롯데 AX Challenge 2026 · 3/6 에이전트 구조</p><h3>세 에이전트의 데이터 흐름과 승인 지점</h3>
+              <p class="chapter">한국후지필름 과제 · 3/6 에이전트 구조</p><h3>세 에이전트로 나누고, 넘길 때마다 담당자 승인을 받게 했습니다</h3>
               <p class="lead-line">자료를 가진 사람, 팬의 답을 해석할 사람, 제작비를 쓸 사람이 달라 세 역할로 나눴습니다. 각 단계의 결과는 담당자가 검토·승인한 뒤에만 다음 에이전트로 넘어갑니다.</p>
               <figure class="exhibit wide">
                 <img src="assets/survey-agents.webp" width="2260" height="1028" loading="lazy" alt="자료 준비, 설문·분석, 실행안·검증 설계 세 에이전트가 승인된 운영 메모, 응답 집계와 해석, 채택·보류 사유를 차례로 넘기고, 각 단계에서 자료 보유자, 조사 담당자, 실행 담당자가 승인한다. 근거가 부족하면 추가 조사로 돌아가며, 자료 버전과 분석, 결정 사유는 공용 SQLite에 조사 ID 기준으로 보관한다">
@@ -338,7 +353,7 @@
               </figure>
             </section>
             <section class="study" data-slide="survey-data" data-chapter="한국후지필름 AX 과제" data-menu="데이터 모델(ERD)">
-              <p class="chapter">한국후지필름 과제 · 롯데 AX Challenge 2026 · 4/6 데이터 모델</p><h3>자료 버전과 조사별 사용 권한을 분리했습니다</h3>
+              <p class="chapter">한국후지필름 과제 · 4/6 데이터 모델</p><h3>자료 버전과 조사별 사용 권한을 분리했습니다</h3>
               <p class="lead-line">운영 메모는 한 번 저장하고, 상품팀과 영업팀의 사용 권한은 조사별로 기록합니다. 승인 전에는 원문을 가리고 확인할 질문부터 만듭니다.</p>
               <figure class="exhibit wide">
                 <img src="assets/survey-erd.webp" width="2268" height="770" loading="lazy" alt="Study 하나에 MaterialRequest, StudyMaterial, Survey, PlanDecision이 여러 건 연결된다. StudyMaterial은 Material 한 버전을 가리키고, Survey에는 Response가 여러 건 연결된다">
@@ -350,7 +365,7 @@
               </div>
             </section>
             <section class="study" data-slide="survey-behavior" data-chapter="한국후지필름 AX 과제" data-menu="KPI에 따라 달라진 질문">
-              <p class="chapter">한국후지필름 과제 · 롯데 AX Challenge 2026 · 5/6 동작 비교</p><h3>목표가 바뀌자 질문과 시험안이 함께 달라졌습니다</h3>
+              <p class="chapter">한국후지필름 과제 · 5/6 동작 비교</p><h3>목표가 바뀌자 질문과 시험안이 함께 달라졌습니다</h3>
               <p class="lead-line">같은 담당자가 같은 메모로 지표의 비중만 바꿨습니다. 견본을 봤는지 묻는 첫 문항 이후, 미구매 팬에게 묻는 질문과 시험 후보가 갈렸습니다.</p>
               <div class="columns">
                 <div class="compare">
@@ -368,7 +383,7 @@
               </div>
             </section>
             <section class="study" data-slide="survey-verify" data-chapter="한국후지필름 AX 과제" data-menu="재사용 검증과 범위">
-              <p class="chapter">한국후지필름 과제 · 롯데 AX Challenge 2026 · 6/6 검증과 범위</p><h3>영업팀은 이전 근거로 첫 질문과 측정 계획을 세웠습니다</h3>
+              <p class="chapter">한국후지필름 과제 · 6/6 검증과 범위</p><h3>영업팀은 이전 근거로 첫 질문과 측정 계획을 세웠습니다</h3>
               <div class="columns">
                 <div>
                   <p>두 보유자가 재사용을 승인하자, 영업팀은 운영 메모에서 무엇을 물을지, 상품팀의 시험 기록에서 어떤 수치를 새로 모을지 확인했습니다.</p>
@@ -401,7 +416,7 @@
         <details class="record">
           <summary>
             <span class="index-meta">멀티모달 모델<small>SSAFY</small></span>
-            <span class="index-text"><strong>재활용품 사진에서 개수를 잘못 세는 이유</strong><span>재활용품 사진에서 종류와 수량을 묻는 한국어 질문에 답하는 모델입니다.</span></span>
+            <span class="index-text"><strong>SSAFY VQA Challenge: 재활용품 이미지 질의응답</strong><span>틀린 문항을 직접 열어 오류의 81%가 개수 세기임을 찾고, 같은 모델에 더 잘 보이는 입력을 줘서 점수를 올렸습니다.</span></span>
             <span class="card-facts">
               <span class="card-fact"><span class="fact-label">기간</span> <span class="fact-value"><time datetime="2026-08">2026.08</time> 대회 참가</span></span>
               <span class="card-fact"><span class="fact-label">담당 역할</span> <span class="fact-value">이미지 단위 검증셋 구성, 모델 미세조정·오답 58건 분석</span></span>
@@ -412,7 +427,7 @@
           </summary>
           <div class="record-body">
             <section class="study" data-slide="vqa" data-chapter="이미지 질의응답" data-menu="과제와 검증 설계">
-              <p class="chapter">SSAFY 이미지 질의응답 대회 · 개인 참가 · 1/6 과제와 검증 설계</p><h3>같은 사진이 학습과 검증에 섞이지 않게 나누는 것부터 시작했습니다</h3>
+              <p class="chapter">SSAFY VQA Challenge · 개인 참가 · 1/6 과제와 검증 설계</p><h3>같은 사진이 학습과 검증에 섞이지 않게 나누는 것부터 시작했습니다</h3>
               <div class="columns">
                 <div>
                   <h4>과제</h4>
@@ -438,7 +453,7 @@
               </div>
             </section>
             <section class="study" data-slide="vqa-training" data-chapter="이미지 질의응답" data-menu="모델 학습 설정">
-              <p class="chapter">SSAFY 이미지 질의응답 대회 · 2/6 모델 학습</p><h3>27B 모델을 4비트로 줄여 학습하고, 정답 보기 네 개만 비교하게 했습니다</h3>
+              <p class="chapter">SSAFY VQA Challenge · 2/6 모델 학습</p><h3>27B 모델을 4비트로 줄여 학습하고, 정답 보기 네 개만 비교하게 했습니다</h3>
               <div class="columns">
                 <div>
                   <h4>Public 점수로 본 모델 비교</h4>
@@ -462,7 +477,7 @@
               </div>
             </section>
             <section class="study" data-slide="vqa-errors" data-chapter="이미지 질의응답" data-menu="오답 58개 검수">
-              <p class="chapter">SSAFY 이미지 질의응답 대회 · 3/6 문제 발견</p><h3>틀린 58문항을 직접 열어 보니, 실제 모델 오류의 81%가 개수 세기였습니다</h3>
+              <p class="chapter">SSAFY VQA Challenge · 3/6 문제 발견</p><h3>틀린 58문항을 직접 열어 보니, 실제 모델 오류의 81%가 개수 세기였습니다</h3>
               <div class="columns">
                 <figure class="exhibit">
                   <img src="assets/vqa-cups.webp" width="1200" height="602" loading="lazy" alt="플라스틱 컵 사진에서 검출기가 찾은 컵 후보 7개를 하나씩 잘라 놓은 모습">
@@ -480,7 +495,7 @@
               </div>
             </section>
             <section class="study" data-slide="vqa-rejected" data-chapter="이미지 질의응답" data-menu="시도했다 버린 방법">
-              <p class="chapter">SSAFY 이미지 질의응답 대회 · 4/6 시도와 기각</p><h3>검증 점수가 올라도 Public에서 떨어지면 버렸습니다</h3>
+              <p class="chapter">SSAFY VQA Challenge · 4/6 시도와 기각</p><h3>검증 점수가 올라도 Public에서 떨어지면 버렸습니다</h3>
               <div class="columns">
                 <figure class="exhibit">
                   <img src="assets/vqa-bottles.webp" width="1200" height="900" loading="lazy" alt="페트병 사진에서 검출기가 찾은 후보 11개. 일부는 병의 잘린 조각이다">
@@ -501,7 +516,7 @@
               </div>
             </section>
             <section class="study" data-slide="vqa-method" data-chapter="이미지 질의응답" data-menu="같은 모델에 더 좋은 입력">
-              <p class="chapter">SSAFY 이미지 질의응답 대회 · 5/6 해결 과정</p><h3>다른 모델을 섞는 대신, 같은 27B에 더 잘 보이는 입력을 줬습니다</h3>
+              <p class="chapter">SSAFY VQA Challenge · 5/6 해결 과정</p><h3>다른 모델을 섞는 대신, 같은 27B에 더 잘 보이는 입력을 줬습니다</h3>
               <div class="columns">
                 <div>
                   <table class="compact">
@@ -530,7 +545,7 @@
               </div>
             </section>
             <section class="study" data-slide="vqa-result" data-chapter="이미지 질의응답" data-menu="결과와 배운 점">
-              <p class="chapter">SSAFY 이미지 질의응답 대회 · 6/6 결과와 배운 점</p><h3>최종 954명 중 14위. Public 최고점이 아니라 core-03이 순위를 만들었습니다</h3>
+              <p class="chapter">SSAFY VQA Challenge · 6/6 결과와 배운 점</p><h3>최종 954명 중 14위. Public 최고점이 아니라 core-03이 순위를 만들었습니다</h3>
               <div class="columns">
                 <div>
                   <dl class="metrics">
@@ -567,7 +582,7 @@
         <details class="record">
           <summary>
             <span class="index-meta">게임 데이터 연구<small>가천대학교 대학원</small></span>
-            <span class="index-text"><strong>불리한 팀은 언제 역전하는가</strong><span>게임이 한 팀을 불리하다고 판정한 순간부터의 로그 20,686경기로 역전승을 정의하고 예측했습니다.</span></span>
+            <span class="index-text"><strong>MOBA 게임의 현상금 메커니즘을 활용한 머신러닝 기반 역전승 예측 지표 개발</strong><span>게임이 한 팀을 불리하다고 판정한 순간부터의 로그 20,686경기로 역전승을 정의하고 예측했습니다.</span></span>
             <span class="card-facts">
               <span class="card-fact"><span class="fact-label">기간</span> <span class="fact-value"><time datetime="2024-09">2024.09</time>–<time datetime="2025-04">2025.04</time></span></span>
               <span class="card-fact"><span class="fact-label">담당 역할</span> <span class="fact-value">제1저자 · 경기 로그 수집, 팀 숙련도 지표 설계·모델 검증</span></span>
@@ -578,7 +593,7 @@
           </summary>
           <div class="record-body">
             <section class="study" data-slide="comeback" data-chapter="MOBA 역전승 예측" data-menu="연구 질문과 역전승 정의">
-              <p class="chapter">석사 연구 · Electronics 제1저자 논문 · 1/8 연구 질문</p><h3>현상금이 켜진 뒤 10분 안에 끝나는 경기가 많았습니다. 역전한 팀은 무엇이 달랐을까요</h3>
+              <p class="chapter">MOBA 역전승 예측 · Electronics 제1저자 논문 · 1/8 연구 질문</p><h3>현상금이 켜진 뒤 10분 안에 끝나는 경기가 많았습니다. 역전한 팀은 무엇이 달랐을까요</h3>
               <div class="columns">
                 <div>
                   <h4>문제</h4>
@@ -598,7 +613,7 @@
               </div>
             </section>
             <section class="study" data-slide="comeback-data" data-chapter="MOBA 역전승 예측" data-menu="경기 로그 수집">
-              <p class="chapter">석사 연구 · 2/8 데이터 수집</p><h3>경기 ID 85만 개를 자동으로 모으고, 현상금이 켜진 20,686경기를 분석했습니다</h3>
+              <p class="chapter">MOBA 역전승 예측 · 2/8 데이터 수집</p><h3>경기 ID 85만 개를 자동으로 모으고, 현상금이 켜진 20,686경기를 분석했습니다</h3>
               <div class="columns">
                 <div>
                   <figure class="exhibit">
@@ -628,7 +643,7 @@
               </div>
             </section>
             <section class="study" data-slide="comeback-features" data-chapter="MOBA 역전승 예측" data-menu="새로 만든 팀 지표">
-              <p class="chapter">석사 연구 · 3/8 지표 설계</p><h3>기존 로그에 없던 팀 지표 네 개를 새로 만들었습니다</h3>
+              <p class="chapter">MOBA 역전승 예측 · 3/8 지표 설계</p><h3>기존 로그에 없던 팀 지표 네 개를 새로 만들었습니다</h3>
               <div class="columns">
                 <div>
                   <dl class="spec">
@@ -652,7 +667,7 @@
               </div>
             </section>
             <section class="study" data-slide="comeback-selection" data-chapter="MOBA 역전승 예측" data-menu="골드와 경험치를 뺀 이유">
-              <p class="chapter">석사 연구 · 4/8 변수 선택</p><h3>가장 잘 맞히는 골드와 경험치를 뺐습니다. 역전의 원인이 아니라 결과였기 때문입니다</h3>
+              <p class="chapter">MOBA 역전승 예측 · 4/8 변수 선택</p><h3>가장 잘 맞히는 골드와 경험치를 뺐습니다. 역전의 원인이 아니라 결과였기 때문입니다</h3>
               <div class="columns">
                 <figure class="exhibit">
                   <img src="assets/match-correlations.webp" width="1550" height="1094" loading="lazy" alt="자원·교전·오브젝트·시야 지표의 상관행렬. 총골드와 경험치 등 여러 자원 지표가 함께 증가하는 영역이 붉게 나타난다">
@@ -673,7 +688,7 @@
               </div>
             </section>
             <section class="study" data-slide="comeback-models" data-chapter="MOBA 역전승 예측" data-menu="모델 비교">
-              <p class="chapter">석사 연구 · 5/8 모델 비교</p><h3>역전승은 6.4%뿐이라, 정확도 대신 F1과 재현율로 모델을 골랐습니다</h3>
+              <p class="chapter">MOBA 역전승 예측 · 5/8 모델 비교</p><h3>역전승은 6.4%뿐이라, 정확도 대신 F1과 재현율로 모델을 골랐습니다</h3>
               <div class="columns">
                 <div>
                   <ol class="steps">
@@ -700,7 +715,7 @@
               </div>
             </section>
             <section class="study" data-slide="comeback-explain" data-chapter="MOBA 역전승 예측" data-menu="변수 중요도">
-              <p class="chapter">석사 연구 · 6/8 해석</p><h3>처치와 억제기는 예측을 크게 가르고, 새로 만든 숙련도 지표는 자주 쓰였습니다</h3>
+              <p class="chapter">MOBA 역전승 예측 · 6/8 해석</p><h3>처치와 억제기는 예측을 크게 가르고, 새로 만든 숙련도 지표는 자주 쓰였습니다</h3>
               <div class="columns">
                 <figure class="exhibit">
                   <img src="assets/feature-importance.webp" width="1500" height="989" alt="XGBoost 변수 중요도. 챔피언 처치의 정보 이득이 가장 크고 숙련도 관련 변수는 분할에 자주 사용됐다." loading="lazy">
@@ -720,7 +735,7 @@
               </div>
             </section>
             <section class="study" data-slide="comeback-cases" data-chapter="MOBA 역전승 예측" data-menu="경기 단위 사례 분석">
-              <p class="chapter">석사 연구 · 7/8 사례 분석</p><h3>억제기를 잃고도 이긴 경기, 장로 드래곤을 잡고도 진 경기</h3>
+              <p class="chapter">MOBA 역전승 예측 · 7/8 사례 분석</p><h3>억제기를 잃고도 이긴 경기, 장로 드래곤을 잡고도 진 경기</h3>
               <div class="case-pair">
                 <div>
                   <h4>역전 성공 · 예측 확률 0.81</h4>
@@ -736,7 +751,7 @@
               <p class="lead-line case-note">SHAP으로 한 경기의 예측을 변수별로 풀었습니다. 붉은 쪽이 역전 확률을 올린 변수, 푸른 쪽이 내린 변수입니다. 논문 그림 8·9 · <a href="https://creativecommons.org/licenses/by/4.0/" lang="en">CC BY 4.0</a> · <a href="assets/comeback-shap-success.webp" target="_blank" rel="noopener">성공 ↗</a> · <a href="assets/comeback-shap-fail.webp" target="_blank" rel="noopener">실패 ↗</a></p>
             </section>
             <section class="study" data-slide="comeback-result" data-chapter="MOBA 역전승 예측" data-menu="결과와 한계">
-              <p class="chapter">석사 연구 · 8/8 결과와 한계</p><h3>Electronics에 제1저자로 게재하고, 데이터와 코드를 공개했습니다</h3>
+              <p class="chapter">MOBA 역전승 예측 · 8/8 결과와 한계</p><h3>Electronics에 제1저자로 게재하고, 데이터와 코드를 공개했습니다</h3>
               <div class="columns">
                 <div>
                   <dl class="metrics">
@@ -771,7 +786,7 @@
         <details class="record">
           <summary>
             <span class="index-meta">영상 분류 연구<small>한국빅데이터학회</small></span>
-            <span class="index-text"><strong>적은 라벨로 토마토 잎 병해 분류하기</strong><span>사진마다 잎 하나에만 라벨이 있던 데이터에서 나머지 잎을 탐지 모델로 찾아 학습 라벨을 늘리고, 드문 병해까지 구분하는지 확인했습니다.</span></span>
+            <span class="index-text"><strong>토마토 잎 병해 분류를 위한 최소 라벨 데이터 활용: YOLOv8 기반 재귀적 학습 방식을 통한 접근</strong><span>사진마다 잎 하나만 라벨된 데이터에서 나머지 잎을 모델로 찾아 학습 라벨을 늘렸습니다.</span></span>
             <span class="card-facts">
               <span class="card-fact"><span class="fact-label">기간</span> <span class="fact-value"><time datetime="2023">2023년</time> 연구 · <time datetime="2024-06">2024.06</time> 논문 게재</span></span>
               <span class="card-fact"><span class="fact-label">담당 역할</span> <span class="fact-value">제1저자 · 잎 탐지·분류 모델 학습, 반복 횟수별 성능 검증</span></span>
@@ -782,7 +797,7 @@
           </summary>
           <div class="record-body">
             <section class="study" data-slide="tomato" data-chapter="토마토 잎 병해 분류" data-menu="라벨이 하나뿐인 사진">
-              <p class="chapter">한국빅데이터학회지 제1저자 논문 · 1/8 문제</p><h3>사진마다 잎 하나에만 라벨이 있었고, 가장 드문 병해는 학습 라벨이 190개뿐이었습니다</h3>
+              <p class="chapter">토마토 잎 병해 분류 · 한국빅데이터학회지 제1저자 논문 · 1/8 문제</p><h3>사진마다 잎 하나에만 라벨이 있었고, 가장 드문 병해는 학습 라벨이 190개뿐이었습니다</h3>
               <div class="columns">
                 <div>
                   <h4>문제</h4>
@@ -898,9 +913,9 @@
               </div>
             </section>
             <section class="study" data-slide="tomato-labels" data-chapter="토마토 잎 병해 분류" data-menu="회차별 라벨 수">
-              <p class="chapter">토마토 잎 병해 분류 · 5/8 라벨 증가 · 논문 표 1</p><h3>라벨을 새로 붙이지 않고 가장 드문 병해의 학습 라벨이 4배가 됐습니다</h3>
+              <p class="chapter">토마토 잎 병해 분류 · 5/8 라벨 증가</p><h3>라벨을 새로 붙이지 않고 가장 드문 병해의 학습 라벨이 4배가 됐습니다</h3>
               <div class="table-scroll"><table class="compact">
-                <thead><tr><th>학습 라벨 수</th><th class="num">원 라벨</th><th class="num">R1</th><th class="num">R2</th><th class="num">R3</th><th class="num">R4</th><th class="num">R5</th><th class="num">R6</th><th class="num">R6 / 원 라벨</th></tr></thead>
+                <thead><tr><th>학습 라벨 수 <small>논문 표 1</small></th><th class="num">원 라벨</th><th class="num">R1</th><th class="num">R2</th><th class="num">R3</th><th class="num">R4</th><th class="num">R5</th><th class="num">R6</th><th class="num">R6 / 원 라벨</th></tr></thead>
                 <tbody>
                   <tr><td>정상</td><td class="num">16,386</td><td class="num">16,809</td><td class="num">17,238</td><td class="num">17,865</td><td class="num">18,833</td><td class="num">21,082</td><td class="num">24,188</td><td class="num">1.5배</td></tr>
                   <tr><td>흰가루병</td><td class="num">10,351</td><td class="num">10,626</td><td class="num">10,869</td><td class="num">11,152</td><td class="num">11,516</td><td class="num">12,453</td><td class="num">13,636</td><td class="num">1.3배</td></tr>
@@ -954,9 +969,9 @@
               </div>
             </section>
             <section class="study" data-slide="tomato-classes" data-chapter="토마토 잎 병해 분류" data-menu="병해별 정확도와 잎마름역병">
-              <p class="chapter">토마토 잎 병해 분류 · 7/8 결과 2 · 잘라낸 잎에 대한 병해별 정확도(%), 논문 표 8</p><h3>잎마름역병은 31장 중 9장만 맞히다가 재귀 2회에서 모두 맞혔습니다</h3>
+              <p class="chapter">토마토 잎 병해 분류 · 7/8 결과 2</p><h3>잎마름역병은 31장 중 9장만 맞히다가 재귀 2회에서 모두 맞혔습니다</h3>
               <div class="table-scroll"><table class="compact">
-                <thead><tr><th>병해</th><th class="num">테스트 수</th><th class="num">사진 전체로 학습</th><th class="num">잎을 잘라 학습</th><th class="num">+ 재귀 1회</th><th class="num">+ 재귀 2회</th><th class="num">+ 재귀 3회</th></tr></thead>
+                <thead><tr><th>병해별 정확도(%) <small>논문 표 8</small></th><th class="num">테스트 수</th><th class="num">사진 전체로 학습</th><th class="num">잎을 잘라 학습</th><th class="num">+ 재귀 1회</th><th class="num">+ 재귀 2회</th><th class="num">+ 재귀 3회</th></tr></thead>
                 <tbody>
                   <tr><td>정상</td><td class="num">2,459</td><td class="num">97.11</td><td class="num">99.80</td><td class="num">99.55</td><td class="num">99.76</td><td class="num">99.76</td></tr>
                   <tr><td>흰가루병</td><td class="num">1,470</td><td class="num">95.58</td><td class="num">97.01</td><td class="num">96.19</td><td class="num">97.35</td><td class="num">97.76</td></tr>
@@ -1017,7 +1032,7 @@
         <details class="record">
           <summary>
             <span class="index-meta">고객 행동 분석<small>DIVE 2024 BNK금융그룹 트랙</small></span>
-            <span class="index-text"><strong>모바일 뱅킹의 비활성 고객 찾기</strong><span>이탈 표시가 없는 약 80만 명의 60일 앱 로그에서 비활성을 직접 정의하고, 위험군별 행동 차이로 두 페르소나와 마케팅 방안을 제안했습니다.</span></span>
+            <span class="index-text"><strong>모바일 뱅킹의 비활성 고객 찾기</strong><span>이탈 표시가 없는 약 80만 명의 앱 로그에서 비활성을 직접 정의하고 위험군별 마케팅 방안을 제안했습니다.</span></span>
             <span class="card-facts">
               <span class="card-fact"><span class="fact-label">기간</span> <span class="fact-value"><time datetime="2024-09">2024.09</time>–<time datetime="2024-10">10</time></span></span>
               <span class="card-fact"><span class="fact-label">담당 역할</span> <span class="fact-value">로그 정제, 고객별 접속·거래 지표 설계 및 군집 분석</span></span>
@@ -1028,7 +1043,7 @@
           </summary>
           <div class="record-body">
             <section class="study" data-slide="banking" data-chapter="모바일 뱅킹 고객 분석" data-menu="과제와 데이터">
-              <p class="chapter">DIVE 2024 · BNK금융그룹 트랙 · 가천만세 팀 · 1/6 문제</p><h3>이탈 표시가 없는 60일 로그에서, ‘비활성’부터 정의해야 했습니다</h3>
+              <p class="chapter">모바일 뱅킹 고객 분석 · DIVE 2024 BNK금융그룹 트랙 · 1/6 문제</p><h3>이탈 표시가 없는 60일 로그에서, ‘비활성’부터 정의해야 했습니다</h3>
               <div class="columns">
                 <div>
                   <h4>과제</h4>
@@ -1200,7 +1215,7 @@
                 </div>
                 <div>
                   <h4>제 역할</h4>
-                  <p>가천만세 팀에서 로그 정제, 고객별 접속·거래 지표 설계, 군집 분석을 맡았습니다.</p>
+                  <p>가천만세 팀(4인)에서 로그 정제, 고객별 접속·거래 지표 설계, 군집 분석을 맡았습니다.</p>
                   <h4>한계와 다음 과제</h4>
                   <ul class="steps">
                     <li><b>실제 이탈 기록과 맞춰 보지 못했습니다.</b> 위험군은 60일 로그의 공백으로 정한 것이라, 해지·휴면 기록이 있어야 7일 기준이 맞는지 확인할 수 있습니다.</li>
@@ -1222,10 +1237,10 @@
       <div class="wrap">
         <h2 id="skills-title">사용 기술</h2>
         <dl class="skill-list">
-          <div><dt>에이전트·LLM</dt><dd>Python · LangGraph · RAG (벡터 검색, BM25, RRF)</dd></div>
-          <div><dt>모델 학습</dt><dd>PyTorch · QLoRA · YOLOv8 · XGBoost</dd></div>
-          <div><dt>데이터 분석</dt><dd>SQL · K-means · SHAP</dd></div>
-          <div><dt>서비스 개발</dt><dd>FastAPI · Django REST · Streamlit · SQLite</dd></div>
+          <div><dt>에이전트·LLM</dt><dd>LangGraph · OpenAI API · 하이브리드 RAG (벡터 + 어휘 검색)<small>CBT 학습 코치 · AI 조사 에이전트</small></dd></div>
+          <div><dt>모델 학습</dt><dd>PyTorch · QLoRA · YOLOv8 · XGBoost · Optuna<small>이미지 질의응답 · 토마토 · MOBA</small></dd></div>
+          <div><dt>데이터 분석</dt><dd>Python · SQL (MySQL) · K-means · SHAP<small>MOBA · 모바일 뱅킹 · 비투엔 인턴</small></dd></div>
+          <div><dt>서비스 개발</dt><dd>FastAPI · React · TypeScript · Streamlit · SQLite · Docker<small>AI 조사 에이전트 · CBT 학습 코치 · 토마토</small></dd></div>
         </dl>
       </div>
     </section>
@@ -1234,10 +1249,23 @@
       <div class="section-heading"><h2>이력</h2></div>
       <ol class="history">
         <li><span class="period">2026.07 – 현재</span><div><h3>삼성청년SW·AI아카데미 16기</h3><p>AI 트랙에서 풀이 이유를 묻는 CBT 학습 코치를 만들고, 이미지 질의응답 대회에서 954명 중 14위를 했습니다. Django REST API 개발도 배웠습니다.</p></div></li>
-        <li><span class="period">2023.03 – 2025.02</span><div><h3>가천대학교 대학원 응용통계학과 석사 (통계학석사)</h3><p>가천데이터과학연구센터 보조연구원으로 희소 패턴 마이닝 과제에 참여해 토마토 잎 병해 분류 연구를 맡았고, 사회과학연구소 연구원으로 시계열 예측 연구에 참여했습니다. <a href="#study-tomato">토마토 잎 연구</a> · <a href="#study-comeback">석사 연구 · MOBA 역전승 예측</a></p></div></li>
+        <li><span class="period">2023.03 – 2025.02</span><div><h3>가천대학교 대학원 응용통계학과 석사 (통계학석사)</h3><p>가천데이터과학연구센터 보조연구원으로 희소 패턴 마이닝 과제에 참여해 토마토 잎 병해 분류 연구를 맡았고, 중소기업 기술개발 지원사업에서는 참여 기업의 병해 분류 모델을 개발했습니다. 사회과학연구소 연구원으로 시계열 예측 연구에도 참여했습니다. <a href="#study-tomato">토마토 잎 연구</a> · <a href="#study-comeback">석사 연구 · MOBA 역전승 예측</a></p></div></li>
         <li><span class="period">2017.03 – 2023.02</span><div><h3>가천대학교 응용통계학·컴퓨터공학 학사</h3><p>통계학습연구실 학부연구생으로 활동했고 차석으로 졸업했습니다.</p></div></li>
         <li><span class="period">2022.07 – 2022.12</span><div><h3>비투엔 AIX그룹 인턴</h3><p>AI 학습용 데이터셋 20건의 품질을 점검하고 SQL로 원본과 대조해 결과 보고서를 작성했습니다.</p></div></li>
       </ol>
+      <div class="credentials">
+        <div><h3>수상</h3><ul>
+          <li><span class="period">2023</span><span><b>가천대학교 교수학습개발센터 장려상</b> 실용통계학 학습보조</span></li>
+          <li><span class="period">2022</span><span><b>소프트웨어중심대학협의회 SW경진대회 은상</b> 공공 데이터 해커톤</span></li>
+          <li><span class="period">2022</span><span><b>교육부 주관 대학혁신사업 프로젝트 우수상</b> 지역 상권 분석</span></li>
+        </ul></div>
+        <div><h3>자격 · 교육</h3><ul>
+          <li><span class="period">2025</span><span><b>태블로 신병 훈련소 26기</b> 과정</span></li>
+          <li><span class="period">2024</span><span><b>구글 머신러닝 부트캠프</b></span></li>
+          <li><span class="period">2022</span><span><b>빅데이터분석기사</b></span></li>
+          <li><span class="period">2021</span><span><b>SQLD</b> · <b>사회조사분석사 2급</b></span></li>
+        </ul></div>
+      </div>
     </section>
 
     <section class="contact wrap" id="contact" aria-labelledby="contact-title">
