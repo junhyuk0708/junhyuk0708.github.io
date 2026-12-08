@@ -120,6 +120,7 @@ function installPresentation() {
     const source = slides[index];
     const page = source.cloneNode(true);
     page.removeAttribute('id');
+    page.hidden = false;
     page.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
     page.querySelectorAll('[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
     page.querySelectorAll('video').forEach(video => { video.preload = 'metadata'; });
