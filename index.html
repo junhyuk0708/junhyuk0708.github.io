@@ -257,27 +257,156 @@
             <span class="card-facts">
               <span class="card-fact"><span class="fact-label">기간</span> <span class="fact-value"><time datetime="2026-08">2026.08</time> 대회 참가</span></span>
               <span class="card-fact"><span class="fact-label">담당 역할</span> <span class="fact-value">이미지 단위 검증셋 구성, 모델 미세조정·오답 58건 분석</span></span>
-              <span class="card-fact"><span class="fact-label">사용 기술</span> <span class="fact-value tech-tags"><span class="tech">Qwen 비전언어모델</span><span class="tech">QLoRA</span><span class="tech">다중 시점 추론</span></span></span>
+              <span class="card-fact"><span class="fact-label">사용 기술</span> <span class="fact-value tech-tags"><span class="tech">Qwen3.5</span><span class="tech">QLoRA</span><span class="tech">GroundingDINO</span><span class="tech">다중 시점 추론</span></span></span>
               <span class="card-fact"><span class="fact-label">성과</span> <span class="fact-value">최종 비공개 평가 <b>954명 중 14위</b> (0.93969점)</span></span>
             </span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
-            <section class="study" data-slide="vqa" data-chapter="이미지 질의응답" data-menu="수량 질문의 오답 분석">
-              <p class="chapter">SSAFY 이미지 질의응답 대회</p><h3>오답 58개를 다시 읽고, 수량 질문의 입력을 바꿨습니다</h3>
+            <section class="study" data-slide="vqa" data-chapter="이미지 질의응답" data-menu="과제와 검증 설계">
+              <p class="chapter">SSAFY 이미지 질의응답 대회 · 개인 참가 · 1/6 과제와 검증 설계</p><h3>같은 사진이 학습과 검증에 섞이지 않게 나누는 것부터 시작했습니다</h3>
               <div class="columns">
                 <div>
-                  <h4>같은 사진을 두 번 보지 않도록</h4>
-                  <p>재활용품 사진을 보고 한국어 질문의 답을 고르는 과제였습니다. 한 사진에 딸린 질문을 함께 묶어 5,073건을 학습 4,061건과 내부 검증 1,012건으로 나눴습니다. 두 집합에 같은 사진이 들어가지 않았는지 확인했습니다.</p>
-                  <h4>제가 비교한 학습·추론 방법</h4>
-                  <p>Qwen 비전언어모델을 QLoRA로 미세조정하고 학습 때 선택지 순서를 바꿨습니다. 검증 오답 58개를 직접 살펴 모델의 착오와 데이터 문제를 구분했습니다. 수량 질문 정답률이 85.19%여서 원본을 더 높은 해상도로 보는 방법과 여러 시점으로 나누어 보는 방법을 비교했습니다.</p>
+                  <h4>과제</h4>
+                  <p>재활용품 사진과 한국어 질문을 보고 네 보기 중 정답을 고르는 Kaggle 개인전입니다. 개수, 재질, 종류, 색, 위치, 상표를 묻습니다.</p>
+                  <table class="compact">
+                    <thead><tr><th>구분</th><th class="num">문항</th><th>비고</th></tr></thead>
+                    <tbody>
+                      <tr><td>Train</td><td class="num">5,073</td><td>정답 있음</td></tr>
+                      <tr><td>Dev</td><td class="num">4,413</td><td>교육생 응답만 있고 정답은 없음</td></tr>
+                      <tr><td>Test</td><td class="num">5,074</td><td>제출용, Public·Private 절반씩</td></tr>
+                    </tbody>
+                  </table>
                 </div>
                 <div>
-                  <h4>데이터 분할과 수량 질문 검증 결과</h4>
-                  <figure class="exhibit">
-                    <img src="assets/vqa-validation.webp" width="950" height="473" loading="lazy" alt="5,073건을 학습 4,061건·검증 1,012건으로 분리. 내부 검증 중 수량 질문의 정답률은 85.19%, 오답률은 14.81%">
-                    <figcaption>위 막대는 전체 문답의 학습·검증 분할, 아래는 검증 중 수량 질문만의 정오답 비율입니다. 대회 공개 평가 2위, 최종 비공개 평가는 0.93969점으로 954명 중 14위였습니다.</figcaption>
-                  </figure>
+                  <h4>검증 설계</h4>
+                  <ol class="steps">
+                    <li>이미지 14,560장에서 완전 중복(SHA-256)과 근접 중복(pHash)을 묶고, 그룹 단위로 학습 4,061건과 검증 1,012건으로 나눴습니다. 두 집합의 이미지 겹침은 0입니다.</li>
+                    <li>이 분할은 처음 한 번 고정하고 다시 만들지 않았습니다.</li>
+                    <li>모델과 규칙은 내부 검증으로만 골랐고, Public 점수를 보고 기준을 다시 맞추지 않았습니다.</li>
+                    <li>새 방법은 같은 문항에서 기존 방법과 짝지어 <b>고친 문항, 망가뜨린 문항, 순이득</b>으로 비교했습니다.</li>
+                  </ol>
+                </div>
+              </div>
+            </section>
+            <section class="study" data-slide="vqa-training" data-chapter="이미지 질의응답" data-menu="모델 학습 설정">
+              <p class="chapter">SSAFY 이미지 질의응답 대회 · 2/6 모델 학습</p><h3>27B 모델을 4비트로 줄여 학습하고, 정답 보기 네 개만 비교하게 했습니다</h3>
+              <div class="columns">
+                <div>
+                  <h4>Public 점수로 본 모델 비교</h4>
+                  <ul class="hbars">
+                    <li><span>4B 그대로</span><span class="hb-track"><span style="width:28.9%"></span></span><b>0.84627</b></li>
+                    <li><span>4B QLoRA</span><span class="hb-track"><span style="width:76.0%"></span></span><b>0.92156</b></li>
+                    <li><span>27B QLoRA</span><span class="hb-track"><span class="hb-strong" style="width:89.8%"></span></span><b>0.94363</b></li>
+                  </ul>
+                  <p class="hb-note">막대는 0.80부터 그렸습니다.</p>
+                  <p>파인튜닝으로 7.5%p, 27B로 키워 2.2%p가 올랐습니다. 27B를 기준 모델로 정하고 이후 실험은 모두 이 모델 위에서 했습니다.</p>
+                </div>
+                <div>
+                  <dl class="spec">
+                    <div><dt>QLoRA</dt><dd>4-bit NF4, double quant, BF16 연산. 27B를 GPU 한 장(RTX PRO 6000, 약 95GiB)에서 학습했습니다.</dd></div>
+                    <div><dt>LoRA</dt><dd>r=16, alpha=16. 언어 모델의 attention·MLP만 학습하고 비전 인코더는 고정했습니다. 학습 파라미터는 전체의 0.77%입니다.</dd></div>
+                    <div><dt>손실 함수</dt><dd>문장 전체 대신 마지막 위치에서 a·b·c·d 네 토큰의 점수만 골라 CrossEntropy를 계산했습니다. 추론 때도 같은 네 점수로 답과 확신도(margin)를 얻습니다.</dd></div>
+                    <div><dt>데이터</dt><dd>학습 샘플의 50%에서 선택지 순서를 섞어 위치 편향을 줄였습니다.</dd></div>
+                  </dl>
+                  <p class="source">학습률·배치 등 전체 설정: <a href="https://github.com/junhyuk0708/recycling-vqa-qwen-qlora#학습-설정">GitHub README ↗</a></p>
+                </div>
+              </div>
+            </section>
+            <section class="study" data-slide="vqa-errors" data-chapter="이미지 질의응답" data-menu="오답 58개 검수">
+              <p class="chapter">SSAFY 이미지 질의응답 대회 · 3/6 문제 발견</p><h3>틀린 58문항을 직접 열어 보니, 실제 모델 오류의 81%가 개수 세기였습니다</h3>
+              <div class="columns">
+                <figure class="exhibit">
+                  <img src="assets/vqa-cups.webp" width="1200" height="602" loading="lazy" alt="플라스틱 컵 사진에서 검출기가 찾은 컵 후보 7개를 하나씩 잘라 놓은 모습">
+                  <figcaption>질문: 노란 빨대가 꽂힌 플라스틱 컵은 몇 개인가요? 정답은 6개, 보정 전 답은 5개였습니다. 뒤에 겹친 컵을 빠뜨리기 쉽습니다. 출처: SSAFY VQA 대회 학습 데이터</figcaption>
+                </figure>
+                <div>
+                  <h4>27B 검증 오답 58개 전수 검수</h4>
+                  <div class="split-bar" role="img" aria-label="오답 58개 중 실제 모델 오류 43개, 라벨 오류 의심이나 모호한 문항 15개"><span style="width:74.1%;background:#2563eb"></span><span style="width:25.9%;background:#cbd5e1"></span></div>
+                  <p class="split-legend"><span>실제 모델 오류 43</span><span>라벨 의심·모호 15</span></p>
+                  <div class="split-bar" role="img" aria-label="실제 모델 오류 43개 중 개수 세기 35개, 나머지 8개"><span style="width:81.4%;background:#1d4ed8"></span><span style="width:18.6%;background:#cbd5e1"></span></div>
+                  <p class="split-legend"><span>그중 개수 세기 35</span><span>나머지 8</span></p>
+                  <p>개수 세기는 351개 중 307개(87%)를 맞혀 유형 중 가장 낮았습니다. 그래서 이후 실험을 개수 문항에 집중했습니다.</p>
+                  <p class="hb-note">58개는 오답만 본 것이라 전체 라벨 오류율로 일반화하지 않았습니다.</p>
+                </div>
+              </div>
+            </section>
+            <section class="study" data-slide="vqa-rejected" data-chapter="이미지 질의응답" data-menu="시도했다 버린 방법">
+              <p class="chapter">SSAFY 이미지 질의응답 대회 · 4/6 시도와 기각</p><h3>검증 점수가 올라도 Public에서 떨어지면 버렸습니다</h3>
+              <div class="columns">
+                <figure class="exhibit">
+                  <img src="assets/vqa-bottles.webp" width="1200" height="900" loading="lazy" alt="페트병 사진에서 검출기가 찾은 후보 11개. 일부는 병의 잘린 조각이다">
+                  <figcaption>질문: 코카콜라 제로 페트병은 몇 개인가요? 정답은 10개입니다. 검출 후보 11개를 하나씩 확인해 세면 7개가 나왔습니다. 출처: SSAFY VQA 대회 학습 데이터</figcaption>
+                </figure>
+                <div>
+                  <table class="compact">
+                    <thead><tr><th>시도</th><th>내부 검증</th><th>Public</th></tr></thead>
+                    <tbody>
+                      <tr><td>4B·27B 결합 라우팅</td><td>954 → 961</td><td class="down">0.94363 → 0.94048</td></tr>
+                      <tr><td>Gemma 4 + 4B 합의</td><td>개수 311 → 313</td><td class="down">0.93575</td></tr>
+                      <tr><td>후보 하나씩 확인해 세기</td><td>시험 3장 중 2장 수정</td><td>제출 안 함</td></tr>
+                    </tbody>
+                  </table>
+                  <p>두 결합 방식은 검증에서 몇 문항 더 맞혔지만 Public에서 떨어졌습니다. 검증셋에 맞춘 분기 규칙이 과적합됐다고 보고, 다른 모델의 의견을 섞는 방식은 중단했습니다.</p>
+                  <p>후보를 하나씩 세는 방법은 보기 넷 중 하나만 고르면 되는 문제라 정확한 개수까지 셀 필요는 없다고 판단해 접었습니다.</p>
+                </div>
+              </div>
+            </section>
+            <section class="study" data-slide="vqa-method" data-chapter="이미지 질의응답" data-menu="같은 모델에 더 좋은 입력">
+              <p class="chapter">SSAFY 이미지 질의응답 대회 · 5/6 해결 과정</p><h3>다른 모델을 섞는 대신, 같은 27B에 더 잘 보이는 입력을 줬습니다</h3>
+              <div class="columns">
+                <div>
+                  <table class="compact">
+                    <thead><tr><th>개수 문항 처리</th><th class="num">정답 / 351</th><th class="num">Public</th></tr></thead>
+                    <tbody>
+                      <tr><td>27B 기본</td><td class="num">307</td><td class="num">0.94363</td></tr>
+                      <tr><td>이미지 2배 확대</td><td class="num">310</td><td class="num">–</td></tr>
+                      <tr><td>고해상도 + 5분할 시점이 같은 답일 때만 교체</td><td class="num">311</td><td class="num">0.94481</td></tr>
+                      <tr><td><b>core-03</b> 격자 답 + 세 방식 만장일치</td><td class="num"><b>317</b></td><td class="num"><b>0.94599</b></td></tr>
+                    </tbody>
+                  </table>
+                  <p class="hb-note">2배 확대는 14문항을 고치고 11문항을 망가뜨려 순이득 3이었습니다. 그래서 확대만 하지 않고, 여러 입력이 같은 답을 낼 때만 바꾸게 했습니다.</p>
+                  <h4>core-03이 답을 바꾼 11문항</h4>
+                  <div class="split-bar" role="img" aria-label="11문항 중 오답에서 정답 8개, 정답에서 오답 2개, 계속 오답 1개"><span style="width:72.7%;background:#16a34a"></span><span style="width:18.2%;background:#dc2626"></span><span style="width:9.1%;background:#cbd5e1"></span></div>
+                  <p class="split-legend"><span>오답 → 정답 8</span><span>정답 → 오답 2 · 계속 오답 1</span></p>
+                </div>
+                <div>
+                  <h4>core-03 규칙</h4>
+                  <ol class="steps">
+                    <li>물체가 빽빽한 개수 문항에만 적용합니다.</li>
+                    <li>검출 후보가 6개 이상이면 이미지를 격자로 나눠 본 답을 씁니다.</li>
+                    <li>격자로 보기, 가려진 물체 다시 세기, 개수부터 세고 보기 고르기. 세 방식이 모두 같은 보기를 고르면 그 답으로 바꿉니다.</li>
+                    <li>둘 다 해당하지 않으면 기본 답을 유지합니다.</li>
+                  </ol>
+                </div>
+              </div>
+            </section>
+            <section class="study" data-slide="vqa-result" data-chapter="이미지 질의응답" data-menu="결과와 배운 점">
+              <p class="chapter">SSAFY 이미지 질의응답 대회 · 6/6 결과와 배운 점</p><h3>최종 954명 중 14위. Public 최고점이 아니라 core-03이 순위를 만들었습니다</h3>
+              <div class="columns">
+                <div>
+                  <dl class="metrics">
+                    <div><dt>개수 세기 정답</dt><dd>311 → 317<small>보정 전→후, 351문항 중</small></dd></div>
+                    <div><dt>공개 평가</dt><dd>2위<small>954명 중</small></dd></div>
+                    <div><dt>최종 비공개 평가</dt><dd>14위<small>954명 중 · 0.93969점</small></dd></div>
+                  </dl>
+                  <h4>최종으로 고른 제출 2개</h4>
+                  <table class="compact">
+                    <thead><tr><th>제출</th><th class="num">Public</th><th class="num">Private</th></tr></thead>
+                    <tbody>
+                      <tr><td><b>core-03</b> 개수 규칙</td><td class="num">0.94599</td><td class="num"><b>0.93969</b></td></tr>
+                      <tr><td>Train 전체 재학습, 규칙 없음</td><td class="num"><b>0.95151</b></td><td class="num">0.93929</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="hb-note">Private은 두 제출 중 높은 점수가 순위에 반영됩니다.</p>
+                </div>
+                <div>
+                  <h4>배운 점</h4>
+                  <ul class="steps">
+                    <li>규칙은 맞힌 답도 틀리게 만듭니다. 그래서 전체 정확도 대신 실제로 바뀐 문항을 세어 판단했습니다.</li>
+                    <li>Public이 가장 높던 전체 재학습 모델은 Private에서 core-03보다 낮았습니다. 검증 1,012건까지 학습에 넣어 내부 검증으로는 고를 수 없던 모델입니다. 공개 점수와 처음 보는 데이터에서의 성능은 따로 봐야 합니다.</li>
+                    <li>전체 재학습 모델에 기존 개수 규칙을 얹으면 Public이 오히려 떨어졌습니다. 이전 모델에 맞춘 규칙은 새 모델에서 통하지 않았습니다.</li>
+                  </ul>
                 </div>
               </div>
             </section>
