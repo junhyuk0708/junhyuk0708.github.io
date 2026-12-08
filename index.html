@@ -1017,34 +1017,196 @@
         <details class="record">
           <summary>
             <span class="index-meta">고객 행동 분석<small>DIVE 2024 BNK금융그룹 트랙</small></span>
-            <span class="index-text"><strong>모바일 뱅킹의 비활성 고객 찾기</strong><span>약 80만 명의 모바일 뱅킹 이용 기록에서 접속이 뜸해지는 고객의 행동을 분석했습니다.</span></span>
+            <span class="index-text"><strong>모바일 뱅킹의 비활성 고객 찾기</strong><span>이탈 표시가 없는 약 80만 명의 60일 앱 로그에서 비활성을 직접 정의하고, 위험군별 행동 차이로 두 페르소나와 마케팅 방안을 제안했습니다.</span></span>
             <span class="card-facts">
               <span class="card-fact"><span class="fact-label">기간</span> <span class="fact-value"><time datetime="2024-09">2024.09</time>–<time datetime="2024-10">10</time></span></span>
               <span class="card-fact"><span class="fact-label">담당 역할</span> <span class="fact-value">로그 정제, 고객별 접속·거래 지표 설계 및 군집 분석</span></span>
-              <span class="card-fact"><span class="fact-label">사용 기술</span> <span class="fact-value tech-tags"><span class="tech">K-means 군집화</span><span class="tech">Z-score 이상치 탐지</span></span></span>
-              <span class="card-fact"><span class="fact-label">성과</span> <span class="fact-value"><b>3개 고객군</b> 도출 · 신규 고객 챌린지와 주말 이벤트 제안</span></span>
+              <span class="card-fact"><span class="fact-label">사용 기술</span> <span class="fact-value tech-tags"><span class="tech">Python</span><span class="tech">K-means</span><span class="tech">XGBoost</span><span class="tech">Z-score 이상치 탐지</span></span></span>
+              <span class="card-fact"><span class="fact-label">성과</span> <span class="fact-value"><b>3개 위험군</b> 도출 · 두 페르소나와 마케팅 방안 제안</span></span>
             </span>
             <span class="expander" aria-hidden="true"></span>
           </summary>
           <div class="record-body">
-            <section class="study" data-slide="banking" data-chapter="모바일 뱅킹 고객 분석" data-menu="비활성 기준과 고객군">
-              <p class="chapter">DIVE 2024 · BNK금융그룹 트랙 / 가천만세 팀</p><h3>접속이 뜸해진 고객에게 어떤 이용 경험을 권할까?</h3>
+            <section class="study" data-slide="banking" data-chapter="모바일 뱅킹 고객 분석" data-menu="과제와 데이터">
+              <p class="chapter">DIVE 2024 · BNK금융그룹 트랙 · 가천만세 팀 · 1/6 문제</p><h3>이탈 표시가 없는 60일 로그에서, ‘비활성’부터 정의해야 했습니다</h3>
               <div class="columns">
                 <div>
-                  <h4>약 80만 명의 로그를 고객별로 집계</h4>
-                  <p>7일 이상 활동 기록이 없는 구간을 비활성으로 정의했습니다. 최근 접속 경과일과 평소 접속 주기, 거래·서비스 이용·프로모션 참여 비율을 계산하고 자산·카드 사용 정보와 함께 고객별로 묶었습니다.</p>
-                  <h4>군집에서 관찰한 행동과 제안</h4>
-                  <dl class="evidence-list">
-                    <div><dt>가입 초기, 서비스 이용이 적은 고객</dt><dd>고위험군에는 20·30대와 신규 가입자가 많았습니다. 첫 접속 이후에도 다시 들어올 계기를 만들도록 일상 챌린지를 제안했습니다.</dd></div>
-                    <div><dt>주말에도 꾸준히 접속하는 고객</dt><dd>저위험군에는 주말 활동이 활발한 40~60대가 많았습니다. 이 이용 습관에 맞춰 지인과 함께 참여하는 주말 이벤트를 제안했습니다.</dd></div>
-                  </dl>
+                  <h4>과제</h4>
+                  <p>BNK금융그룹이 낸 주제는 ‘모바일 뱅킹 사용자 페르소나 개발을 통한 마케팅 방안 제시’였습니다.</p>
+                  <table class="compact">
+                    <thead><tr><th>제공 데이터</th><th>내용</th></tr></thead>
+                    <tbody>
+                      <tr><td>고객 기본 정보</td><td>약 80만 명. 연령(5세 단위), 성별, 주소지, 자산·부채·카드 사용액 구간</td></tr>
+                      <tr><td>앱 행동 로그</td><td>60일. 접속한 화면과 누른 버튼 단위의 이벤트</td></tr>
+                    </tbody>
+                  </table>
+                  <h4>문제</h4>
+                  <p>데이터에는 누가 이탈했는지가 없습니다. 페르소나를 나누려면 어떤 고객이 떠나고 있는지를 로그만으로 정해야 했습니다.</p>
+                  <h4>고객 분포</h4>
+                  <p>20대와 70대가 적고 여성이 더 많았습니다. 주소지는 부산 도심에 몰려 있었고, 대출 미보유와 카드 미사용 구간이 가장 컸습니다.</p>
                 </div>
                 <div>
-                  <h4>세 고객군을 비교한 근거</h4>
+                  <figure class="exhibit">
+                    <img src="assets/banking-daily-logs.webp" width="1500" height="900" loading="lazy" alt="60일간 일별 로그 수 막대그래프. 주 단위로 오르내리고 Z-score 3과 -3 기준선 안에 모두 들어 있다">
+                    <figcaption>60일간 일별 로그 수입니다. 주 단위로 오르내리며, 평균에서 표준편차의 3배(Z-score ±3)를 벗어난 날은 없었습니다. 팀 발표 자료.</figcaption>
+                  </figure>
+                  <h4>비활성의 기준</h4>
+                  <p>7일 동안 앱 로그가 없으면 비활성으로 봤습니다. 은행 업무가 평일 영업시간에 맞춰 주 단위로 돌아간다는 점을 근거로 삼았습니다.</p>
+                </div>
+              </div>
+            </section>
+            <section class="study" data-slide="banking-inactive" data-chapter="모바일 뱅킹 고객 분석" data-menu="비활성 기간과 비율">
+              <p class="chapter">모바일 뱅킹 고객 분석 · 2/6 비활성 지표</p><h3>7일 이상 비는 구간만 더하고, 신규 고객은 첫 접속 이전을 세지 않았습니다</h3>
+              <div class="columns">
+                <figure class="exhibit timeline-fig">
+                  <svg viewBox="0 0 520 236" role="img" aria-label="두 고객의 60일 접속 기록. 첫 번째 고객은 10일, 4일, 4일, 42일 공백 중 7일 이상인 10일과 42일을 더해 비활성 기간이 52일이다. 두 번째 고객은 56일째에 처음 접속했으며 기존 고객이면 56일, 신규 고객이면 0일로 센다">
+                    <text x="0" y="16" class="tl-title">고객 1 · 공백 10일, 4일, 4일, 42일</text>
+                    <line x1="40" y1="62" x2="500" y2="62" class="tl-axis"/>
+                    <line x1="40" y1="62" x2="116.7" y2="62" class="tl-gap"/>
+                    <line x1="178" y1="62" x2="500" y2="62" class="tl-gap"/>
+                    <circle cx="116.7" cy="62" r="4.5" class="tl-dot"/><circle cx="147.3" cy="62" r="4.5" class="tl-dot"/><circle cx="178" cy="62" r="4.5" class="tl-dot"/>
+                    <text x="78" y="50" class="tl-on" text-anchor="middle">10일</text>
+                    <text x="132" y="50" class="tl-off" text-anchor="middle">4일</text>
+                    <text x="163" y="50" class="tl-off" text-anchor="middle">4일</text>
+                    <text x="339" y="50" class="tl-on" text-anchor="middle">42일</text>
+                    <text x="40" y="82" class="tl-tick" text-anchor="middle">0</text><text x="116.7" y="82" class="tl-tick" text-anchor="middle">10</text><text x="147.3" y="82" class="tl-tick" text-anchor="middle">14</text><text x="178" y="82" class="tl-tick" text-anchor="middle">18</text><text x="500" y="82" class="tl-tick" text-anchor="middle">60일</text>
+                    <text x="0" y="106" class="tl-result">비활성 기간 = 10 + 42 = 52일</text>
+                    <text x="0" y="142" class="tl-title">고객 2 · 56일째에 처음 접속</text>
+                    <line x1="40" y1="184" x2="500" y2="184" class="tl-axis"/>
+                    <line x1="40" y1="184" x2="469.3" y2="184" class="tl-gap tl-dash"/>
+                    <circle cx="469.3" cy="184" r="4.5" class="tl-dot"/>
+                    <text x="255" y="172" class="tl-on" text-anchor="middle">56일</text>
+                    <text x="485" y="172" class="tl-off" text-anchor="middle">4일</text>
+                    <text x="40" y="204" class="tl-tick" text-anchor="middle">0</text><text x="469.3" y="204" class="tl-tick" text-anchor="middle">56</text><text x="503" y="204" class="tl-tick" text-anchor="middle">60</text>
+                    <text x="0" y="228" class="tl-result">기존 고객이면 56일, 신규 고객이면 0일</text>
+                  </svg>
+                  <figcaption>점은 앱 로그가 찍힌 날, 붉은 선은 7일 이상 이어진 공백입니다. 팀 발표 자료의 예시를 다시 그렸습니다.</figcaption>
+                </figure>
+                <dl class="spec">
+                  <div><dt>비활성 기간</dt><dd>로그와 로그 사이가 7일 이상 벌어진 구간만 더했습니다. 4일씩 쉬는 고객은 0일입니다.</dd></div>
+                  <div><dt>신규 고객 보정</dt><dd>첫 접속 이전은 공백으로 세지 않았습니다. 그대로 세면 관측 기간 끝에 가입한 고객이 가장 오래 쉰 고객으로 잡힙니다.</dd></div>
+                  <div><dt>비활성 비율</dt><dd>기존 고객은 비활성 기간 ÷ 60일, 신규 고객은 비활성 기간 ÷ (60일 − 첫 접속일)로 계산해 관측된 기간이 달라도 비교할 수 있게 했습니다.</dd></div>
+                  <div><dt>로그인 횟수</dt><dd>이벤트 사이가 20분 이상 벌어지면 새 로그인으로 셌습니다.</dd></div>
+                </dl>
+              </div>
+            </section>
+            <section class="study" data-slide="banking-features" data-chapter="모바일 뱅킹 고객 분석" data-menu="고객별 행동 지표">
+              <p class="chapter">모바일 뱅킹 고객 분석 · 3/6 지표 설계</p><h3>같은 7일 공백이라도, 매일 오던 고객과 가끔 오던 고객을 다르게 봤습니다</h3>
+              <div class="columns">
+                <div>
+                  <h4>위험 비율</h4>
+                  <p class="compare-flow">위험 비율 = 최종 접속 경과일 ÷ 평균 접속 주기</p>
+                  <table class="compact">
+                    <thead><tr><th>고객</th><th class="num">평균 접속 주기</th><th class="num">최종 접속 경과일</th><th class="num">위험 비율</th></tr></thead>
+                    <tbody>
+                      <tr><td>A · 이틀에 한 번 접속</td><td class="num">2일</td><td class="num">7일</td><td class="num"><b>3.5</b></td></tr>
+                      <tr><td>B · 나흘에 한 번 접속</td><td class="num">4일</td><td class="num">7일</td><td class="num">1.8</td></tr>
+                    </tbody>
+                  </table>
+                  <p>두 고객 모두 7일째 접속이 없지만, 평소 주기에 비추면 A가 더 이례적입니다. 경과일만 쓰면 이 차이가 사라져서 고객 자신의 주기로 나눴습니다.</p>
+                  <h4>활동 비율</h4>
+                  <p>프로모션, 계좌 거래, 서비스 이용은 횟수가 아니라 로그인 횟수로 나눈 비율로 넣었습니다. 예를 들어 로그인 9회에 계좌 거래 10회면 거래 비율은 1.11입니다.</p>
+                </div>
+                <div>
+                  <h4>고객별로 만든 지표 (RFR)</h4>
+                  <dl class="spec">
+                    <div><dt>R · Recency, 최근 접속</dt><dd>위험 비율</dd></div>
+                    <div><dt>F · Frequency, 활동 빈도</dt><dd>프로모션 참여 비율(CGV, 고메부산, 스낵365 등 이벤트), 계좌 거래 비율, 서비스 이용 비율(뱅킹 꿀팁, 동백전, 쪼꼬미 등)</dd></div>
+                    <div><dt>R · Resources, 보유 자원</dt><dd>자산, 부채, 카드 사용액 구간</dd></div>
+                  </dl>
+                  <p>여기에 연령대, 성별, 거주 지역(부산 도심·외곽), 신규 여부, 주말 접속 여부를 더해 고객 한 명을 12개 변수로 요약했습니다.</p>
+                </div>
+              </div>
+            </section>
+            <section class="study" data-slide="banking-model" data-chapter="모바일 뱅킹 고객 분석" data-menu="위험군과 변수 중요도">
+              <p class="chapter">모바일 뱅킹 고객 분석 · 4/6 군집과 해석</p><h3>고객을 세 위험군으로 나누고, 무엇이 위험군을 가르는지 XGBoost로 봤습니다</h3>
+              <div class="columns">
+                <div>
                   <figure class="exhibit">
                     <img src="assets/banking-clusters.webp" width="1120" height="700" loading="lazy" alt="군집 수 1개에서 3개 사이에 군집 내 제곱거리 합이 크게 떨어지고 이후 완만해지는 꺾은선 그래프">
-                    <figcaption>K-means 군집 수를 1개부터 9개까지 바꾼 실험. 3개 이후에는 고객과 군집 중심 사이의 제곱거리 합이 완만하게 줄어 세 군집의 행동을 비교했습니다.</figcaption>
+                    <figcaption>K-means 군집 수를 1개부터 9개까지 바꾼 결과입니다. 3개 이후로는 군집 내 제곱거리 합이 완만하게 줄어 3개로 정했습니다.</figcaption>
                   </figure>
+                  <p>비활성 지표로 묶은 세 군집을 이탈 저위험, 중위험, 고위험군으로 이름 붙였습니다.</p>
+                </div>
+                <div>
+                  <h4>위험군 분류에 쓰인 변수 (분할 횟수)</h4>
+                  <ul class="hbars long tight">
+                    <li><span>계좌 거래 비율</span><span class="hb-track"><span class="hb-strong" style="width:100%"></span></span><b>4,364</b></li>
+                    <li><span>위험 비율</span><span class="hb-track"><span class="hb-strong" style="width:68.9%"></span></span><b>3,005</b></li>
+                    <li><span>서비스 이용 비율</span><span class="hb-track"><span class="hb-strong" style="width:60.4%"></span></span><b>2,634</b></li>
+                    <li><span>프로모션 참여 비율</span><span class="hb-track"><span class="hb-strong" style="width:56.6%"></span></span><b>2,472</b></li>
+                    <li><span>연령대</span><span class="hb-track"><span style="width:24.4%"></span></span><b>1,063</b></li>
+                    <li><span>자산</span><span class="hb-track"><span style="width:22.9%"></span></span><b>1,000</b></li>
+                    <li><span>카드 사용액</span><span class="hb-track"><span style="width:18.1%"></span></span><b>792</b></li>
+                    <li><span>주말 접속 여부</span><span class="hb-track"><span style="width:13.4%"></span></span><b>585</b></li>
+                    <li><span>거주 지역</span><span class="hb-track"><span style="width:11.6%"></span></span><b>505</b></li>
+                    <li><span>부채</span><span class="hb-track"><span style="width:10.4%"></span></span><b>454</b></li>
+                    <li><span>성별</span><span class="hb-track"><span style="width:6.3%"></span></span><b>274</b></li>
+                    <li><span>신규 여부</span><span class="hb-track"><span style="width:5.7%"></span></span><b>248</b></li>
+                  </ul>
+                  <p class="hb-note">12개 변수로 위험군을 맞히는 XGBoost, 테스트 정확도 75.90%.</p>
+                  <p>직접 만든 행동 비율 네 개가 상위를 차지했고, 인구통계와 자산 변수는 그 아래였습니다. 위험군을 가르는 것은 누구인지보다 어떻게 쓰는지였습니다.</p>
+                </div>
+              </div>
+            </section>
+            <section class="study" data-slide="banking-findings" data-chapter="모바일 뱅킹 고객 분석" data-menu="위험군별 행동 차이">
+              <p class="chapter">모바일 뱅킹 고객 분석 · 5/6 결과</p><h3>고위험군은 젊은 신규 고객, 저위험군은 주말에도 접속하는 고객이었습니다</h3>
+              <div class="chart-row">
+                <figure class="exhibit">
+                  <img src="assets/banking-weekend.webp" width="869" height="523" loading="lazy" alt="위험군별 주말 접속 여부. 저위험군과 중위험군은 대부분 주말에 접속했고 고위험군은 접속하지 않은 고객이 더 많다">
+                  <figcaption><b>주말 접속.</b> 저위험군(0)은 거의 모두 접속했고, 고위험군(2)은 접속하지 않은 고객이 더 많습니다.</figcaption>
+                </figure>
+                <figure class="exhibit">
+                  <img src="assets/banking-age.webp" width="1001" height="527" loading="lazy" alt="위험군별 연령 구성 비율. 고위험군에서 20대와 30대 비중이 크고 저위험군에서 40대 이상 비중이 크다">
+                  <figcaption><b>연령 구성.</b> 고위험군(2)으로 갈수록 20–30대 비중이 커집니다.</figcaption>
+                </figure>
+                <figure class="exhibit">
+                  <img src="assets/banking-new-users.webp" width="859" height="525" loading="lazy" alt="신규 고객의 위험군별 인원. 고위험군이 다른 두 군보다 훨씬 많다">
+                  <figcaption><b>신규 고객.</b> 고위험군(2)에 가장 많았습니다.</figcaption>
+                </figure>
+              </div>
+              <div class="columns">
+                <div>
+                  <table class="compact">
+                    <thead><tr><th>지표 (군 평균)</th><th>저위험군</th><th>고위험군</th></tr></thead>
+                    <tbody>
+                      <tr><td>계좌 거래 비율</td><td>높음</td><td class="down">낮음</td></tr>
+                      <tr><td>서비스 이용 비율</td><td>높음</td><td class="down">낮음</td></tr>
+                      <tr><td>프로모션 참여 비율</td><td>높음</td><td class="down">낮음</td></tr>
+                      <tr><td>위험 비율</td><td>낮음</td><td class="down">높음</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div>
+                  <h4>읽은 것</h4>
+                  <p>고위험군은 가입한 지 얼마 안 된 젊은 고객이 프로모션과 부가 서비스를 거의 쓰지 않은 채 접속이 끊기는 모습이었습니다. 저위험군은 은행이 쉬는 주말에도 앱을 여는 40대 이상 고객이었습니다.</p>
+                </div>
+              </div>
+            </section>
+            <section class="study" data-slide="banking-proposal" data-chapter="모바일 뱅킹 고객 분석" data-menu="페르소나와 제안, 한계">
+              <p class="chapter">모바일 뱅킹 고객 분석 · 6/6 제안과 한계</p><h3>두 고객군에 서로 다른 재방문 계기를 제안했습니다</h3>
+              <div class="columns">
+                <div class="compare">
+                  <div>
+                    <p class="compare-label">페르소나 1 · 챌린지 시커 · 20–30대, 가입 초기 고위험군</p>
+                    <p><b>관찰.</b> 프로모션과 서비스 이용 비율이 낮고 접속이 이어지지 않습니다.</p>
+                    <p><b>제안 ‘BNK 도전의 맛!’</b> 6일 동안 매일 하나씩 인증합니다. 러닝 앱, 미라클 모닝, 무지출, 도서 구매·영화 티켓 인증을 거쳐 계좌 개설과 적금 가입으로 이어지고, 완료하면 포인트를 받습니다.</p>
+                  </div>
+                  <div>
+                    <p class="compare-label">페르소나 2 · 주말 전도사 · 40대 이상, 저위험군</p>
+                    <p><b>관찰.</b> 주말에도 접속하고 거래와 서비스 이용이 활발합니다.</p>
+                    <p><b>제안 ‘가족·지인과 함께하는 주말 금융 파티’.</b> 부모님과 함께 통장을 만들면 적금 이자 혜택을 주고, 가족 여행권 추첨과 친구 추천 코드로 꾸준히 쓰는 고객이 새 고객을 데려오게 합니다.</p>
+                  </div>
+                </div>
+                <div>
+                  <h4>제 역할</h4>
+                  <p>가천만세 팀에서 로그 정제, 고객별 접속·거래 지표 설계, 군집 분석을 맡았습니다.</p>
+                  <h4>한계와 다음 과제</h4>
+                  <ul class="steps">
+                    <li><b>실제 이탈 기록과 맞춰 보지 못했습니다.</b> 위험군은 60일 로그의 공백으로 정한 것이라, 해지·휴면 기록이 있어야 7일 기준이 맞는지 확인할 수 있습니다.</li>
+                    <li><b>75.90%는 예측 성능이 아닙니다.</b> XGBoost의 정답도 같은 로그에서 만든 위험군이어서, 모델은 변수 중요도를 보는 용도로만 썼습니다.</li>
+                    <li><b>제안은 실행해 보지 못했습니다.</b> 대상 고객을 나눠 재방문율을 비교하는 실험이 다음 단계입니다.</li>
+                  </ul>
                 </div>
               </div>
             </section>

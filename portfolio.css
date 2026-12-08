@@ -157,6 +157,21 @@ p + .spec { margin-top: 1em; }
 .table-scroll > table.compact th:first-child, .table-scroll > table.compact td:first-child { white-space: nowrap; }
 .study > .table-scroll + .columns { margin-top: .4em; }
 .study > .columns + .hb-note { margin-top: .8em; }
+.timeline-fig svg { display: block; width: 100%; height: auto; font-family: inherit; }
+.tl-axis { stroke: #cbd5e1; stroke-width: 2; }
+.tl-gap { stroke: #b91c1c; stroke-width: 5; stroke-linecap: round; }
+.tl-dash { stroke-dasharray: 2 9; }
+.tl-dot { fill: #0f172a; }
+.tl-title { fill: #0f172a; font-size: 13px; font-weight: 700; }
+.tl-on { fill: #b91c1c; font-size: 12px; font-weight: 700; }
+.tl-off { fill: #64748b; font-size: 11px; }
+.tl-tick { fill: #64748b; font-size: 11px; }
+.tl-result { fill: #1d4ed8; font-size: 13px; font-weight: 700; }
+.chart-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: .4em 0 .8em; }
+.chart-row .exhibit { margin: 0; }
+.chart-row .exhibit img { display: block; width: 100%; height: auto; }
+.reader-sheet .chart-row .exhibit img { width: auto; max-width: 100%; max-height: 185px; margin: 0 auto; }
+@media (max-width: 720px) { .chart-row { grid-template-columns: 1fr; } }
 .split-bar { display: flex; height: 14px; margin: .5em 0 .35em; overflow: hidden; border-radius: 4px; }
 .split-legend { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 1em; color: var(--muted); font-size: .82em; }
 .dropped { margin-top: 12px; padding: 10px 14px; border: 1px dashed #fca5a5; border-radius: 10px; background: #fef2f2; font-size: .92em; line-height: 1.7; }
